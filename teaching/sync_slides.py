@@ -17,11 +17,11 @@ DECKS = {
     **{f"macro-applications/seminars/seminar_{i}.html": f"macro_seminars_quarto/output/seminar_{i}.html" for i in (1, 2)},
     "political-economy/index.html": "political_economy_quarto/output/index.html",
     **{f"political-economy/lecture_{i}.html": f"political_economy_quarto/output/lecture_{i}.html" for i in range(1, 6)},
-    # Tutorial 3 questions are released; keep Tutorial 4 and both answer sheets
-    # as placeholders until explicitly approved. Stable URLs serve Blackboard.
+    # Questions and answers for Tutorials 3 and 4 are released. Stable URLs
+    # serve Blackboard.
     "political-economy/seminars/seminar_1.html": "political_economy_seminars_quarto/output/seminar_1.html",
     "political-economy/seminars/seminar_2.html": "political_economy_seminars_quarto/output/seminar_2.html",
-    "political-economy/seminars/6cf249b800cb4be993e7ee999334427b.html": "political_economy_seminars_quarto/publication_placeholders/seminar_1_answers.html",
+    "political-economy/seminars/6cf249b800cb4be993e7ee999334427b.html": "political_economy_seminars_quarto/output/seminar_1_answers.html",
     "political-economy/seminars/5efa2ccc0e8c4bcdb12e7e0d97159e90.html": "political_economy_seminars_quarto/output/seminar_2_answers.html",
     # Released as unlisted pages on 12 October 2026. Keep these opaque paths
     # stable so future answer revisions preserve the hidden Blackboard links.
