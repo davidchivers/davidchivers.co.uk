@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190473,
+      "bytes": 1190515,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "963e68e067c73386f7084a39f3c63e449fb8cf163a009d86af8c8badb4951599",
-      "label_revision": "20261123-rental"
+      "sha256": "7ab0ff1a121b1d2d98a6310be023e8cb2e4d154ac621b8b69e233a3b3a20abaa",
+      "label_revision": "20261130ces"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -206,10 +206,10 @@
     },
     {
       "path": "political-economy/seminars/seminar_2.html",
-      "bytes": 1067,
-      "source_sha256": "a2662a5747299879e2865f2ccffe0524653c3e7ba34924d547dc2499b7c258f4",
-      "sha256": "a2662a5747299879e2865f2ccffe0524653c3e7ba34924d547dc2499b7c258f4",
-      "label_revision": "political-economy-tutorials-3-4"
+      "bytes": 1211471,
+      "source_sha256": "6a71f7dd9beb9a306f9ad8e5365ca7220aa47b5201aee44c99a9b26c2e42f19d",
+      "sha256": "882379a5753c7fd3ba2b05a1e9534862869a8767d8fd1f192fb02b6a564b9b21",
+      "label_revision": "20261130ces"
     },
     {
       "path": "political-economy/seminars/6cf249b800cb4be993e7ee999334427b.html",
@@ -220,10 +220,10 @@
     },
     {
       "path": "political-economy/seminars/5efa2ccc0e8c4bcdb12e7e0d97159e90.html",
-      "bytes": 1083,
-      "source_sha256": "d347bf865bda156fa38db29189645d01c2c34df6f505e2d83345583e71d42317",
-      "sha256": "d347bf865bda156fa38db29189645d01c2c34df6f505e2d83345583e71d42317",
-      "label_revision": "political-economy-tutorials-3-4"
+      "bytes": 1226361,
+      "source_sha256": "fc62c1e90b792952e074d35db2bcbc725b8de9516075667f09870e25a8d04486",
+      "sha256": "9bbdab8504fb1b874a8735dd9ef183486adc61fd14a7f065b5e496269fb637ba",
+      "label_revision": "20261130ces"
     },
     {
       "path": "ai-course.html",
@@ -258,9 +258,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4875,
-      "sha256": "01cd01a4bca28ded5be89c4a3cd9386428d42185df8bda2ae87c319558946c49",
-      "label_revision": "20261123-rental"
+      "bytes": 4917,
+      "sha256": "1f71a5192755085d221106a2cc03195e22446514119fc3fde2c5bcc0df9a2ca6",
+      "label_revision": "20261130ces"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
