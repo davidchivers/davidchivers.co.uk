@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190515,
+      "bytes": 1190519,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "7ab0ff1a121b1d2d98a6310be023e8cb2e4d154ac621b8b69e233a3b3a20abaa",
-      "label_revision": "20261130ces"
+      "sha256": "665d989d40770bda9d2deb92185cd7ff57ddf130a26e3da0c4dee5bb4e997328",
+      "label_revision": "20261201answers"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -213,17 +213,17 @@
     },
     {
       "path": "political-economy/seminars/6cf249b800cb4be993e7ee999334427b.html",
-      "bytes": 1234962,
-      "source_sha256": "d4f16a643c332980cc6527385705c655c8cc43934168358b2ffc8feb3a47f1c6",
-      "sha256": "06e008a6dca970c7e12fb3e22f32c4e00e1f829a46484ef921ed9393e8db04d7",
-      "label_revision": "20261120wagegap"
+      "bytes": 1235200,
+      "source_sha256": "4160ff5514eff93f9ecca7b1b59f3369d89bbd273d9180a7b6ed61d08f0bbced",
+      "sha256": "98f08f443bc223a3fe6ae0b4620c4395a9da77272b3592fc4a2109c1adf16770",
+      "label_revision": "20261201answers"
     },
     {
       "path": "political-economy/seminars/5efa2ccc0e8c4bcdb12e7e0d97159e90.html",
-      "bytes": 1226361,
-      "source_sha256": "fc62c1e90b792952e074d35db2bcbc725b8de9516075667f09870e25a8d04486",
-      "sha256": "9bbdab8504fb1b874a8735dd9ef183486adc61fd14a7f065b5e496269fb637ba",
-      "label_revision": "20261130ces"
+      "bytes": 1225781,
+      "source_sha256": "9af8d084fc363bee259028d07e147927cb490ca64870fd136931878f041c3315",
+      "sha256": "291052d08ea7e08fd4e68078af4d613e6aee91ba44884f203f0af332516c956e",
+      "label_revision": "20261201answers"
     },
     {
       "path": "ai-course.html",
@@ -258,9 +258,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4917,
-      "sha256": "1f71a5192755085d221106a2cc03195e22446514119fc3fde2c5bcc0df9a2ca6",
-      "label_revision": "20261130ces"
+      "bytes": 4921,
+      "sha256": "1161af5d027e462ff35ed6125a862ad7c34aa9dff4b07786764466e5e468f56c",
+      "label_revision": "20261201answers"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
