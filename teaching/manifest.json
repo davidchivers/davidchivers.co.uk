@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190523,
+      "bytes": 1190555,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "196c35760879ad8f209c8c1c688941293ceb7ad1c7b32d1d31ec04971b9bd6be",
-      "label_revision": "20261203simpler"
+      "sha256": "2a69606f060e8e1d62ccc5571bae22200818d59d7577b299fcf4d3c70b9a83dc",
+      "label_revision": "20261203redistribution"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -156,9 +156,10 @@
     },
     {
       "path": "political-economy/lecture_5.html",
-      "bytes": 4901766,
-      "source_sha256": "7af4cb8fafb0b3798d6c7cb0028bf52d1476cf9c3cabf47fc9fe2a86dc3c130b",
-      "sha256": "7af4cb8fafb0b3798d6c7cb0028bf52d1476cf9c3cabf47fc9fe2a86dc3c130b"
+      "bytes": 4218057,
+      "source_sha256": "354cbcc21d6d4a53a4cf211020478e15af36f541d1b0002237299834764cabf4",
+      "sha256": "e818da8a465e5fb58eeeadd4997d1facc3c4423e244f0c55dacf4fe982178b62",
+      "label_revision": "20261203redistribution"
     },
     {
       "path": "macro-applications/seminars/readings/model_simulation_vs_econometrics.pdf",
@@ -258,9 +259,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4925,
-      "sha256": "240c3b7db8b40338edff3b6bf820d8590046bb6c407e8023c8c6908afb541224",
-      "label_revision": "20261203simpler"
+      "bytes": 4957,
+      "sha256": "ba7b5ca041784e7d442b8320e496ddbf8170f86701887eb3a2074ac6ff4c1610",
+      "label_revision": "20261203redistribution"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
@@ -282,6 +283,13 @@
       "source_sha256": "910b472d251bef611f289ae085259f4fbff789f3c153c968c1cfe40d6075aeb5",
       "sha256": "910b472d251bef611f289ae085259f4fbff789f3c153c968c1cfe40d6075aeb5",
       "lecture_sha256": "786e38d5e3e8a96d42ad5a112a3c5052429ac7e0bee33a2323cbd1ec67a6f831"
+    },
+    {
+      "path": "political-economy/downloads/lecture_5.pptx",
+      "bytes": 3336487,
+      "sha256": "e4b75f1289270627c5c9468650fcee6dee77bf771e4a91d21cbbbb1bba04a560",
+      "source_sha256": "e4b75f1289270627c5c9468650fcee6dee77bf771e4a91d21cbbbb1bba04a560",
+      "lecture_sha256": "e818da8a465e5fb58eeeadd4997d1facc3c4423e244f0c55dacf4fe982178b62"
     }
   ]
 }
