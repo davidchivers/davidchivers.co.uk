@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190557,
+      "bytes": 1190556,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "01d4ab691448b6df60f30588ed23e381bcc0850708edf07921091c0daaca55bf",
-      "label_revision": "20261203machines"
+      "sha256": "16cec2953ce48345adbc7e485bd45060601595c8574455f9dc7266597b3f8dc1",
+      "label_revision": "20261203margins"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -221,10 +221,10 @@
     },
     {
       "path": "political-economy/seminars/5efa2ccc0e8c4bcdb12e7e0d97159e90.html",
-      "bytes": 1229507,
-      "source_sha256": "270b259a35696ff70e873dd979f9af5f8f552be2549b768130092f821a1087b1",
-      "sha256": "e59885f1dac5444808db5c76e5104d46dfb8993ba432967a76d3c11b5d0e4af7",
-      "label_revision": "20261203machines"
+      "bytes": 1231001,
+      "source_sha256": "3f5e804b3f93856f8b0d02bccd0f3f00bd4e16e52ae39633109a74f4653f3580",
+      "sha256": "889bc877fd16e105465916c5a8299839e1497dabc035d5ca7b2bd72ca3d07527",
+      "label_revision": "20261203margins"
     },
     {
       "path": "ai-course.html",
@@ -259,9 +259,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4959,
-      "sha256": "17614647cbf6fadd0edb12136a5e84c13e5a513254da3ff7a2f3b5f92b1de6b2",
-      "label_revision": "20261203machines"
+      "bytes": 4958,
+      "sha256": "18ff3923d68ea194000e8949aa38fbb4ab135a6cdc9ccc4ae660983fc90d0222",
+      "label_revision": "20261203margins"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
