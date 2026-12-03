@@ -133,8 +133,8 @@
       "path": "political-economy/index.html",
       "bytes": 1190523,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "020d0945ed1557f42ef8813abd8c9bb6b0a9db5a5e4622b0fd795b144961e682",
-      "label_revision": "20261203labourshare"
+      "sha256": "196c35760879ad8f209c8c1c688941293ceb7ad1c7b32d1d31ec04971b9bd6be",
+      "label_revision": "20261203simpler"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -206,10 +206,10 @@
     },
     {
       "path": "political-economy/seminars/seminar_2.html",
-      "bytes": 1211471,
-      "source_sha256": "6a71f7dd9beb9a306f9ad8e5365ca7220aa47b5201aee44c99a9b26c2e42f19d",
-      "sha256": "882379a5753c7fd3ba2b05a1e9534862869a8767d8fd1f192fb02b6a564b9b21",
-      "label_revision": "20261130ces"
+      "bytes": 1211103,
+      "source_sha256": "11d475288f22bc31ad458ac53bc4045c95d3f3148009820fefc1ce221eac6169",
+      "sha256": "1dabf363219d4218daf39933f9c591d2ee7269795f38887bea1af4d0e337beb7",
+      "label_revision": "20261203simpler"
     },
     {
       "path": "political-economy/seminars/6cf249b800cb4be993e7ee999334427b.html",
@@ -220,10 +220,10 @@
     },
     {
       "path": "political-economy/seminars/5efa2ccc0e8c4bcdb12e7e0d97159e90.html",
-      "bytes": 1229719,
-      "source_sha256": "6c14d3a8a40d5c1dbccdc2ed493da3fe0a0873ea681c33609dce7f0272827ba2",
-      "sha256": "92c23c13920b06b46cc96aca63052d1e89a9732b5633b2d1dd9adba33f4453a1",
-      "label_revision": "20261203labourshare"
+      "bytes": 1229183,
+      "source_sha256": "703ccc54c0245697bc1521de428d5ff33584078852b0090c835df58666cd5d04",
+      "sha256": "f66c1b55379947eed58b82a39b2e4576945d06bcc49d552b6e198179d4ec3dc0",
+      "label_revision": "20261203simpler"
     },
     {
       "path": "ai-course.html",
@@ -259,8 +259,8 @@
     {
       "path": "index.html",
       "bytes": 4925,
-      "sha256": "29650aa5c24fc6708852ccef1de7545e1f9453a157078593885e1fe72c28de72",
-      "label_revision": "20261203labourshare"
+      "sha256": "240c3b7db8b40338edff3b6bf820d8590046bb6c407e8023c8c6908afb541224",
+      "label_revision": "20261203simpler"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
