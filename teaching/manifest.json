@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190559,
+      "bytes": 1190551,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "a51f723e8425c35b62e0870545af126eda87b89158b35503484600ffecc0ca6c",
-      "label_revision": "20261203preferences"
+      "sha256": "5b36ce39cdd7855ec56b13c05e76b3fa5d8cfde9e251f8ec4abb875ac72426f5",
+      "label_revision": "20261203share"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -207,10 +207,10 @@
     },
     {
       "path": "political-economy/seminars/seminar_2.html",
-      "bytes": 1211103,
-      "source_sha256": "11d475288f22bc31ad458ac53bc4045c95d3f3148009820fefc1ce221eac6169",
-      "sha256": "1dabf363219d4218daf39933f9c591d2ee7269795f38887bea1af4d0e337beb7",
-      "label_revision": "20261203simpler"
+      "bytes": 1211076,
+      "source_sha256": "0a0c812ed01a08c56dd1a5ba0a78162e0eaf0c2e2b0a30deace3ab286af194b6",
+      "sha256": "5fe26f6c04f0d817d0890c452c173bdaf10c350e756d3d0ba8c33c8e16f890ca",
+      "label_revision": "20261203share"
     },
     {
       "path": "political-economy/seminars/6cf249b800cb4be993e7ee999334427b.html",
@@ -221,10 +221,10 @@
     },
     {
       "path": "political-economy/seminars/5efa2ccc0e8c4bcdb12e7e0d97159e90.html",
-      "bytes": 1229544,
-      "source_sha256": "28a2b4047d1d19533bdf2bcb9e5d6247c67e62c57749bc7d8d14a2aa52022bf2",
-      "sha256": "157675e72731d94e6cee655e37e256087d930eb596ee5a2431c34fd0b98e59af",
-      "label_revision": "20261203preferences"
+      "bytes": 1228174,
+      "source_sha256": "45548ab0fe4bc38dda0c3cd79552db3b2584185123b8b34ff2125f43e53a65e6",
+      "sha256": "9f038c78ae39a65ecfba55e0bf8ce4bf928c2565bc13dda1468abac8cac75060",
+      "label_revision": "20261203share"
     },
     {
       "path": "ai-course.html",
@@ -259,9 +259,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4961,
-      "sha256": "6b21b4fcea0ba09976bf9f74a0889d4e9124b1bc11b88d0c578934da67482dda",
-      "label_revision": "20261203preferences"
+      "bytes": 4953,
+      "sha256": "5ceda0181b1da610c57bc26503f4fa545fa9ddcd77b73534c26fc5b42fb34cd5",
+      "label_revision": "20261203share"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
