@@ -2264,75 +2264,82 @@ p:has(> math[display="block"]) {max-width:100%;overflow-x:auto;}
 </section>
 <section id="who-gains" class="level3">
 <h3 class="anchored" data-anchor-id="who-gains">1C. What happens to labour’s share?</h3>
-<p>Labour’s share is the wage bill divided by output, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>L</mi><mi>/</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">wL/Y</annotation></semantics></math>. Hours are fixed in this example, so a 10% rise in output requires a 10% rise in hourly pay for the share to stay constant.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Case</th>
-<th style="text-align: left;">Rise in hourly pay</th>
-<th style="text-align: left;">Rise in output per hour</th>
-<th style="text-align: left;">Labour’s share</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Harder to replace workers</td>
-<td style="text-align: left;">Roughly 20%</td>
-<td style="text-align: left;">10%</td>
-<td style="text-align: left;">Rises</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Cobb–Douglas</td>
-<td style="text-align: left;">10%</td>
-<td style="text-align: left;">10%</td>
-<td style="text-align: left;">Stays the same</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Easier to replace workers</td>
-<td style="text-align: left;">Roughly 5%</td>
-<td style="text-align: left;">10%</td>
-<td style="text-align: left;">Falls</td>
-</tr>
-</tbody>
-</table>
-<p>In the last row, workers earn more per hour, but the wage bill grows more slowly than output. Using the rounded figures,</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">new labour share</mtext><mspace width="0.278em"></mspace><mo>≈</mo><mspace width="0.278em"></mspace><mtext mathvariant="normal">old labour share</mtext><mo>×</mo><mfrac><mn>1.05</mn><mn>1.10</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\text{new labour share}\;\approx\;\text{old labour share}\times\frac{1.05}{1.10}.</annotation></semantics></math></p>
-<p>Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.05</mn><mi>/</mi><mn>1.10</mn><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1.05/1.10&lt;1</annotation></semantics></math>, the share falls. Under Cobb–Douglas, the corresponding ratio is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.10</mn><mi>/</mi><mn>1.10</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1.10/1.10=1</annotation></semantics></math> and the share remains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math>.</p>
-</section>
-<section id="ratio-of-marginal-products" class="level3">
-<h3 class="anchored" data-anchor-id="ratio-of-marginal-products">1D. What changes when machines become cheaper to rent?</h3>
-<p><span id="marginal-product-of-capital"></span>In 1C, machines became more productive and hours were fixed. Here till hire gets cheaper and the supermarket can adjust its hours. At its old mix, an extra pound spent on till time now serves more customers than an extra pound spent on staff. The shop uses more till time per staff hour until the last pound spent on either input buys the same extra output.</p>
-<p>With the equal Cobb–Douglas weights from 1A, this condition gives</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>w</mi><mi>r</mi></mfrac><mo>=</mo><mfrac><mrow><mi>M</mi><msub><mi>P</mi><mi>L</mi></msub></mrow><mrow><mi>M</mi><msub><mi>P</mi><mi>K</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>Y</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>Y</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mi>K</mi><mi>L</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{w}{r}=\frac{MP_L}{MP_K}=\frac{Y/(2L)}{Y/(2K)}=\frac{K}{L}.</annotation></semantics></math></p>
-<p>Read the equation from left to right. When the cost of one worker-hour covers 10% more machine time, the Cobb–Douglas firm chooses 10% more machine time per worker-hour. At the other two firms, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math> tells us how strongly the mix responds to the same price change.</p>
+<p>Labour’s share is the wage bill divided by output, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>L</mi><mi>/</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">wL/Y</annotation></semantics></math>. With hours fixed, the wage bill grows by the wage factor from 1B, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>1.10</mn><mrow><mn>1</mn><mi>/</mi><mi>σ</mi></mrow></msup><annotation encoding="application/x-tex">1.10^{1/\sigma}</annotation></semantics></math>. Output grows by a factor of 1.10. Dividing the two gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mtext mathvariant="normal">new labour share</mtext><mtext mathvariant="normal">old labour share</mtext></mfrac><mo>=</mo><mfrac><msup><mn>1.10</mn><mrow><mn>1</mn><mi>/</mi><mi>σ</mi></mrow></msup><mn>1.10</mn></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\text{new labour share}}{\text{old labour share}}
+=\frac{1.10^{1/\sigma}}{1.10}.</annotation></semantics></math></p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">How easily can machines replace workers?</th>
-<th style="text-align: left;">Rise in machine-hours per worker-hour</th>
+<th style="text-align: left;">Substitution</th>
+<th style="text-align: left;">Rise in hourly pay</th>
+<th style="text-align: left;">New share ÷ old share (rounded inputs)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Harder (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\sigma=0.5</annotation></semantics></math>)</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn><mo>×</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">0.5 \times 10\%</annotation></semantics></math> gives roughly <strong>5%</strong></td>
+<td style="text-align: left;">Roughly 20%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.20</mn><mi>/</mi><mn>1.10</mn><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1.20/1.10&gt;1</annotation></semantics></math>, so the share rises</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Cobb–Douglas (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma=1</annotation></semantics></math>)</td>
-<td style="text-align: left;"><strong>10%</strong></td>
+<td style="text-align: left;">10%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.10</mn><mi>/</mi><mn>1.10</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1.10/1.10=1</annotation></semantics></math>, so it stays the same</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Easier (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma=2</annotation></semantics></math>)</td>
-<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>10</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">2 \times 10\%</annotation></semantics></math> gives roughly <strong>20%</strong></td>
+<td style="text-align: left;">Roughly 5%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.05</mn><mi>/</mi><mn>1.10</mn><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1.05/1.10&lt;1</annotation></semantics></math>, so the share falls</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Must total staff hours fall?</strong> A supermarket with cheaper self-service tills may use fewer staff hours for the same number of customers. If it attracts enough extra customers, total staff hours can rise even as it uses more till-hours per worker-hour.</p>
-<p><a href="#non-examinable-maths">Non-examinable maths</a> gives the marginal products for any Cobb–Douglas weights.</p>
+<p>In the last row, workers earn more per hour, but output per hour grows faster than their pay. Under Cobb–Douglas the two grow at the same rate, so workers keep the share <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow><annotation encoding="application/x-tex">1-\alpha</annotation></semantics></math> from 1A.</p>
+</section>
+<section id="ratio-of-marginal-products" class="level3">
+<h3 class="anchored" data-anchor-id="ratio-of-marginal-products">1D. What changes when machines become cheaper to rent?</h3>
+<p><span id="marginal-product-of-capital"></span>Suppose till hire gets cheaper. At the supermarket’s old mix of tills and staff, an extra pound spent on till time now buys more output than an extra pound spent on staff. At the cheapest mix, the last pound spent on either input adds the same output. With the equal Cobb–Douglas weights from 1A,</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>w</mi><mi>r</mi></mfrac><mo>=</mo><mfrac><mrow><mi>M</mi><msub><mi>P</mi><mi>L</mi></msub></mrow><mrow><mi>M</mi><msub><mi>P</mi><mi>K</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>Y</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>Y</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><mi>K</mi><mi>L</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{w}{r}=\frac{MP_L}{MP_K}=\frac{Y/(2L)}{Y/(2K)}=\frac{K}{L}.</annotation></semantics></math></p>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">w/r</annotation></semantics></math> tells us how many machine-hours one hour’s wages can rent. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">K/L</annotation></semantics></math> tells us how many machine-hours the firm chooses per worker-hour. In 1B we held hours fixed and calculated the wage. Here the firm takes the wage and rental price as given and chooses its hours.</p>
+<p>The elasticity of substitution, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>σ</mi><annotation encoding="application/x-tex">\sigma</annotation></semantics></math>, measures how strongly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">K/L</annotation></semantics></math> responds to a change in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>/</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">w/r</annotation></semantics></math>. With both productivities fixed, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">K/L</annotation></semantics></math> is proportional to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>w</mi><mi>/</mi><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>σ</mi></msup></mrow><annotation encoding="application/x-tex">(w/r)^\sigma</annotation></semantics></math>. If one worker-hour’s pay now rents 10% more machine time, the exact change is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mrow><mtext mathvariant="normal">new </mtext><mspace width="0.333em"></mspace></mrow><mi>K</mi><mi>/</mi><mi>L</mi></mrow><mrow><mrow><mtext mathvariant="normal">old </mtext><mspace width="0.333em"></mspace></mrow><mi>K</mi><mi>/</mi><mi>L</mi></mrow></mfrac><mo>=</mo><msup><mn>1.10</mn><mi>σ</mi></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\text{new }K/L}{\text{old }K/L}=1.10^{\sigma}.</annotation></semantics></math></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Case</th>
+<th style="text-align: left;">New <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">K/L</annotation></semantics></math> ÷ old <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">K/L</annotation></semantics></math></th>
+<th style="text-align: left;">Rise in machine-hours per worker-hour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Harder to substitute (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\sigma=0.5</annotation></semantics></math>)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1.10</mn><mn>0.5</mn></msup><mo>≈</mo><mn>1.05</mn></mrow><annotation encoding="application/x-tex">1.10^{0.5}\approx1.05</annotation></semantics></math></td>
+<td style="text-align: left;">Roughly 5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cobb–Douglas (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sigma=1</annotation></semantics></math>)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1.10</mn><annotation encoding="application/x-tex">1.10</annotation></semantics></math></td>
+<td style="text-align: left;">10%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Easier to substitute (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma=2</annotation></semantics></math>)</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1.10</mn><mn>2</mn></msup><mo>=</mo><mn>1.21</mn></mrow><annotation encoding="application/x-tex">1.10^2=1.21</annotation></semantics></math></td>
+<td style="text-align: left;">Roughly 20%</td>
+</tr>
+</tbody>
+</table>
+<p>The supermarket uses more till time per staff hour. For the same number of customers it needs fewer staff hours. If lower costs attract enough extra customers, total staff hours can rise.</p>
+<p><a href="#non-examinable-maths">Derivation of the CES input mix</a></p>
 </section>
 </section>
 <section id="question-2" class="level2">
@@ -2340,19 +2347,32 @@ p:has(> math[display="block"]) {max-width:100%;overflow-x:auto;}
 <blockquote class="blockquote">
 <p><em>“If AI makes workers more productive, their wages will rise and they will become more employable.” Discuss.</em></p>
 </blockquote>
-<p>AI can qualify a new customer-support agent for more jobs while also qualifying more people to compete for those jobs. If she can now handle cases that used to require an experienced colleague, firms may offer her more. How much more depends partly on how many other applicants can now do the same work. This is the distinction between gaining expertise and being paid more for it. <a href="https://www.noemamag.com/how-ai-could-help-rebuild-the-middle-class/">Autor (2024)</a></p>
-<p>How many agents will firms hire? If the number of enquiries stays fixed and each agent can handle more, the firm needs fewer hours of support work. That can make finding a job harder even for a better-qualified applicant. In Acemoglu and Restrepo’s model, lower costs can expand demand for the service, and new tasks can create work. Employment can rise if these effects outweigh the work displaced. <a href="https://economics.mit.edu/sites/default/files/publications/Artificial%20Intelligence,%20Automation,%20and%20Work.pdf#page=17">Acemoglu and Restrepo (2019), pp. 200–207</a></p>
-<p>The customer-support study in Lecture 3 found that agents using AI resolved <strong>15% more issues per hour</strong> on average, with the largest gains among less experienced workers. In Denmark, a separate study found no detectable average effect on earnings or recorded hours in the first two years after ChatGPT launched. To assess both claims directly, we would want to know whether comparable applicants were more likely to receive job offers and what hourly wages those jobs paid. <a href="https://academic.oup.com/qje/article/140/2/889/7990658">Brynjolfsson, Li and Raymond (2025)</a> · <a href="https://www.nber.org/system/files/working_papers/w33777/w33777.pdf">Humlum and Vestergaard (2026)</a></p>
+<section id="ai-essay-plan" class="level3">
+<h3 class="anchored" data-anchor-id="ai-essay-plan">One possible essay plan</h3>
+<p>AI can equip a worker to do a more valuable job. Build the argument around two conditions. Higher pay depends partly on how scarce their skills remain. Better prospects of a job offer depend on vacancies and competition from other applicants.</p>
+<ol type="1">
+<li>Wages. Use Autor’s example of expertise becoming more widely available. An adviser who can handle a difficult case may be worth more to the firm. If many advisers acquire that skill, its wage premium may fall. <a href="https://www.noemamag.com/how-ai-could-help-rebuild-the-middle-class/">Autor (2024)</a></li>
+<li>Hiring. At a fixed volume of enquiries, faster advisers mean fewer hours of work. Set that displacement against the vacancies created if cheaper support attracts more customers or new tasks require staff. <a href="https://economics.mit.edu/sites/default/files/publications/Artificial%20Intelligence,%20Automation,%20and%20Work.pdf#page=17">Acemoglu and Restrepo (2019), pp. 200–207</a></li>
+<li>Weigh the evidence. Customer-support agents with AI resolved 15% more issues per hour on average, with larger gains among less experienced agents. In Denmark, the researchers found no detectable average effect on earnings or recorded hours in the first two years after ChatGPT’s launch. Neither result measures job offers. <a href="https://academic.oup.com/qje/article/140/2/889/7990658">Brynjolfsson, Li and Raymond (2025)</a> · <a href="https://www.nber.org/papers/w33777">Humlum and Vestergaard</a></li>
+</ol>
+<p>Conclude that these studies give stronger evidence for gains in task performance than for higher pay or better hiring prospects for the same workers.</p>
+</section>
 </section>
 <section id="question-3" class="level2">
 <h2 class="anchored" data-anchor-id="question-3">Question 3</h2>
 <blockquote class="blockquote">
 <p><em>“It is irrational to turn down a low offer in the ultimatum game.” Discuss.</em></p>
 </blockquote>
-<p><strong>Rejecting a low offer can be rational in the strict economic sense.</strong> In a rational choice model, we take the responder’s preferences as given. They choose the highest-ranked option available to them, according to a consistent set of preferences. Suppose the proposer keeps eight and offers two. A responder who cares only about their own money should accept: two is better than zero. A responder who would rather both receive zero than let a deliberately unfair offer stand should reject. Each is acting on their preferences.</p>
-<p><strong>What does that predict?</strong> If we infer the preference from the choice and then use it to explain that same choice, the argument is circular. If she rejects, we say she wanted to punish. If she accepts, we say she wanted the money. Either outcome fits. To make a prediction, specify what she cares about <em>before</em> observing her choice, and keep that assumption fixed across cases.</p>
-<p><strong>Falk and co-authors</strong> show how to test two explanations. If responders care only about the final split, the same offer of two should draw the same rejection rate whatever else the proposer could have offered. If responders also care about deliberate unfairness, more should reject when the proposer passed up an equal split. That is what the authors found: <strong>44%</strong> rejected when the alternative was an equal split, compared with <strong>9%</strong> when the alternative was to give the responder nothing. Even when the proposer had no choice, 18% rejected, suggesting that the unequal split itself also mattered to some responders. <a href="https://www.econ.uzh.ch/apps/workingpapers/wp/iewwp017.pdf#page=8">Falk, Fehr and Fischbacher (1999), Figure 2</a></p>
-<p><strong>Andersen and co-authors</strong> varied the stakes. Only one of 24 responders rejected at the highest stakes. That fits the idea that people may care about fairness yet be willing to give up only so much money to punish an unfair offer. Proposers chose how much to offer, so this is a less direct test of motive. Taken together, the studies help assess which assumptions about preferences predict behaviour. Rationality alone leaves open whether a responder will accept. <a href="https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/ultimatum_aer_published.pdf">Andersen et al. (2011), pp. 3427–29</a></p>
+<section id="ultimatum-essay-plan" class="level3">
+<h3 class="anchored" data-anchor-id="ultimatum-essay-plan">One possible essay plan</h3>
+<p>Begin with the assumption behind the claim. A rational responder chooses the outcome they prefer, given consistent preferences. Rejecting a positive offer is irrational if the responder cares only about their own payment.</p>
+<ol type="1">
+<li>Establish the benchmark. If the proposer keeps eight and offers two, a responder who cares only about their own payoff accepts two over zero. Someone who prefers both players to get zero over rewarding a deliberately unfair offer can rationally reject.</li>
+<li>Test whether intentions matter. Keep the eight–two offer fixed. If only the split matters, changing the proposer’s alternatives should leave rejection unchanged. In fact, 44% rejected when the proposer could have split equally, against 9% when the alternative gave the responder nothing. The 18% who rejected even a forced offer suggest that the split itself also mattered. <a href="https://www.econ.uzh.ch/apps/workingpapers/wp/iewwp017.pdf#page=8">Falk, Fehr and Fischbacher (1999), Figure 2</a></li>
+<li>Vary the cost of punishment. Only one of 24 responders rejected at the highest stakes. Someone can value fairness and still accept when rejection is costly. Proposers chose the offers, so the comparison gives less direct evidence about motives. <a href="https://rady.ucsd.edu/_files/faculty-research/uri-gneezy/ultimatum_aer_published.pdf">Andersen et al. (2011), pp. 3427–29</a></li>
+</ol>
+<p>Conclude with the limit of the argument. If we assign a taste for punishment to anyone who rejects and a preference for cash to anyone who accepts, we can explain either choice after the event. A useful model specifies preferences in advance and predicts how choices change when the alternatives or the stakes change.</p>
+</section>
 </section>
 <section id="non-examinable-maths" class="level2">
 <h2 class="anchored" data-anchor-id="non-examinable-maths">Non-examinable maths</h2>
