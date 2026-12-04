@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190553,
+      "bytes": 1190551,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "5a13e9ef7d9028d603bc6e66d535c7b4ad98f4b94854ac8608dc5ed82eaee3d9",
-      "label_revision": "20261204reversal"
+      "sha256": "527ccb569d0a76d6178920df8a0a345da159c16d1943692fe08d6d34ee207549",
+      "label_revision": "20261204direct"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -221,10 +221,10 @@
     },
     {
       "path": "political-economy/seminars/5efa2ccc0e8c4bcdb12e7e0d97159e90.html",
-      "bytes": 1237629,
-      "source_sha256": "ed2fedae1d5fe860ddfebc62783edc7ea50865b18781e1213557135964aeb93f",
-      "sha256": "888b1b2d03d0bb2a92cdd222bd76fcd3f64b6e840059ddc12602233413d354b6",
-      "label_revision": "20261204reversal"
+      "bytes": 1235946,
+      "source_sha256": "34ace50cd2a4aae733f6288ee99bc3a78cca3098106cfd8ca1414bc2960749fd",
+      "sha256": "e916108af3e5e5c5b6aecde7731ca97144e45615591b26b6cf927f4f4ac8c1f6",
+      "label_revision": "20261204direct"
     },
     {
       "path": "ai-course.html",
@@ -259,9 +259,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4955,
-      "sha256": "75742823554f671c664307b0ba1186799d1f975ada1334b51be8ac79d18cec91",
-      "label_revision": "20261204reversal"
+      "bytes": 4953,
+      "sha256": "006610dcedc153e48f325854e2bb44aabbd2d79a125116b55ec66e7b220acf0d",
+      "label_revision": "20261204direct"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
