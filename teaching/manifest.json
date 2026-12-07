@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190558,
+      "bytes": 1190556,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "40a28005b19d1550cc1a8eb58f187a14e489e2668d2bd2941151c92b16377110",
-      "label_revision": "20261204essayopenings"
+      "sha256": "829902d67d11043f08b7cb02d4a9e2941183afd791e6d1ae4ed32c4d63bcf30d",
+      "label_revision": "20261207incomewealth"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -156,10 +156,10 @@
     },
     {
       "path": "political-economy/lecture_5.html",
-      "bytes": 4218057,
-      "source_sha256": "354cbcc21d6d4a53a4cf211020478e15af36f541d1b0002237299834764cabf4",
-      "sha256": "e818da8a465e5fb58eeeadd4997d1facc3c4423e244f0c55dacf4fe982178b62",
-      "label_revision": "20261203redistribution"
+      "bytes": 4222731,
+      "source_sha256": "66a047007099fc247df45695cebe83f0fea67aaf38c548e40eb4f86ff0f568fc",
+      "sha256": "112c2396165e9212556e445de6fa48e78df932370ca02389d998d75440cb7455",
+      "label_revision": "20261207incomewealth"
     },
     {
       "path": "macro-applications/seminars/readings/model_simulation_vs_econometrics.pdf",
@@ -259,9 +259,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4960,
-      "sha256": "5f3c122e68dec1d9f592a3add53ec9847137cfb76a4b350c240f61823f30399c",
-      "label_revision": "20261204essayopenings"
+      "bytes": 4958,
+      "sha256": "1bfa6e32d24955105ec15450d27af0fda107a3d844c585c9a259be8ac7805415",
+      "label_revision": "20261207incomewealth"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
@@ -286,10 +286,10 @@
     },
     {
       "path": "political-economy/downloads/lecture_5.pptx",
-      "bytes": 3336487,
-      "sha256": "e4b75f1289270627c5c9468650fcee6dee77bf771e4a91d21cbbbb1bba04a560",
-      "source_sha256": "e4b75f1289270627c5c9468650fcee6dee77bf771e4a91d21cbbbb1bba04a560",
-      "lecture_sha256": "e818da8a465e5fb58eeeadd4997d1facc3c4423e244f0c55dacf4fe982178b62"
+      "bytes": 3377865,
+      "sha256": "b2d524e480e52b43af28f316de5b8f8fc29f4317bb187f8085f252fb05340878",
+      "source_sha256": "b2d524e480e52b43af28f316de5b8f8fc29f4317bb187f8085f252fb05340878",
+      "lecture_sha256": "112c2396165e9212556e445de6fa48e78df932370ca02389d998d75440cb7455"
     }
   ]
 }
