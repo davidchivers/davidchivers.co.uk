@@ -131,10 +131,10 @@
     },
     {
       "path": "political-economy/index.html",
-      "bytes": 1190556,
+      "bytes": 1190555,
       "source_sha256": "f9d2624789a3a5c74b06c3190b4cc8dfa645a2c1926049688356675f1afe8148",
-      "sha256": "829902d67d11043f08b7cb02d4a9e2941183afd791e6d1ae4ed32c4d63bcf30d",
-      "label_revision": "20261207incomewealth"
+      "sha256": "e3fc4ac331cbfa909cef48e335363299e0e29f0f6437011aad0b0ff6ba3b2c8e",
+      "label_revision": "20261207southafrica"
     },
     {
       "path": "political-economy/lecture_2.html",
@@ -157,9 +157,9 @@
     {
       "path": "political-economy/lecture_5.html",
       "bytes": 4222731,
-      "source_sha256": "66a047007099fc247df45695cebe83f0fea67aaf38c548e40eb4f86ff0f568fc",
-      "sha256": "112c2396165e9212556e445de6fa48e78df932370ca02389d998d75440cb7455",
-      "label_revision": "20261207incomewealth"
+      "source_sha256": "3601cb112eea503694a9d09810ef7d20b4c45bcbe0f8384158b814db4a01c291",
+      "sha256": "e6cc01dafc001a4d97c97d6ee65fabc8f5318c062708c9ce207e81bfd08e3f71",
+      "label_revision": "20261207southafrica"
     },
     {
       "path": "macro-applications/seminars/readings/model_simulation_vs_econometrics.pdf",
@@ -259,9 +259,9 @@
     },
     {
       "path": "index.html",
-      "bytes": 4958,
-      "sha256": "1bfa6e32d24955105ec15450d27af0fda107a3d844c585c9a259be8ac7805415",
-      "label_revision": "20261207incomewealth"
+      "bytes": 4957,
+      "sha256": "85198836bb18860f4787afc81a857d39acb2bb69dbf5c0b808354beb8d1d205f",
+      "label_revision": "20261207southafrica"
     },
     {
       "path": "political-economy/downloads/lecture_2.pptx",
@@ -286,10 +286,10 @@
     },
     {
       "path": "political-economy/downloads/lecture_5.pptx",
-      "bytes": 3377865,
-      "sha256": "b2d524e480e52b43af28f316de5b8f8fc29f4317bb187f8085f252fb05340878",
-      "source_sha256": "b2d524e480e52b43af28f316de5b8f8fc29f4317bb187f8085f252fb05340878",
-      "lecture_sha256": "112c2396165e9212556e445de6fa48e78df932370ca02389d998d75440cb7455"
+      "bytes": 3342653,
+      "sha256": "1f1c30c061c8e4163a33f1aa8f8cd74d61818ff7814ba353cbec35587d6e7964",
+      "source_sha256": "1f1c30c061c8e4163a33f1aa8f8cd74d61818ff7814ba353cbec35587d6e7964",
+      "lecture_sha256": "e6cc01dafc001a4d97c97d6ee65fabc8f5318c062708c9ce207e81bfd08e3f71"
     }
   ]
 }
