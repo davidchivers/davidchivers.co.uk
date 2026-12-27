@@ -8,7 +8,96 @@
 
 .basis-note{font-size:.75rem;color:var(--muted);margin-top:5px}.window-basis{line-height:1.5}.range-bar.estimated{background-image:repeating-linear-gradient(135deg,transparent 0,transparent 4px,#ffffff70 4px,#ffffff70 6px);outline:1px dashed currentColor;outline-offset:1px}.timeline-key{margin:0 0 18px;max-width:650px}.timeline-toolbar p{max-width:680px}
 </style>
-<style id="map-styles">/* required styles */
+<style id="rack-styles">.rack-link{margin-top:10px;display:inline-flex;align-items:center;gap:7px;padding:5px 9px;text-align:left;color:var(--accent);font-size:.82rem;line-height:1.35;max-width:100%;background:#faf6ef}
+.rack-link span{font-size:1.12rem;line-height:1}
+#photo-location .rack-link{margin:0 0 12px}
+.rack-top,.rack-actions,.rack-key,.rack-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rack-top{justify-content:space-between;margin:0 0 14px}
+.rack-tabs{gap:4px}
+.rack-top button,.rack-actions button,.rack-panel button{font-size:.88rem}
+.rack-tabs [aria-pressed=true],.rack-go{background:var(--accent);border-color:var(--accent);color:white}
+.rack-go:hover{background:#571c2d}
+.rack-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);align-items:start;gap:20px}
+.rack-surface,.rack-panel,#rack-setup{min-width:0;padding:18px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.rack-surface{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+#rack-board{overflow:auto;width:100%;max-width:var(--board-max);border:1px solid #59311f;border-radius:9px;padding:6px 8px 10px 3px;background:linear-gradient(120deg,#794e36,#4f3022 80%);box-shadow:0 4px 13px #633e2f27,inset 0 1px 2px #ffdfaf69}
+.rk-matrix{display:grid;grid-template-columns:24px repeat(var(--cols),minmax(0,1fr));align-items:stretch;isolation:isolate}
+.rk-axis,.rk-band{color:#fff0d6;align-self:center;font-size:12px;text-align:center;font-weight:500;font-variant-numeric:tabular-nums;line-height:24px}
+.rk-band{font-size:.78rem;letter-spacing:.07em;line-height:1.35;padding:4px 0;border-bottom:1px solid #ffffff50;overflow-wrap:anywhere}
+.rk-band+.rk-band{border-left:1px solid #fff1ce7a}
+.rk-slot{position:relative;isolation:isolate;display:grid;place-items:center;padding:0;border-radius:0;border:none;aspect-ratio:1;min-width:0;background:linear-gradient(135deg,#d6a573,#a86e43 42%,#815033 100%);box-shadow:inset 1px 1px #edc38c,inset -1px -1px #6a422b}
+.rk-slot::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(ellipse at 47% 31%,#2f1c14 0%,#43291e 66%,#543320 95%);box-shadow:inset 1px 2px 6px #130b08c2,0 1px 1px #ffd0969e;z-index:-1}
+.rk-divider::after{content:"";position:absolute;left:-2px;top:0;bottom:0;width:4px;background:#f7d4a4;box-shadow:0 0 3px #311c0e}
+.rk-slot span,.rack-key i{border-radius:50%;display:grid;place-items:center}
+.rk-slot span{width:68%;aspect-ratio:1;font-size:clamp(10px,1.12vw,15px);line-height:1.05;font-weight:600;letter-spacing:-.02em}
+.rk-slot.rk-blank:hover span{background:#f8d7a42b}
+.rk-slot.rk-blank:hover span::before{content:'+';color:white}
+.rk-slot.rk-red span,.rack-key i.rk-red{background:radial-gradient(circle at 36% 24%,#b85c72,#842d45 54%,#4b1728);color:#fff3ed}
+.rk-slot.rk-white span,.rack-key i.rk-white{background:radial-gradient(circle at 36% 24%,#fffff2,#f2d796 60%,#ac7736);color:#452902}
+.rk-slot:not(.rk-blank) span{box-shadow:inset 0 1px 2px #ffffff73,0 1px 3px #160a06}
+.rk-near span{outline:2px solid #ffa54b}
+.rk-slot.rk-mark{background:#98d2c4;box-shadow:inset 0 0 0 2px #197568}
+.rk-dim span{opacity:.45}
+.rk-slot:hover,.rk-slot[aria-pressed=true],.rk-slot:focus-visible{outline:3px solid #fff8da;outline-offset:-2px;z-index:2}
+.rk-slot[aria-pressed=true],.rk-slot:focus-visible{background:#298272;box-shadow:inset 0 0 0 5px #298272}
+.rack-key{gap:5px 13px;margin-top:16px;font-size:.78rem;justify-content:center}
+.rack-key span{display:inline-flex;gap:5px;align-items:center}
+.rack-key i{width:13px;height:13px}
+.rack-key .rk-blank{background:#4a3023}
+.rack-key .rk-near{border:2px solid #cd6400}
+#rack-stat{margin:10px 0 0;text-align:center}
+.rack-panel h2,#rack-setup h2{margin:0}
+.rack-panel h3,#rack-setup h3{font:1.15rem/1.3 Georgia,serif;margin:10px 0}
+.rack-panel p,#rack-setup p{margin:8px 0}
+#rack-readout{margin:0 0 10px;color:var(--accent);font:1.06rem/1.2 Georgia,serif;text-align:center;overflow-wrap:anywhere}
+.rack-panel p:empty,#rack-error:empty{display:none}
+.rack-panel select,.rack-measures input,.rack-actions label{width:100%;min-width:0}
+.rack-panel label{margin:12px 0 8px}
+.rack-panel select{font-size:.92rem}
+.rack-actions{margin-top:10px;align-items:end}
+.rack-actions label{flex:1 1 9rem;margin:0}
+.rack-finder{border-block:1px solid var(--line);margin:14px 0 10px;padding:4px 0 12px}
+.rack-wine-preview{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0 15px}
+.rack-wine-preview .photo-frame{--photo-height:115px}
+.rack-wine-preview h3{margin:0}
+#rack-inspect .rack-go+button{margin-left:8px}
+#rack-error,.rack-warning{color:#8c3b1e}
+#rack-setup{width:min(510px,95vw);color:var(--ink);max-height:90dvh}
+#rack-setup::backdrop{background:#211a16a6}
+#rack-setup hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.rack-measures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+@media(max-width:760px){
+  .rack-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rack-surface{padding:10px}
+  .rack-panel{padding:14px}
+  .rack-top button{padding:9px;font-size:.85rem;min-height:42px}
+  .rack-top{gap:6px;margin-bottom:10px}
+  .view-switch{width:100%;justify-content:space-between}
+  .view-switch button{flex:auto;font-size:.87rem;padding:10px 3px}
+  .rack-key{gap:4px 10px;font-size:.75rem;margin-top:10px}
+  .rack-link{min-height:36px}
+  .rack-panel select,.rack-measures input{font-size:16px}
+  #rack-board{padding:3px 5px 6px 1px}
+  .rack-wine-preview .photo-frame{--photo-height:100px}
+  .rk-matrix{grid-template-columns:19px repeat(var(--cols),minmax(0,1fr))}
+  .rk-axis{font-size:11px}
+}
+@media(max-width:364px){.rack-top button{font-size:.78rem;padding:6px}.rack-surface{padding:5px}.view-switch button{font-size:.79rem}.rack-top{gap:4px}}
+#rack-mode{width:100%;display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 0 10px;flex-wrap:wrap}
+#rack-levels,#rk-photo-note{font-size:.84rem;color:var(--muted)}
+#rack-mode button{font-size:.85rem;padding:7px 10px}
+#rack-board.rk-real{padding:0;border:none;background:#201919;overflow:hidden;max-width:520px;container-type:inline-size}
+.rk-real .rk-matrix{display:block;position:relative;aspect-ratio:740/1080}
+.rk-real .rk-matrix>img{position:absolute;left:-14.864865%;top:-13.425926%;width:129.72973%;max-width:none;height:auto;pointer-events:none}
+.rk-real .rk-matrix>span,.rk-real .rk-slot::before,.rk-real .rk-slot::after,.rk-real .rk-slot.rk-blank:hover span::before{display:none}
+.rk-real .rk-ref-axis,.rk-real .rk-slot{position:absolute;transform:translate(-50%,-50%);border:0;box-shadow:none}
+.rk-real .rk-ref-axis{display:grid;place-items:center;min-width:clamp(13px,4.3cqw,22px);height:clamp(13px,4.3cqw,22px);background:#1d1917db;color:#fffcf4;border-radius:5px;line-height:1;font-size:clamp(10px,3cqw,13px);font-weight:600;pointer-events:none}
+.rk-real .rk-slot{background:transparent;border-radius:50%;aspect-ratio:auto}
+.rk-real .rk-slot span{font-size:clamp(9px,2.85cqw,14px);width:80%}
+.rk-real .rk-slot.rk-blank span{outline:1px solid #fff5d948;background:#0000000a;box-shadow:0 0 0 2px #24151520}
+.rk-real .rk-slot.rk-mark,.rk-real .rk-slot[aria-pressed=true],.rk-real .rk-slot:focus-visible,.rk-real .rk-slot:hover{outline:2px solid white;outline-offset:-1px;box-shadow:0 0 0 3px #137e6c,0 0 12px 2px #63ffe5;background:#21978250;z-index:3}
+.rk-real .rk-slot[aria-pressed=true]::after{content:attr(data-code);position:absolute;display:block;font-weight:600;top:-1.65em;left:50%;width:auto;height:auto;bottom:auto;transform:translateX(-50%);font-size:clamp(10px,3cqw,13px);color:white;background:#08564a;padding:1px 4px;border-radius:4px;box-shadow:0 0 0 1px white;pointer-events:none}
+</style><style id="map-styles">/* required styles */
 
 .leaflet-pane,
 .leaflet-tile,
@@ -687,16 +776,103 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 .map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0 14px}.map-toolbar h2{margin:0 0 5px}.map-toolbar p{margin:0}.map-actions{display:flex;align-items:end;gap:8px}.map-actions button{white-space:nowrap;font-size:.82rem}.map-actions select{max-width:170px}.map-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:.77rem}.map-legend>span{display:flex;align-items:center;gap:7px}.map-dot{display:inline-block;width:13px;height:13px;border:2px solid var(--accent);border-radius:50%;background:var(--accent)}.map-dot.approximate{background:var(--card);border-style:dashed}.map-layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr);gap:16px;align-items:start}.map-stage{min-width:0}#winery-map{height:600px;border:1px solid var(--line);border-radius:12px;background:#dce8eb;z-index:0}#map-network{margin:8px 2px;font-size:.77rem}.map-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:600px;overflow:auto;min-width:0}.map-panel select{width:100%}.map-panel h3{font:1.3rem/1.25 Georgia,serif;margin:20px 0 7px}.map-panel p{font-size:.83rem}.map-precision{color:var(--accent);font-weight:600}.map-wine{display:block;text-align:left;width:100%;padding:12px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;font-size:.85rem}.map-wine strong{display:block;font-weight:500}.map-wine small{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}.map-country-list{margin-top:16px}.map-country-list button{width:100%;display:flex;justify-content:space-between;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;font-size:.85rem;padding:10px 0}.map-panel .sources{font-size:.76rem}.map-panel details{margin-top:16px;font-size:.8rem}.map-panel .map-external{display:inline-block;margin:7px 0;font-size:.8rem}.map-footnote{font-size:.75rem;max-width:900px}.winery-pin{background:transparent;border:0}.winery-pin span{display:block;width:20px;height:20px;background:var(--accent);border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #34201866}.winery-pin.approximate span{background:#fff9ec;border:3px dashed var(--accent)}.winery-cluster{border-radius:50%;background:#742c4022;padding:5px}.winery-cluster span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:white;font:600 13px system-ui,sans-serif;box-shadow:0 0 0 2px #fff9}.leaflet-popup-content{font:13px/1.45 system-ui,sans-serif;margin:14px 16px;min-width:130px;max-width:245px}.leaflet-popup-content strong{font-size:14px}.leaflet-popup-content p{margin:7px 0}.leaflet-popup-content button{font-size:12px;padding:6px 9px}.leaflet-popup-content-wrapper{background:var(--card);color:var(--ink);border-radius:10px}.leaflet-popup-tip{background:var(--card)}.leaflet-control-attribution{font-size:10px!important;max-width:90%;background:#fffdf1e8!important}.leaflet-control-attribution a{color:#633044}.leaflet-container{font-family:system-ui,sans-serif}.leaflet-control-zoom a{color:var(--ink)!important;background:var(--card)!important}.leaflet-marker-icon:focus-visible{outline:3px solid #9c5a71;outline-offset:3px}.card .map-card-link{display:inline-block;font-size:.78rem;padding:4px 8px;margin-top:10px}.map-country-label{border:0;box-shadow:none;background:transparent;color:#687b7c;font-size:13px;letter-spacing:.04em}.map-country-label::before{display:none}
 @media(max-width:700px){.map-toolbar{align-items:start;flex-direction:column;gap:12px}.map-toolbar h2{font-size:1.3rem}.map-actions{width:100%;justify-content:space-between}.map-actions label{flex:1;max-width:210px}.map-actions select{max-width:none}.map-layout{grid-template-columns:1fr;gap:12px}#winery-map{height:430px;height:min(55vh,460px);min-height:320px}.map-panel{max-height:none}.map-panel h3{margin-top:16px}.map-legend{gap:12px;font-size:.72rem}.view-switch button{padding-left:.65rem;padding-right:.65rem}.map-footnote{font-size:.72rem}}
+</style><style>.stock-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 8px}
+.stock-tabs button{padding:8px 13px;min-height:37px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.88rem;border-radius:24px;font-weight:600}
+.stock-tabs button[aria-pressed="true"]{color:#fff;background:#70273d;border-color:#70273d}
+#survey-note{margin:.5rem 0 1rem;line-height:1.45;max-width:90ch}
+.survey-source{font-size:.82rem;line-height:1.43;margin:5px 0;color:#625849;overflow-wrap:anywhere}
+.label-thumb .film-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 56%}
+#label-large.turn,.film-thumb img.turn{transform:rotate(180deg)}
+.rk-slot.rk-column{outline:2px dashed #ffcd6c;outline-offset:-3px;background-color:#ffe9a680;opacity:1}
+.rk-slot.rk-column span{color:#302721}
+.rk-slot.rk-other span,.rack-key .rk-other{background:#5c6172;color:white}
+#grid .card[data-stock="drunk"] .stock{color:#745953}
+.priority-order{display:inline-block;background:#f1e0d9;color:#652832;margin:0 .4em 0 0;padding:2px 6px;border-radius:4px;font-size:.79rem}
+@media(max-width:540px){.stock-tabs{gap:5px}.stock-tabs button{font-size:.8rem;padding:7px 10px}#survey-note{font-size:.8rem}}
 </style><style id="label-styles">
 .label-thumb{width:100%;border:0;background:transparent;padding:4px;border-radius:6px}.label-thumb:hover{background:#efeae1}.photo-frame{--photo-height:150px;display:flex;align-items:flex-end;justify-content:center;width:100%;height:var(--photo-height);overflow:hidden}.bottle-view{position:relative;display:block;width:min(100%,calc(var(--photo-height) * var(--ratio)));aspect-ratio:var(--ratio);overflow:hidden}.bottle-view img{position:absolute;display:block;height:auto;max-width:none}.flat-frame{align-items:center}.flat-frame img{width:100%;height:100%;object-fit:contain}.label-missing{height:158px;display:grid;place-items:center;color:var(--muted);font-size:.8rem;background:#f2eee7;border-radius:8px}
 #label-dialog{width:min(620px,calc(100vw - 24px));max-height:92vh;max-height:92dvh;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);overflow:auto}#label-dialog::backdrop{background:#181115bf}.label-dialog-heading{display:flex;justify-content:space-between;align-items:start;gap:16px}.label-dialog-heading h2{font:1.3rem/1.3 Georgia,serif;margin:4px 0 12px}#label-close{flex-shrink:0}#label-large{display:block;width:100%;height:53vh;height:53dvh;object-fit:contain;background:#fff;border-radius:8px}#label-dialog [hidden]{display:none!important}#label-toggle{margin-top:10px;font-size:.85rem}#label-dialog p{margin:10px 0 0;font-size:.8rem}#label-source{overflow-wrap:anywhere}
 </style></head><body>
 <header class="appbar wrap"><h1>Cellar</h1></header>
 <main class="wrap">
-<div class="viewbar"><div class="view-switch" role="group" aria-label="Cellar view"><button id="view-wines" aria-pressed="true">Wines</button><button id="view-windows" aria-pressed="false">Drinking windows</button><button id="view-map" aria-pressed="false">Map</button></div><span id="count" class="meta"></span></div>
-<section class="browse"><label class="search-label"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search wines, grapes, regions…"></label><details id="filters-panel"><summary>Filters</summary><div class="filters"><label>Sweetness<select id="sweet"><option value="">All categories</option></select></label><label>Type<select id="type"><option value="">All types</option></select></label><label>Region<select id="region"><option value="">All regions</option></select></label><label>Drinking status<select id="drink"><option value="">All statuses</option><option>Drink now</option><option>Hold</option><option value="Past window">Past window / estimate</option><option>Unknown</option></select></label><label>Window basis<select id="basis"><option value="">All evidence</option><option value="published">Published windows</option><option value="estimated">All estimates</option><option value="related">Related wines or vintages</option><option value="style">Style comparisons</option></select></label><button type="button" id="clear-filters">Clear filters</button></div></details></section>
+<div class="viewbar"><div class="view-switch" role="group" aria-label="Cellar view"><button id="view-wines" aria-pressed="true">Wines</button><button id="view-racks" aria-pressed="false">Racks</button><button id="view-windows" aria-pressed="false">Drinking windows</button><button id="view-map" aria-pressed="false">Map</button></div><span id="count" class="meta"></span></div>
+<section class="browse"><label class="search-label"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search wines, grapes, regions…"></label><details id="filters-panel"><summary>Filters</summary><div class="filters"><label>Ownership<select id="owner"><option value="">Everyone</option><option value="shared">Shared</option><option value="mine">Mine</option><option value="unknown">Unconfirmed</option></select></label><label>Sweetness<select id="sweet"><option value="">All categories</option></select></label><label>Type<select id="type"><option value="">All types</option></select></label><label>Region<select id="region"><option value="">All regions</option></select></label><label>Drinking status<select id="drink"><option value="">All statuses</option><option>Drink now</option><option>Hold</option><option value="Past window">Past window / estimate</option><option>Unknown</option></select></label><label>Window basis<select id="basis"><option value="">All evidence</option><option value="published">Published windows</option><option value="estimated">All estimates</option><option value="related">Related wines or vintages</option><option value="style">Style comparisons</option></select></label><button type="button" id="clear-filters">Clear filters</button></div></details></section>
+<nav class="stock-tabs" aria-label="Stock"><button data-mode="seen">In cellar</button><button data-mode="priority">Shared · drink first</button><button data-mode="check">Check</button><button data-mode="drunk">Drunk</button><button data-mode="all">All</button></nav>
+<p class="meta" id="survey-note"></p>
 <p id="status" role="status" aria-live="polite"></p>
 <section id="timeline" hidden><div class="timeline-toolbar"><div><h2>When to open them</h2><p id="timeline-summary" class="meta"></p></div><label>Years ahead<select id="horizon"><option value="5">5 years</option><option value="10" selected>10 years</option><option value="20">20 years</option></select></label></div><p class="timeline-key meta">Striped bars are estimates. Solid bars use published or personal dates. These are guides, not expiry dates.</p><div id="timeline-chart"></div><div id="timeline-partial"></div><div id="timeline-undated"></div></section>
+<section id="rack-view" hidden aria-label="Bottle locations">
+  <div class="rack-top">
+    <div class="rack-tabs" role="group" aria-label="Choose rack">
+      <button type="button" data-rack="main">Main rack</button>
+      <button type="button" data-rack="small">Small rack</button>
+    </div>
+    <button type="button" id="rack-settings">Rack setup</button>
+  </div>
+  <div class="rack-layout">
+    <section class="rack-surface">
+      <div id="rack-mode">
+        <span id="rack-levels">A on top · B–R below</span>
+        <div role="group" aria-label="Main rack view" class="rack-tabs">
+          <button type="button" id="rk-plan">Grid</button>
+          <button type="button" id="rk-picture">Photo</button>
+        </div>
+      </div>
+      <input type="file" id="rk-pick" hidden accept="image/jpeg">
+      <p id="rk-photo-note" hidden></p>
+      <p id="rack-readout" aria-live="polite" hidden></p>
+      <div id="rack-board"></div>
+      <div class="rack-key">
+        <span><i class="rk-red"></i>Red</span><span><i class="rk-white"></i>White</span>
+        <span><i class="rk-other"></i>Other / unknown</span>
+        <span><i class="rk-blank"></i>Unassigned</span>
+        <span><i class="rk-near"></i>At or past window end</span>
+      </div>
+      <p class="meta" id="rack-stat"></p>
+    </section>
+    <div class="rack-panel">
+      <div id="rack-inspect"></div>
+      <p class="meta" id="rack-notice" role="status"></p>
+      <div class="rack-finder">
+        <h3 id="rack-find-title">Find a bottle</h3>
+        <label>Wine<select id="rack-wine"></select></label>
+        <div id="rack-focus"></div>
+      </div>
+      <p class="meta">≈ marks a position inferred from the recording order. A highlighted column means the exact slot is unknown. Moves stay in this browser. Use Rack setup to save the layout.</p>
+      <button id="album-btn" type="button">Open private photos</button><input id="album-file" hidden type="file" accept=".json,application/json">
+    </div>
+  </div>
+  <dialog id="rack-setup" aria-labelledby="rack-setup-title">
+    <div class="rack-top"><h2 id="rack-setup-title">Rack setup</h2><button type="button" id="rack-close" autofocus>Close</button></div>
+    <form id="rack-size">
+      <h3>Main rack</h3>
+      <div class="rack-measures">
+        <label>Rows<input id="main-rows" required type="number" min="1" max="26"></label>
+        <label>Columns<input id="main-cols" required type="number" min="1" max="30"></label>
+        <label>Columns on left<input id="main-split" required type="number" min="0" max="30"></label>
+      </div>
+      <p class="meta">Looking at the front, row A rests on top. The left side is yours and the right side is shared. Changing the split updates automatic ownership.</p>
+      <p class="meta">The photo view fits 18 rows and 10 columns. Use the straight-on photo with the doors open.</p>
+      <h3>Small rack</h3>
+      <div class="rack-measures">
+        <label>Rows<input id="small-rows" required type="number" min="1" max="26"></label>
+        <label>Columns<input id="small-cols" required type="number" min="1" max="30"></label>
+      </div>
+      <p class="meta">Ownership starts unconfirmed here. You can set it per bottle in either rack.</p>
+      <button class="rack-go">Save layout</button>
+    </form>
+    <hr>
+    <button type="button" id="rk-forget" hidden>Remove saved front photo</button>
+    <h3>Transfer locations</h3>
+    <p class="meta">The file contains both layouts, wine IDs, slots and ownership. Loading it replaces this browser’s rack map only.</p>
+    <div class="rack-actions">
+      <button type="button" id="rack-export">Save rack file</button>
+      <button type="button" id="rack-import">Load rack file</button>
+      <input type="file" accept=".json,application/json" id="rack-file" hidden>
+    </div>
+    <p id="rack-error" role="alert"></p>
+  </dialog>
+</section>
 <section id="winery-map-view" hidden aria-label="Winery map">
   <div class="map-toolbar"><div><h2>Where the wines come from</h2><p id="map-summary" class="meta"></p></div><div class="map-actions"><label>Country<select id="map-country"><option value="">All countries</option></select></label><button type="button" id="map-fit">Show all pins</button></div></div>
   <div class="map-legend meta"><span><i class="map-dot"></i> Producer site</span><span><i class="map-dot approximate"></i> Approximate town / area</span></div>
@@ -706,8 +882,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <section id="grid" class="grid"></section>
 </main>
+<script type="application/json" id="survey">{"extra":[{"iWine":"9800000180","Wine":"Schloss Johannisberg · Riesling","Vintage":"?","Producer":"Schloss Johannisberg","Region":"Rheingau","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800001100","Wine":"Viognier · dog on label","Vintage":"2015","Producer":"Viognier","Region":"","Country":"","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800001545","Wine":"Château Tour St Bonnet · Médoc Cru Bourgeois","Vintage":"2010","Producer":"Château Tour St Bonnet","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800002470","Wine":"Puritan · cider","Vintage":"2019?","Producer":"Puritan","Region":"","Country":"","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800003020","Wine":"Vigna Lenuzza · Merlot","Vintage":"?","Producer":"Vigna Lenuzza","Region":"","Country":"","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800003590","Wine":"Champagne Brut · MM monogram","Vintage":"?","Producer":"Champagne Brut","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800004350","Wine":"Hughes & Béguet · Arbois Pupillin","Vintage":"2009?","Producer":"Hughes & Béguet","Region":"Jura","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800004890","Wine":"Château Coutet · Barsac","Vintage":"?","Producer":"Château Coutet","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9800005860","Wine":"Château Batailley · Pauillac","Vintage":"2005","Producer":"Château Batailley","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800006300","Wine":"Louis Chèze · Ro-Rée Saint-Joseph","Vintage":"2014","Producer":"Louis Chèze","Region":"Rhône","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800006950","Wine":"Château Potensac · Médoc","Vintage":"2010","Producer":"Château Potensac","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800008700","Wine":"Mulled wine","Vintage":"?","Producer":"Mulled wine","Region":"","Country":"","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800009400","Wine":"La Rioja Alta · Gran Reserva 890","Vintage":"2004","Producer":"La Rioja Alta","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800009960","Wine":"La Rioja Alta · Gran Reserva 904","Vintage":"2001","Producer":"La Rioja Alta","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800010460","Wine":"La Rioja Alta · Gran Reserva 904","Vintage":"2005","Producer":"La Rioja Alta","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800010860","Wine":"The Society’s Exhibition · La Rioja Alta Selección Especial Reserva","Vintage":"2021","Producer":"The Society’s Exhibition","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800011280","Wine":"Domaine du Tunnel · Stéphane Robert Cornas","Vintage":"2015","Producer":"Domaine du Tunnel","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800011755","Wine":"The Society’s Exhibition · Margaux","Vintage":"2016","Producer":"The Society’s Exhibition","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800012185","Wine":"Château Macquin · Saint-Georges-Saint-Émilion","Vintage":"2016?","Producer":"Château Macquin","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800012540","Wine":"La Réserve de Léoville Barton · Saint-Julien","Vintage":"2017","Producer":"La Réserve de Léoville Barton","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800012960","Wine":"Château Haut-Batailley · Pauillac","Vintage":"2010","Producer":"Château Haut-Batailley","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800013350","Wine":"Les Fiefs de Lagrange · Saint-Julien","Vintage":"2010","Producer":"Les Fiefs de Lagrange","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800013730","Wine":"The Society’s Exhibition · Pauillac","Vintage":"2015","Producer":"The Society’s Exhibition","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800015040","Wine":"Piper-Heidsieck · Rare Millésime Champagne","Vintage":"2002","Producer":"Piper-Heidsieck","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800015740","Wine":"Lamblot · Champagne","Vintage":"?","Producer":"Lamblot","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800016500","Wine":"The Society’s Exhibition · Brunello di Montalcino","Vintage":"2020","Producer":"The Society’s Exhibition","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800016920","Wine":"Poderi Colla · Barolo Dardi Le Rose Bussia","Vintage":"2010","Producer":"Poderi Colla","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800017440","Wine":"Canalicchio di Sopra · Brunello di Montalcino","Vintage":"2016","Producer":"Canalicchio di Sopra","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"4"},{"iWine":"9800018345","Wine":"G.D. Vajra · Langhe Nebbiolo","Vintage":"2018","Producer":"G.D. Vajra","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800019750","Wine":"Massolino · Barolo","Vintage":"?","Producer":"Massolino","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800020165","Wine":"Il Poggione · Brunello di Montalcino","Vintage":"2018","Producer":"Il Poggione","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800020630","Wine":"Filetta di Lamole · Chianti Classico","Vintage":"2016","Producer":"Filetta di Lamole","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"2"},{"iWine":"9800021410","Wine":"Argiano · Brunello di Montalcino","Vintage":"2010","Producer":"Argiano","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800023170","Wine":"Briego · Vendimia Seleccionada Ribera del Duero","Vintage":"?","Producer":"Briego","Region":"Castilla y León","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800023590","Wine":"Freixenet 0.0 · sparkling","Vintage":"?","Producer":"Freixenet 0.0","Region":"","Country":"","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800024040","Wine":"Domaine Lathuilière Gravallon · Roche Noire Beaujolais Blanc","Vintage":"?","Producer":"Domaine Lathuilière Gravallon","Region":"Beaujolais","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800024500","Wine":"Domaine Labruyère · Le Clos du Moulin-à-Vent Monopole","Vintage":"2017","Producer":"Domaine Labruyère","Region":"Beaujolais","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800024960","Wine":"Domaine Weinbach · Schlossberg Grand Cru Riesling Cuvée Ste Catherine","Vintage":"2014","Producer":"Domaine Weinbach","Region":"Alsace","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800025400","Wine":"Tyrrell’s · Stevens Hunter Semillon","Vintage":"2011","Producer":"Tyrrell’s","Region":"","Country":"Australia","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800025845","Wine":"Grabenwerk · Grüner Veltliner","Vintage":"?","Producer":"Grabenwerk","Region":"","Country":"","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800026160","Wine":"Grosset · Polish Hill Riesling","Vintage":"2016?","Producer":"Grosset","Region":"","Country":"Australia","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801000100","Wine":"Porta 6 · tram label","Vintage":"?","Producer":"Porta 6","Region":"","Country":"Portugal","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"2"},{"iWine":"9801001265","Wine":"Canti · Prosecco","Vintage":"2023?","Producer":"Canti","Region":"","Country":"Italy","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801001810","Wine":"Freixenet 0.0 · sparkling","Vintage":"?","Producer":"Freixenet 0.0","Region":"","Country":"","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801002550","Wine":"Château La Gaffelière · Saint-Émilion Premier Grand Cru Classé","Vintage":"2003","Producer":"Château La Gaffelière","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801002960","Wine":"Clos La Gaffelière · Saint-Émilion","Vintage":"2011","Producer":"Clos La Gaffelière","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801003415","Wine":"Pierre André · Corton Les Chaumes Grand Cru","Vintage":"2010","Producer":"Pierre André","Region":"Burgundy","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801003825","Wine":"Muscadet Sèvre et Maine sur lie","Vintage":"2008","Producer":"Muscadet Sèvre et Maine sur lie","Region":"Loire Valley","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801004260","Wine":"Comte Leloup · Château de Chasseloir Muscadet Sèvre et Maine sur lie","Vintage":"2014?","Producer":"Comte Leloup","Region":"Loire Valley","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801004605","Wine":"Jean-Maurice Raffault · Chinon","Vintage":"2023","Producer":"Jean-Maurice Raffault","Region":"Loire Valley","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801006500","Wine":"Giovanni Rosso · Barolo Serra","Vintage":"2015","Producer":"Giovanni Rosso","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802001100","Wine":"Malpuesto · Rioja","Vintage":"?","Producer":"Malpuesto","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802002575","Wine":"Champagne Brut · MM monogram","Vintage":"?","Producer":"Champagne Brut","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802002945","Wine":"Château Thivin · Côte de Brouilly Cuvée Zaccharie","Vintage":"2022","Producer":"Château Thivin","Region":"Beaujolais","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802003345","Wine":"Briego · Reserva Ribera del Duero","Vintage":"?","Producer":"Briego","Region":"Castilla y León","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802003675","Wine":"Briego · Vendimia Seleccionada Ribera del Duero","Vintage":"?","Producer":"Briego","Region":"Castilla y León","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802004090","Wine":"Abel Mendoza · Rioja, green motif","Vintage":"?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802006800","Wine":"Abel Mendoza · Tempranillo Grano a Grano Rioja","Vintage":"?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803001705","Wine":"Côte-Rôtie · Les Grandes Places","Vintage":"?","Producer":"Côte-Rôtie","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803002762","Wine":"Georges Vernay · Côte-Rôtie Blonde du Seigneur","Vintage":"?","Producer":"Georges Vernay","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803003080","Wine":"Domaine de Corps de Loup · Côte-Rôtie","Vintage":"?","Producer":"Domaine de Corps de Loup","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803003420","Wine":"Muga · Rioja Rosado","Vintage":"?","Producer":"Muga","Region":"Rioja","Country":"Spain","Type":"Rosé","Color":"Rosé","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803005235","Wine":"Peter Jakob Kühn · Riesling","Vintage":"?","Producer":"Peter Jakob Kühn","Region":"Rheingau","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9804000225","Wine":"Château du Moulin-à-Vent · Les Vérillats","Vintage":"2015","Producer":"Château du Moulin-à-Vent","Region":"Beaujolais","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9804000556","Wine":"Selbach-Oster · Zeltinger Riesling Kabinett trocken","Vintage":"2012","Producer":"Selbach-Oster","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9806000560","Wine":"Paul Jaboulet Aîné · Hermitage Le Chevalier de Stérimberg","Vintage":"?","Producer":"Paul Jaboulet Aîné","Region":"Rhône","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9806001650","Wine":"Jean-Luc Colombo · Cornas","Vintage":"?","Producer":"Jean-Luc Colombo","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9806002015","Wine":"Trimbach · Ribeauvillé","Vintage":"?","Producer":"Trimbach","Region":"Alsace","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9807001300","Wine":"Peller Estates · Vidal Icewine Niagara","Vintage":"2017","Producer":"Peller Estates","Region":"Niagara","Country":"Canada","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807002300","Wine":"M. Chapoutier · La Muse de R.W. Saint-Péray","Vintage":"2012","Producer":"M. Chapoutier","Region":"Rhône","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9807003160","Wine":"M. Chapoutier · Le Coufis","Vintage":"?","Producer":"M. Chapoutier","Region":"","Country":"","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807004390","Wine":"Château Climens · Barsac","Vintage":"2009","Producer":"Château Climens","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807004900","Wine":"Taylor’s · Vintage Port","Vintage":"1994","Producer":"Taylor’s","Region":"","Country":"Portugal","Type":"Port","Color":"Red","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807005425","Wine":"M. Chapoutier · Le Coufis","Vintage":"?","Producer":"M. Chapoutier","Region":"","Country":"","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807005840","Wine":"Domaine Weinbach · Pinot Gris Altenbourg","Vintage":"2012","Producer":"Domaine Weinbach","Region":"Alsace","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9807006345","Wine":"Markus Molitor · Zeltinger Sonnenuhr Riesling Spätlese","Vintage":"2009","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809000210","Wine":"Markus Molitor · Mandelgraben Riesling Eiswein","Vintage":"2009","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809000535","Wine":"Château Sigalas Rabaud · Sauternes","Vintage":"2010","Producer":"Château Sigalas Rabaud","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809000920","Wine":"Muscat de Beaumes-de-Venise","Vintage":"2013","Producer":"Muscat de Beaumes-de-Venise","Region":"Rhône","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809001245","Wine":"Berthet-Bondet · Château-Chalon","Vintage":"2009","Producer":"Berthet-Bondet","Region":"Jura","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809001780","Wine":"Markus Molitor · Erdener Treppchen Riesling Auslese **","Vintage":"2011","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809002180","Wine":"Peter Jakob Kühn · Lenchen Riesling Beerenauslese","Vintage":"2014","Producer":"Peter Jakob Kühn","Region":"Rheingau","Country":"Germany","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809003190","Wine":"Viranel · Gourmandise Cartagène N°172","Vintage":"?","Producer":"Viranel","Region":"","Country":"","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809003650","Wine":"Domaine Huet · Le Haut-Lieu Sec Vouvray","Vintage":"2013","Producer":"Domaine Huet","Region":"Loire Valley","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809004230","Wine":"Barmès-Buecher · Gewurztraminer Pfersigberg Vendanges Tardives","Vintage":"2007","Producer":"Barmès-Buecher","Region":"Alsace","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9810000010","Wine":"Hugel · Pinot Gris","Vintage":"?","Producer":"Hugel","Region":"Alsace","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9810000370","Wine":"Château Doisy-Daëne · Barsac","Vintage":"2010","Producer":"Château Doisy-Daëne","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9810000770","Wine":"Markus Molitor · Erdener Treppchen Riesling Auslese **","Vintage":"2011?","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000001","Wine":"Château Mont-Redon · Châteauneuf-du-Pape","Vintage":"2005","Producer":"Château Mont-Redon","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000002","Wine":"Zind · white","Vintage":"?","Producer":"Zind","Region":"","Country":"","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000003","Wine":"Prieuré de Saint Jean de Bébian · Grand Vin du Languedoc","Vintage":"2008","Producer":"Prieuré de Saint Jean de Bébian","Region":"Languedoc","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000005","Wine":"Prieuré de Saint Jean de Bébian · Grand Vin du Languedoc","Vintage":"2012","Producer":"Prieuré de Saint Jean de Bébian","Region":"Languedoc","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000006","Wine":"Gevrey-Chambertin","Vintage":"2012","Producer":"Gevrey-Chambertin","Region":"Burgundy","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000007","Wine":"Château Marquis de Terme · Margaux","Vintage":"?","Producer":"Château Marquis de Terme","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000008","Wine":"Château Mont-Redon · Lirac","Vintage":"2015","Producer":"Château Mont-Redon","Region":"Rhône","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000011","Wine":"Rioja · Zárate?","Vintage":"?","Producer":"Rioja","Region":"Rioja","Country":"Spain","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000012","Wine":"Abel Mendoza · Rioja","Vintage":"?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000013","Wine":"Abel Mendoza · Malvasía Rioja","Vintage":"2015?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"}],"items":{"3915182":{"state":"check","records":[]},"3925542":{"state":"check","records":[]},"2580951":{"state":"check","records":[]},"3000949":{"state":"drunk","records":[]},"3927594":{"state":"drunk","records":[]},"3715108":{"state":"check","records":[]},"3537189":{"state":"seen","records":[{"key":"1-5000","who":"u","at":"main:K6"}]},"3927601":{"state":"drunk","records":[]},"2155554":{"state":"drunk","records":[]},"2019347":{"state":"drunk","records":[]},"3642716":{"state":"drunk","records":[]},"4736332":{"state":"drunk","records":[]},"3927610":{"state":"drunk","records":[]},"3597832":{"state":"seen","records":[{"key":"1-5370","who":"u","at":"main:L6"}]},"1967307":{"state":"drunk","records":[]},"5080266":{"state":"drunk","records":[]},"1773664":{"state":"drunk","records":[]},"2062551":{"state":"seen","records":[{"key":"3-775","who":"s","at":"main:B9"}]},"3597826":{"state":"seen","records":[{"key":"1-7565","who":"u","at":"main:R6"}]},"3579202":{"state":"seen","records":[{"key":"1-5750","who":"u","at":"main:M6"}]},"2485969":{"state":"drunk","records":[]},"2253566":{"state":"seen","records":[{"key":"3-2450","who":"s","at":"main:F9"}]},"2635099":{"state":"seen","records":[{"key":"2-5830","who":"s","col":"main:7"}]},"2493750":{"state":"seen","records":[{"key":"2-5475","who":"s","col":"main:7"}]},"2462683":{"state":"seen","records":[{"key":"3-3810","who":"s","at":"main:K9"}]},"2191443":{"state":"check","records":[]},"4772247":{"state":"drunk","records":[]},"2322797":{"state":"seen","records":[{"key":"3-2120","who":"s","at":"main:E9"}]},"2306413":{"state":"seen","records":[{"key":"3-1295","who":"s","at":"main:C9"}]},"2416974":{"state":"seen","records":[{"key":"2-90","who":"u","area":"Main rack"}]},"3706225":{"state":"seen","records":[{"key":"1-7255","who":"u","at":"main:Q6"}]},"694315":{"state":"seen","records":[{"key":"0-7390","who":"m","col":"main:2"},{"key":"0-7710","who":"m","col":"main:2"},{"key":"0-8020","who":"m","col":"main:2"}]},"3109723":{"state":"drunk","records":[]},"2854509":{"state":"drunk","records":[]},"3125200":{"state":"drunk","records":[]},"1611566":{"state":"drunk","records":[]},"2832895":{"state":"seen","records":[{"key":"1-6895","who":"u","at":"main:P6"}]},"3205179":{"state":"drunk","records":[]},"3087415":{"state":"seen","records":[{"key":"col8-9","who":"s","at":"main:J8"},{"key":"col8-10","who":"s","at":"main:K8"}]},"5080257":{"state":"drunk","records":[]},"4776416":{"state":"drunk","records":[]},"5080253":{"state":"drunk","records":[]},"1129116":{"state":"drunk","records":[]},"5080250":{"state":"drunk","records":[]},"1928597":{"state":"drunk","records":[]},"1502302":{"state":"seen","records":[{"key":"3-4500","who":"s","col":"main:9"}]},"2021096":{"state":"drunk","records":[]},"2247720":{"state":"check","records":[]},"2121316":{"state":"seen","records":[{"key":"3-5720","who":"s","col":"main:9"}]},"5080265":{"state":"drunk","records":[]},"880836":{"state":"seen","records":[{"key":"9-2580","who":"u","at":"small:B4"}]},"1745975":{"state":"seen","records":[{"key":"2-5040","who":"s","col":"main:7"}]},"2983049":{"state":"seen","records":[{"key":"2-4565","who":"s","col":"main:7"}]},"2502952":{"state":"seen","records":[{"key":"2-7505","who":"s","col":"main:7"}]},"2468807":{"state":"seen","records":[{"key":"2-7130","who":"s","col":"main:7"}]},"2539544":{"state":"seen","records":[{"key":"2-6410","who":"s","col":"main:7"}]},"1383082":{"state":"check","records":[]},"3275740":{"state":"drunk","records":[]},"2116072":{"state":"drunk","records":[]},"1759283":{"state":"seen","records":[{"key":"3-4855","who":"s","col":"main:9"}]},"2424110":{"state":"drunk","records":[]},"3436363":{"state":"drunk","records":[]},"2031815":{"state":"seen","records":[{"key":"3-355","who":"s","at":"main:A9"}]},"2390889":{"state":"drunk","records":[]},"2907445":{"state":"check","records":[]},"1494495":{"state":"drunk","records":[]},"3105373":{"state":"drunk","records":[]},"3275666":{"state":"drunk","records":[]},"4106902":{"state":"drunk","records":[]},"3503417":{"state":"drunk","records":[]},"2907068":{"state":"drunk","records":[]},"2359443":{"state":"drunk","records":[]},"1900743":{"state":"drunk","records":[]},"1462605":{"state":"drunk","records":[]},"3145733":{"state":"drunk","records":[]},"2693646":{"state":"seen","records":[{"key":"col8-4","who":"s","at":"main:D8"}]},"2257828":{"state":"seen","records":[{"key":"2-6140","who":"s","col":"main:7"}]},"3490468":{"state":"seen","records":[{"key":"1-6080","who":"u","at":"main:N6"}]},"3692884":{"state":"check","records":[]},"2921820":{"state":"drunk","records":[]},"3755976":{"state":"drunk","records":[]},"1632382":{"state":"check","records":[]},"1859405":{"state":"seen","records":[{"key":"7-3650","who":"u","at":"small:D1"}]},"1642783":{"state":"seen","records":[{"key":"3-4190","who":"s","col":"main:9"}]},"4106903":{"state":"drunk","records":[]},"2904698":{"state":"drunk","records":[]},"3019386":{"state":"drunk","records":[]},"2208890":{"state":"drunk","records":[]},"2071808":{"state":"check","records":[]},"2499640":{"state":"seen","records":[{"key":"2-1700","who":"s","col":"main:7"}]},"2582552":{"state":"seen","records":[{"key":"0-22855","who":"S","at":"main:C5"},{"key":"2-2155","who":"s","col":"main:7"}]},"2444700":{"state":"drunk","records":[]},"2244729":{"state":"drunk","records":[]},"1560585":{"state":"drunk","records":[]},"2165067":{"state":"drunk","records":[]},"2289676":{"state":"drunk","records":[]},"1808056":{"state":"drunk","records":[]},"5080245":{"state":"drunk","records":[]},"3927598":{"state":"drunk","records":[]},"9800000180":{"state":"seen","records":[{"key":"0-180","who":"u","area":"Beside rack"}]},"9800001100":{"state":"seen","records":[{"key":"0-1100","who":"u","area":"Beside rack"}]},"9800001545":{"state":"seen","records":[{"key":"0-1545","who":"u","area":"Beside rack"}]},"9800002470":{"state":"seen","records":[{"key":"0-2470","who":"m","at":"main:A1"}]},"9800003020":{"state":"check","records":[{"key":"0-3020","who":"m","at":"main:B1"}]},"9800003590":{"state":"seen","records":[{"key":"0-3590","who":"m","at":"main:C1"}]},"9800004350":{"state":"seen","records":[{"key":"0-4350","who":"u","at":"small:E1"}]},"9800004890":{"state":"seen","records":[{"key":"0-4890","who":"u","area":"Small · bottom"}]},"9800005860":{"state":"seen","records":[{"key":"0-5860","who":"m","at":"main:G2"}]},"9800006300":{"state":"seen","records":[{"key":"0-6300","who":"m","at":"main:I2"}]},"9800006950":{"state":"seen","records":[{"key":"0-6950","who":"m","at":"main:J2"}]},"9800008700":{"state":"seen","records":[{"key":"0-8700","who":"m","col":"main:3"}]},"9800009400":{"state":"seen","records":[{"key":"0-9400","who":"m","col":"main:3"}]},"9800009960":{"state":"seen","records":[{"key":"0-9960","who":"m","col":"main:3"}]},"9800010460":{"state":"seen","records":[{"key":"0-10460","who":"m","col":"main:3"}]},"9800010860":{"state":"seen","records":[{"key":"0-10860","who":"m","col":"main:3"}]},"9800011280":{"state":"seen","records":[{"key":"0-11280","who":"m","col":"main:3"}]},"9800011755":{"state":"seen","records":[{"key":"0-11755","who":"m","col":"main:3"}]},"9800012185":{"state":"seen","records":[{"key":"0-12185","who":"m","col":"main:3"}]},"9800012540":{"state":"seen","records":[{"key":"0-12540","who":"m","col":"main:3"}]},"9800012960":{"state":"seen","records":[{"key":"0-12960","who":"m","col":"main:3"}]},"9800013350":{"state":"seen","records":[{"key":"0-13350","who":"m","col":"main:3"}]},"9800013730":{"state":"seen","records":[{"key":"0-13730","who":"m","col":"main:3"}]},"9800015040":{"state":"seen","records":[{"key":"0-15040","who":"m","at":"main:A4"}]},"9800015740":{"state":"seen","records":[{"key":"0-15740","who":"m","col":"main:4"}]},"9800016500":{"state":"seen","records":[{"key":"0-16500","who":"m","col":"main:4"}]},"9800016920":{"state":"seen","records":[{"key":"0-16920","who":"m","col":"main:4"}]},"9800017440":{"state":"seen","records":[{"key":"0-17440","who":"m","col":"main:4"},{"key":"0-17810","who":"m","col":"main:4"},{"key":"0-18810","who":"m","col":"main:4"},{"key":"0-19400","who":"m","col":"main:4"}]},"9800018345":{"state":"seen","records":[{"key":"0-18345","who":"m","col":"main:4"}]},"9800019750":{"state":"seen","records":[{"key":"0-19750","who":"m","col":"main:4"}]},"9800020165":{"state":"seen","records":[{"key":"0-20165","who":"m","col":"main:4"}]},"9800020630":{"state":"seen","records":[{"key":"0-20630","who":"m","col":"main:4"},{"key":"0-21040","who":"m","col":"main:4"}]},"9800021410":{"state":"seen","records":[{"key":"0-21410","who":"m","col":"main:4"}]},"9800023170":{"state":"seen","records":[{"key":"0-23170","who":"S","at":"main:D5"}]},"9800023590":{"state":"seen","records":[{"key":"0-23590","who":"u","at":"main:E5"}]},"9800024040":{"state":"seen","records":[{"key":"0-24040","who":"M","col":"main:5"}]},"9800024500":{"state":"seen","records":[{"key":"0-24500","who":"M","col":"main:5"}]},"9800024960":{"state":"seen","records":[{"key":"0-24960","who":"M","col":"main:5"}]},"9800025400":{"state":"seen","records":[{"key":"0-25400","who":"M","col":"main:5"}]},"9800025845":{"state":"seen","records":[{"key":"0-25845","who":"M","col":"main:5"}]},"9800026160":{"state":"seen","records":[{"key":"0-26160","who":"M","col":"main:5"}]},"9801000100":{"state":"seen","records":[{"key":"1-100","who":"S","at":"main:A6"},{"key":"1-640","who":"s","at":"main:B6"}],"uncertain":true},"9801001265":{"state":"seen","records":[{"key":"1-1265","who":"s","at":"main:C6"}]},"9801001810":{"state":"seen","records":[{"key":"1-1810","who":"u","at":"main:D6"}]},"9801002550":{"state":"seen","records":[{"key":"1-2550","who":"u","at":"main:E6"}]},"9801002960":{"state":"seen","records":[{"key":"1-2960","who":"u","at":"main:F6"}]},"9801003415":{"state":"seen","records":[{"key":"1-3415","who":"u","at":"main:G6"}]},"9801003825":{"state":"seen","records":[{"key":"1-3825","who":"u","at":"main:H6"}]},"9801004260":{"state":"seen","records":[{"key":"1-4260","who":"u","at":"main:I6"}]},"9801004605":{"state":"seen","records":[{"key":"1-4605","who":"u","at":"main:J6"}]},"9801006500":{"state":"seen","records":[{"key":"1-6500","who":"u","at":"main:O6"}]},"9802001100":{"state":"seen","records":[{"key":"2-1100","who":"s","col":"main:7"}]},"9802002575":{"state":"seen","records":[{"key":"2-2575","who":"s","col":"main:7"}]},"9802002945":{"state":"seen","records":[{"key":"2-2945","who":"s","col":"main:7"}]},"9802003345":{"state":"seen","records":[{"key":"2-3345","who":"s","col":"main:7"}]},"9802003675":{"state":"seen","records":[{"key":"2-3675","who":"s","col":"main:7"}]},"9802004090":{"state":"seen","records":[{"key":"2-4090","who":"s","col":"main:7"}]},"9802006800":{"state":"seen","records":[{"key":"2-6800","who":"s","col":"main:7"}]},"9803001705":{"state":"seen","records":[{"key":"3-1705","who":"s","at":"main:D9"}]},"9803002762":{"state":"seen","records":[{"key":"3-2762","who":"s","at":"main:G9"}]},"9803003080":{"state":"seen","records":[{"key":"3-3080","who":"s","at":"main:H9"}]},"9803003420":{"state":"seen","records":[{"key":"3-3420","who":"s","at":"main:I9"}]},"9803005235":{"state":"seen","records":[{"key":"3-5235","who":"s","col":"main:9"}]},"9804000225":{"state":"seen","records":[{"key":"4-225","who":"s","area":"Main · 9 or 10"}]},"9804000556":{"state":"seen","records":[{"key":"4-556","who":"s","area":"Main · 9 or 10"}]},"9806000560":{"state":"seen","records":[{"key":"6-560","who":"S","area":"Wooden case"}]},"9806001650":{"state":"seen","records":[{"key":"6-1650","who":"s","area":"Wooden case"}]},"9806002015":{"state":"seen","records":[{"key":"6-2015","who":"M","area":"Wooden case"}]},"9807001300":{"state":"seen","records":[{"key":"7-1300","who":"u","at":"small:A1"}]},"9807002300":{"state":"seen","records":[{"key":"7-2300","who":"u","at":"small:B1"}]},"9807003160":{"state":"seen","records":[{"key":"7-3160","who":"u","at":"small:C1"}]},"9807004390":{"state":"seen","records":[{"key":"7-4390","who":"u","at":"small:A2"}]},"9807004900":{"state":"seen","records":[{"key":"7-4900","who":"u","at":"small:B2"}]},"9807005425":{"state":"seen","records":[{"key":"7-5425","who":"u","at":"small:C2"}]},"9807005840":{"state":"seen","records":[{"key":"7-5840","who":"u","at":"small:D2"}]},"9807006345":{"state":"seen","records":[{"key":"7-6345","who":"u","at":"small:E2"}]},"9809000210":{"state":"seen","records":[{"key":"9-210","who":"u","at":"small:A3"}]},"9809000535":{"state":"seen","records":[{"key":"9-535","who":"u","at":"small:B3"}]},"9809000920":{"state":"seen","records":[{"key":"9-920","who":"u","at":"small:C3"}]},"9809001245":{"state":"seen","records":[{"key":"9-1245","who":"u","at":"small:D3"}]},"9809001780":{"state":"seen","records":[{"key":"9-1780","who":"u","at":"small:E3"}]},"9809002180":{"state":"seen","records":[{"key":"9-2180","who":"u","at":"small:A4"}]},"9809003190":{"state":"seen","records":[{"key":"9-3190","who":"u","at":"small:C4"}]},"9809003650":{"state":"seen","records":[{"key":"9-3650","who":"u","at":"small:D4"}]},"9809004230":{"state":"seen","records":[{"key":"9-4230","who":"u","at":"small:E4"}]},"9810000010":{"state":"seen","records":[{"key":"10-10","who":"u","at":"small:A5"}]},"9810000370":{"state":"seen","records":[{"key":"10-370","who":"u","at":"small:B5"}]},"9810000770":{"state":"seen","records":[{"key":"10-770","who":"u","col":"small:5"}]},"9899000001":{"state":"seen","records":[{"key":"col8-1","who":"s","at":"main:A8"}]},"9899000002":{"state":"seen","records":[{"key":"col8-2","who":"s","at":"main:B8"}]},"9899000003":{"state":"seen","records":[{"key":"col8-3","who":"s","at":"main:C8"}]},"9899000005":{"state":"seen","records":[{"key":"col8-5","who":"s","at":"main:E8"}]},"9899000006":{"state":"seen","records":[{"key":"col8-6","who":"s","at":"main:F8"}]},"9899000007":{"state":"seen","records":[{"key":"col8-7","who":"s","at":"main:G8"}]},"9899000008":{"state":"seen","records":[{"key":"col8-8","who":"s","at":"main:H8"}]},"9899000011":{"state":"seen","records":[{"key":"col8-11","who":"s","at":"main:L8"}]},"9899000012":{"state":"seen","records":[{"key":"col8-12","who":"s","at":"main:N8"}]},"9899000013":{"state":"seen","records":[{"key":"col8-13","who":"s","at":"main:O8"}]}}}</script>
 <dialog id="label-dialog" aria-labelledby="label-title">
   <div class="label-dialog-heading"><h2 id="label-title"></h2><button id="label-close" type="button" autofocus>Close</button></div>
+  <div id="photo-location"></div>
   <div id="label-closeup"></div>
   <img id="label-large" alt="" hidden>
   <button id="label-toggle" type="button" aria-pressed="false">Show full photo</button>
@@ -4797,6 +4975,137 @@ const STORAGE_KEY = 'cellar-v2';
 const embedded = JSON.parse($('#embedded-data').textContent);
 // Photos are bundled separately so stock saves and backups stay small.
 const labels = JSON.parse($('#embedded-labels').textContent);
+const audit=JSON.parse($('#survey').textContent);
+const archive=embedded.slice();
+embedded.push(...audit.extra);
+const indexRows=new Map(embedded.map(w=>[w.iWine,w]));
+let evidence=JSON.parse($('#private-evidence')?.textContent||'{}');
+let mode=['priority','all','check','drunk'].includes(location.hash.slice(1))?location.hash.slice(1):'seen';
+const sourceRows=id=>audit.items[id]?.records||[];
+const ownerCode={m:'mine',M:'mine',s:'shared',S:'shared',u:'unknown'};
+const surveyOwner={m:'Likely mine',M:'Mine',s:'Likely shared',S:'Shared',u:'Check owner'};
+function stockState(w) {
+  const n=edits[w.iWine]?.count;
+  if(n!=null)return n===0?'drunk':'seen';
+  return audit.items[w.iWine]?.state || (Number(w.Quantity)?'seen':'drunk');
+}
+function livingQty(w){
+  const count=edits[w.iWine]?.count;
+  if(count!=null)return count;
+  if(stockState(w)!=='seen')return 0;
+  return sourceRows(w.iWine).length||Number(w.Quantity);
+}
+function stockLabel(w) {
+  const id=w.iWine, state=stockState(w), n=edits[id]?.count;
+  if(state==='drunk')return n===0?'Drunk · 0':'Drunk · presumed';
+  if(state==='check')return 'Check bottle';
+  if(n!=null)return n+' counted';
+  const records=sourceRows(id);
+  return records.length?records.length+(audit.items[id]?.uncertain?' sightings · check repeat':' seen'):w.Quantity+' listed';
+}
+function unplaced(id){
+  const remaining=Math.max(0,sourceRows(id).length-rackKeys(id).length);
+  return sourceRows(id).filter(x=>!x.at).slice(0,remaining);
+}
+function hint(x){
+  if(x.col){
+    const [rack,c]=x.col.split(':');
+    const follows={'2-1100':'top','2-1700':'near top','2-2155':'near top','2-5830':'after Viña del Olivo','2-7130':'second last shown','2-7505':'last shown, near bottom'};
+    return rackTitles[rack]+' · column '+c+(follows[x.key]?' · '+follows[x.key]:'');
+  }
+  return x.area||'';
+}
+function infoFor(id) {
+  const all=sourceRows(id), extras=unplaced(id);
+  const tags=extras.map(x=>hint(x)+' · '+surveyOwner[x.who]);
+  const sources=all.map(x=>evidence[x.key]).filter(Boolean);
+  const old=indexRows.get(id);
+  if(!old)return '';
+  const info=[];
+  if(tags.length && stockState(old)!=='drunk')info.push([...new Set(tags)].join(' / '));
+  if(sources.length)info.push(sources.map(s=>s.time).join(' / '));
+  if(sources[0]?.note)info.push(sources[0].note);
+  if(sources[0]?.moved)info.push('Moved · '+sources[0].moved);
+  return info.map(t=>'<p class="survey-source">'+escapeHtml(t)+'</p>').join('');
+}
+function seededRack(){
+  const seed=initialRack();
+  for(const [id,a] of Object.entries(audit.items)){
+    for(const x of a.records)if(x.at && a.state==='seen'){
+      if(seed.slots[x.at])throw Error('Repeated position');
+      seed.slots[x.at]={id,owner:ownerCode[x.who],approx:true,likely:['m','s'].includes(x.who)};
+    }
+  }
+  return seed;
+}
+function slotCaption(key){
+  const item=rackData.slots[key];
+  return (item?.approx?'≈ ':'')+rackName(key)+' · '+(item?.likely?'Likely ':'')+ownerNames[slotOwner(key)];
+}
+function sharedWine(w){
+  return rackKeys(w.iWine).some(key=>slotOwner(key)==='shared') || unplaced(w.iWine).some(x=>ownerCode[x.who]==='shared');
+}
+function inMode(w,m=mode){
+  if(m==='all')return true;
+  if(m==='priority')return stockState(w)==='seen' && sharedWine(w) && windowStatus(w)!=='Hold' && !/0\.0|cider/i.test(w.Wine);
+  return stockState(w)===m;
+}
+function sortPriority(a,b){
+  return (a.windowEnd||9999)-(b.windowEnd||9999) || Number(!!a.windowEstimate)-Number(!!b.windowEstimate) || (+a.Vintage||9999)-(+b.Vintage||9999) || a.Wine.localeCompare(b.Wine);
+}
+function stockHeader(matching,displayed){
+  const amount=matching.reduce((s,w)=>s+livingQty(w),0);
+  $('#count').textContent=matching.length+' '+(matching.length===1?'wine':'wines')+(['seen','priority'].includes(mode)?' · '+amount+' counted or seen':'');
+  for(const b of document.querySelectorAll('[data-mode]')){
+    b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    const label=b.dataset.label || b.textContent;
+    b.dataset.label=label;
+    b.textContent=label+' '+displayed.filter(w=>inMode(w,b.dataset.mode)).length;
+  }
+  $('#survey-note').textContent={
+   seen:'27 Dec 2026 · Sightings can include repeats. ≈ marks a position inferred from order. A year with ? needs checking.',
+   priority:'Shared and likely shared. Ranked by window end, including overdue wines. Unranked wines follow in vintage order. A wine can still be good past its window.',
+   check:'Possible matches or uncertain stock. Check the label, then save the actual count under Sources, notes & stock.',
+   drunk:'Wines missing from the survey are presumed drunk. A saved zero also appears here. Save a positive count to put a wine back.',
+   all:'All records, including previous vintages and wines presumed drunk. Stock checks override the survey.'
+  }[mode];
+}
+function findEvidence(w){
+  const rec=sourceRows(w.iWine).map(x=>evidence[x.key]).find(x=>x?.img);
+  if(!rec || identity(w)!==identity(indexRows.get(w.iWine)))return null;
+  return {film:true,dataUrl:rec.img,alt:w.Wine,rotate:rec.rotate,caption:rec.time};
+}
+function loadAlbum(data){
+  const validPic=v=>typeof v==='string' && /^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(v);
+  if(data?.version!=='cellar-film-1'||!Array.isArray(data.entries)||!validPic(data.photo))throw Error('Choose video-inventory.json');
+  const next={}, valid=new Set(Object.values(audit.items).flatMap(a=>a.records.map(x=>x.key)));
+  for(const e of data.entries){
+    if(!valid.has(e.key)||next[e.key]||(e.img && !validPic(e.img)))throw Error('Unexpected bottle or photo');
+    next[e.key]={img:e.img,rotate:!!e.rotate,time:String(e.time||''),note:String(e.note||''),moved:String(e.moved||'')};
+  }
+  if(!Object.keys(next).length)throw Error('No matches');
+  evidence=next;
+  rackFront=data.photo;showFront=true;
+  render();
+  $('#rack-notice').textContent='Private photos open for this tab. No pictures were uploaded.';
+}
+$('#album-btn').hidden=!!$('#private-evidence');
+$('#album-btn').addEventListener('click',()=>$('#album-file').click());
+$('#album-file').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{if(f.size>24000000)throw Error('Choose the private inventory JSON.');loadAlbum(JSON.parse(await f.text()))}
+  catch(err){$('#rack-notice').textContent='Cannot open photos. '+err.message;}
+});
+$('.stock-tabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mode]');if(!b)return;
+  mode=b.dataset.mode;
+  rackFocus='';rackSlot='';moving='';
+  if(mode==='priority')clearCellarFilters(true);
+  if(cellarView==='racks' && ['priority','drunk','check'].includes(mode))setCellarView('wines');
+  if(cellarView==='wines')try{history.replaceState(null,'',location.href.split('#')[0]+(mode==='seen'?'':'#'+mode));}catch{}
+  render();
+});
+
 let rows = structuredClone(embedded);
 let edits = {};
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -4808,10 +5117,13 @@ function safeUrl(value) {
 }
 function identity(row) { return [row.Producer, row.Wine, row.Vintage].join('|'); }
 function labelFor(wine) {
+  const shot=findEvidence(wine);
+  if(shot)return shot;
   const label = labels[wine.iWine];
   return label && label.identity === identity(wine) ? label : null;
 }
 function photoMarkup(label) {
+  if (label.film) return '<span class="photo-frame film-thumb"><img class="'+(label.rotate?'turn':'')+'" loading="lazy" alt="'+escapeHtml(label.alt)+'" src="'+label.dataUrl+'"></span>';
   if (label.flat) return `<span class="photo-frame flat-frame"><img src="${label.flat.dataUrl}" alt="${escapeHtml(label.flat.alt)}" loading="lazy"></span>`;
   const [left, top, right, bottom] = label.bottleBounds;
   const width=right-left, height=bottom-top, ratio=label.dimensions[0]*width/(label.dimensions[1]*height);
@@ -4833,6 +5145,9 @@ function showPhoto(flat) {
   $('#label-toggle').hidden=!label.flat;
   $('#label-toggle').textContent=flat ? 'Show bottle' : 'Show flat label';
   $('#label-toggle').setAttribute('aria-pressed',String(flat));
+  $('#label-large').classList.toggle('turn',!!image.rotate);
+  $('#label-source').hidden=!!image.film;
+  if(image.film){$('#label-caption').textContent='Private inventory · '+image.caption;return;}
   $('#label-caption').textContent=(flat ? 'Flat label artwork. ' : 'Reference photograph. ')+'Vintage or bottle size may differ from your wine.';
   $('#label-source').href=safeUrl(image.sourceUrl);
   $('#label-source').textContent='Photo source: '+image.sourceTitle;
@@ -4841,6 +5156,7 @@ function openLabel(id) {
   const wine=rows.find(row=>row.iWine===id), label=wine && labelFor(wine);
   if (!label) return;
   activePhoto=label;
+  $('#photo-location').innerHTML=rackLink(wine)+infoFor(wine.iWine);
   $('#label-title').textContent=wine.Wine+' · '+(wine.Vintage==='1001' ? 'NV' : wine.Vintage);
   showPhoto(Boolean(label.flat));
   $('#label-dialog').showModal();
@@ -4919,6 +5235,9 @@ function readBackup(value) {
       if (row.stockConfirmed || row.personalNote) changes[row.iWine] = {count: row.stockConfirmed ? Number(row.Quantity) : null, checkedAt: '', note: String(row.personalNote || '')};
     }
   }
+  if(archive.every(w=>restored.some(x=>x.iWine===w.iWine && identity(x)===identity(w)))){
+    for(const w of audit.extra)if(!restored.some(x=>x.iWine===w.iWine))restored.push(structuredClone(w));
+  }
   return {rows: restored, edits: changes};
 }
 function parseCSV(text) {
@@ -4988,16 +5307,21 @@ function sourceMarkup(wine) {
   }).join('');
 }
 function render() {
-  const query = $('#q').value.toLocaleLowerCase().trim();
+  const query = normaliseQuery($('#q').value);
   const displayed = rows.map(effectiveWine);
   const matching = displayed.filter(wine => {
-    const search = [wine.Wine,wine.Producer,wine.Varietal,wine.Vintage,wine.Country,wine.Region].join(' ').toLocaleLowerCase();
+    if (!inMode(wine)) return false;
+    if (!rackFilter(wine,query)) return false;
+    const search = normaliseQuery([wine.Wine,wine.Producer,wine.Varietal,wine.Vintage,wine.Country,wine.Region,...rackKeys(wine.iWine).map(rackName),...unplaced(wine.iWine).map(hint)].join(' '));
     return basisMatches(wine) && (!query || search.includes(query)) && (!$('#sweet').value || wine.Category === $('#sweet').value) && (!$('#type').value || wine.Type === $('#type').value) && (!$('#region').value || wine.Region === $('#region').value) && (!$('#drink').value || windowStatus(wine) === $('#drink').value);
   });
-  $('#count').textContent = `${matching.length} wines · ${matching.reduce((sum,wine)=>sum+Number(wine.Quantity),0)} listed`;
+  if(mode==='priority')matching.sort(sortPriority);
+  stockHeader(matching,displayed);
   renderTimeline(matching);
   renderWineryMap(matching);
-  $('#grid').innerHTML = matching.map(wine => {
+  rackMatches=matching;
+  if(cellarView==='racks') drawRacks();
+  $('#grid').innerHTML = matching.map((wine,rank) => {
     const edit = edits[wine.iWine] || {}, checked = edit.count != null;
     const vintage = wine.Vintage === '1001' ? 'NV' : wine.Vintage;
     const end = wine.windowEnd ? wine.windowEnd + (wine.openEnded ? '+' : '') : 'Unknown';
@@ -5005,7 +5329,7 @@ function render() {
     const manual = edit.manualWindow || {};
     const manualFields = `<details class="manual-window"><summary>Your drinking window</summary><p class="meta">Use your own dates or advice from a source you trust. Researched notes are kept separately.</p><label>Start year<input data-start="${wine.iWine}" type="number" min="1901" max="2200" step="1" value="${manual.start || ''}" placeholder="Optional"></label><label>End year<input data-end="${wine.iWine}" type="number" min="1901" max="2200" step="1" value="${manual.end || ''}" placeholder="Optional"></label><label>Source link<input data-url="${wine.iWine}" type="url" value="${escapeHtml(manual.url || '')}" placeholder="https://…"></label><label>Reason or source note<textarea data-window-note="${wine.iWine}" rows="2">${escapeHtml(manual.note || '')}</textarea></label><button type="button" data-save-window="${wine.iWine}">Save my window</button>${edit.manualWindow ? `<button type="button" data-reset-window="${wine.iWine}">Use researched window</button>${manual.url ? `<p><a href="${escapeHtml(safeUrl(manual.url))}" target="_blank" rel="noopener noreferrer">Your reference</a></p>` : ''}` : ''}</details>`;
     const status=windowStatus(wine), hasDate=Boolean(wine.windowStart || wine.windowEnd);
-    return `<article class="card" data-wine="${wine.iWine}"><div class="card-heading">${labelMarkup(wine)}<div><div class="meta">${escapeHtml(vintage)} · ${escapeHtml(wine.Country || '')}</div><h2>${escapeHtml(wine.Wine)}</h2><div class="meta">${escapeHtml([wine.Region,wine.Appellation].filter(value=>value && value!=='Unknown').join(' / '))}</div><div><span class="badge">${escapeHtml(wine.Type)}</span>${wine.Category==='Sweet/Dessert' ? '<span class="badge">Sweet</span>' : ''}</div><div class="stock" title="${checked ? 'Your saved stock count' : 'Quantity from the CellarTracker export'}"><strong>${checked ? edit.count+' counted' : wine.Quantity+' listed'}</strong></div></div></div><div class="window-line">${hasDate ? `<strong data-state="${status}">${displayStatus(wine)}</strong><span>${wine.windowEstimate ? '≈ ' : ''}${escapeHtml(range)}</span>` : '<span class="meta">Window unknown</span>'}</div><div class="basis-note">${escapeHtml(basisLabel(wine))}</div><details><summary>Sources, notes &amp; stock</summary>${mapLocationFor(wine) ? `<button type="button" class="map-card-link" data-find-map="${wine.iWine}">Show on map</button>` : ''}${wine.currentGuidance ? `<p>${escapeHtml(wine.currentGuidance)}</p>` : ''}${wine.evidenceKind ? `<p class="evidence">${escapeHtml(wine.evidenceKind)}</p>` : ''}${wine.windowBasis ? `<p class="window-basis"><strong>Why these dates:</strong> ${escapeHtml(wine.windowBasis)}</p>` : ''}${wine.windowCaveat ? `<p class="meta window-caveat">${escapeHtml(wine.windowCaveat)}</p>` : ''}${edit.manualWindow ? `<p class="meta">Research: ${escapeHtml(rows.find(w=>w.iWine===wine.iWine).windowBasis || 'See sources below.')}</p>` : ''}${wine.summary ? `<p class="meta">${escapeHtml(wine.summary)}</p>` : ''}<ul class="sources">${sourceMarkup(wine) || '<li>No source notes yet.</li>'}</ul><label>Counted bottles<input data-count="${wine.iWine}" type="number" min="0" step="1" value="${checked ? edit.count : ''}" placeholder="Enter zero if consumed"></label><label>Personal note<textarea data-note="${wine.iWine}" rows="2">${escapeHtml(edit.note || '')}</textarea></label><button type="button" data-save="${wine.iWine}">Save stock check</button>${checked ? `<button type="button" data-unverify="${wine.iWine}">Mark unverified</button><p class="meta">${edit.checkedAt ? 'Checked '+escapeHtml(edit.checkedAt.slice(0,10)) : 'Confirmed in an earlier backup'}</p>` : ''}${manualFields}</details></article>`;
+    return `<article class="card" data-stock="${stockState(wine)}" data-wine="${wine.iWine}"><div class="card-heading">${labelMarkup(wine)}<div><div class="meta">${mode==="priority" && wine.windowEnd ? '<b class="priority-order">#'+(rank+1)+'</b>' : ""}${escapeHtml([vintage,wine.Country].filter(Boolean).join(" · "))}</div><h2>${escapeHtml(wine.Wine)}</h2><div class="meta">${escapeHtml([wine.Region,wine.Appellation].filter(value=>value && value!=='Unknown').join(' / '))}</div><div><span class="badge">${escapeHtml(wine.Type)}</span>${wine.Category==='Sweet/Dessert' ? '<span class="badge">Sweet</span>' : ''}</div><div class="stock" title="${checked ? 'Your saved stock count' : 'December inventory status'}"><strong>${stockLabel(wine)}</strong></div></div></div>${rackLink(wine)}${infoFor(wine.iWine)}<div class="window-line">${hasDate ? `<strong data-state="${status}">${displayStatus(wine)}</strong><span>${wine.windowEstimate ? '≈ ' : ''}${escapeHtml(range)}</span>` : '<span class="meta">Window unknown</span>'}</div><div class="basis-note">${escapeHtml(basisLabel(wine))}</div><details><summary>Sources, notes &amp; stock</summary>${mapLocationFor(wine) ? `<button type="button" class="map-card-link" data-find-map="${wine.iWine}">Show on map</button>` : ''}${wine.currentGuidance ? `<p>${escapeHtml(wine.currentGuidance)}</p>` : ''}${wine.evidenceKind ? `<p class="evidence">${escapeHtml(wine.evidenceKind)}</p>` : ''}${wine.windowBasis ? `<p class="window-basis"><strong>Why these dates:</strong> ${escapeHtml(wine.windowBasis)}</p>` : ''}${wine.windowCaveat ? `<p class="meta window-caveat">${escapeHtml(wine.windowCaveat)}</p>` : ''}${edit.manualWindow ? `<p class="meta">Research: ${escapeHtml(rows.find(w=>w.iWine===wine.iWine).windowBasis || 'See sources below.')}</p>` : ''}${wine.summary ? `<p class="meta">${escapeHtml(wine.summary)}</p>` : ''}<ul class="sources">${sourceMarkup(wine) || '<li>No source notes yet.</li>'}</ul><label>Counted bottles<input data-count="${wine.iWine}" type="number" min="0" step="1" value="${checked ? edit.count : ''}" placeholder="Enter zero if consumed"></label><label>Personal note<textarea data-note="${wine.iWine}" rows="2">${escapeHtml(edit.note || '')}</textarea></label><button type="button" data-save="${wine.iWine}">Save stock check</button>${checked ? `<button type="button" data-unverify="${wine.iWine}">Mark unverified</button><p class="meta">${edit.checkedAt ? 'Checked '+escapeHtml(edit.checkedAt.slice(0,10)) : 'Confirmed in an earlier backup'}</p>` : ''}${manualFields}</details></article>`;
   }).join('') || '<p class="empty">No wines match these filters.</p>';
 }
 $('#grid').addEventListener('click', event => {
@@ -5043,7 +5367,7 @@ $('#grid').addEventListener('click', event => {
   if (persist()) message('Stock check saved.');
   render();
 });
-for (const id of ['q','sweet','type','region','drink','basis']) $('#' + id).addEventListener('input', render);
+for (const id of ['q','sweet','type','region','drink','basis','owner']) $('#' + id).addEventListener('input', render);
 async function importFile(file) {
   if (!file) return;
   try {
@@ -5186,9 +5510,12 @@ function setCellarView(view) {
   $('#grid').hidden=view!=='wines';
   $('#timeline').hidden=view!=='windows';
   $('#winery-map-view').hidden=view!=='map';
+  $('#rack-view').hidden=view!=='racks';
+  $('#view-racks').setAttribute('aria-pressed',String(view==='racks'));
+  if(view==='racks') drawRacks();
   $('#view-map').setAttribute('aria-pressed',String(view==='map'));
   if(view==='map'){ensureWineryMap();wineryMap.invalidateSize();updateWineryMarkers();}
-  try{history.replaceState(null,'',location.href.split('#')[0]+(view==='map'?'#map':''));}catch{}
+  try{history.replaceState(null,'',location.href.split('#')[0]+(['map','racks'].includes(view)?'#'+view:''));}catch{}
   $('#view-wines').setAttribute('aria-pressed',String(view==='wines'));
   $('#view-windows').setAttribute('aria-pressed',String(view==='windows'));
 }
@@ -5224,7 +5551,7 @@ $('#view-wines').addEventListener('click',()=>setCellarView('wines'));
 $('#view-windows').addEventListener('click',()=>setCellarView('windows'));
 $('#view-map').addEventListener('click',()=>setCellarView('map'));
 $('#horizon').addEventListener('change',render);
-$('#clear-filters').addEventListener('click',()=>{for(const id of ['q','sweet','type','region','drink','basis']) $('#'+id).value='';render();});
+$('#clear-filters').addEventListener('click',()=>{clearCellarFilters();render();});
 $('#timeline').addEventListener('click',event=>{
   const target=event.target.closest('[data-jump]');if(!target) return;
   setCellarView('wines');
@@ -5232,8 +5559,427 @@ $('#timeline').addEventListener('click',event=>{
   if(card){card.querySelector('details').open=true;card.classList.add('focused');card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>card.classList.remove('focused'),2500);}
 });
 
+// Left and right ends of the 18 front rails on the 960 × 1280 reference.
+const rackRails=[
+  [160,289,813,260],[173,357,809,325],[184,426,806,389],[193,491,803,451],
+  [202,554,800,512],[211,614,797,570],[220,671,794,626],[227,726,791,681],
+  [234,779,788,734],[241,831,785,786],[247,881,783,835],[252,930,781,882],
+  [258,976,779,927],[265,1022,777,973],[270,1065,775,1016],[277,1107,773,1059],
+  [282,1148,771,1100],[288,1187,769,1141]
+];
+const referenceKey='cellar-front-photo-v1';
+const builtInFront=$('#private-rack-photo')?.src || '';
+let rackFront=builtInFront;
+try{
+  const saved=localStorage.getItem(referenceKey);
+  if(saved && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(saved))rackFront=saved;
+}catch{}
+let showFront=Boolean(rackFront);
+function fitReference(board,spec){
+  const compatible=rackSide==='main' && spec.cols===10 && spec.rows===18;
+  const photo=compatible && showFront && Boolean(rackFront);
+  $('#rack-mode').hidden=!compatible;
+  $('#rk-plan').setAttribute('aria-pressed',String(!photo));
+  $('#rk-picture').setAttribute('aria-pressed',String(photo));
+  $('#rk-picture').textContent=rackFront?'Photo':'Add photo';
+  $('#rk-photo-note').hidden=true;
+  board.classList.toggle('rk-real',photo);
+  if(!photo)return;
+  const face=board.querySelector('.rk-matrix');
+  face.style.minWidth='0';
+  const img=document.createElement('img');
+  img.alt='Main rack seen from the front, with the doors open';
+  img.src=rackFront;face.prepend(img);
+  function position(node,x,y){
+    node.style.left=(x-110)/740*100+'%';
+    node.style.top=(y-145)/1080*100+'%';
+  }
+  function axis(x,y,txt){
+    const badge=document.createElement('b');
+    badge.className='rk-ref-axis';badge.setAttribute('aria-hidden','true');
+    badge.textContent=txt;position(badge,x,y);face.append(badge);
+  }
+  for(let c=1;c<=10;c++)axis(160+65.3*(c-.5),200-3*(c-.5),c);
+  for(const [r,[left,yl,right,yr]] of rackRails.entries()){
+    const letter=String.fromCharCode(65+r);
+    const prev=rackRails[r-1]||[147,219,817,191];
+    const cy=(yl+prev[1])/2;
+    axis(left-31,cy,letter);
+    for(let c=1;c<=10;c++){
+      const fraction=(c-.5)/10;
+      const cell=face.querySelector('[data-slot="main:'+letter+c+'"]');
+      cell.dataset.code=letter+c;
+      const x=(left+prev[0])/2*(1-fraction)+(right+prev[2])/2*fraction;
+      const y=cy*(1-fraction)+(yr+prev[3])/2*fraction;
+      position(cell,x,y);
+      cell.style.width=(right-left)/10/740*98+'%';
+      cell.style.height=((yl-prev[1])*(1-fraction)+(yr-prev[3])*fraction)/1080*98+'%';
+    }
+  }
+}
+$('#rk-plan').onclick=()=>{showFront=false;drawBoard();revealSlot();};
+$('#rk-picture').onclick=()=>{
+  if(!rackFront){
+    $('#rk-photo-note').hidden=false;
+    $('#rk-photo-note').textContent='Choose the original 3:4 photo of the main rack with the doors open. The photo stays in this browser.';
+    $('#rk-pick').click();return;
+  }
+  showFront=true;drawBoard();revealSlot();
+};
+$('#rk-pick').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';
+  if(!file)return;
+  try{
+    if(file.type!=='image/jpeg'||file.size>3000000)throw Error('Choose the open-door JPEG under 3 MB.');
+    const reader=new FileReader();
+    const source=await new Promise((resolve,reject)=>{
+      reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Could not read the photo.'));reader.readAsDataURL(file);
+    });
+    const image=new Image();image.src=source;await image.decode();
+    if(image.naturalWidth*4!==image.naturalHeight*3)throw Error('Use the uncropped portrait photo with the doors open (3:4).');
+    localStorage.setItem(referenceKey,source);
+    rackFront=source;showFront=true;drawBoard();revealSlot();
+  }catch(e){$('#rk-photo-note').hidden=false;$('#rk-photo-note').textContent='Photo not saved. '+e.message;}
+};
+$('#rk-forget').onclick=()=>{
+  try{localStorage.removeItem(referenceKey);}catch{$('#rack-error').textContent='Could not remove the saved photo.';return;}
+  rackFront=builtInFront;showFront=Boolean(rackFront);$('#rk-forget').hidden=true;drawBoard();
+};
+
+// Slot addresses are physical positions, independent of the order of the wine list.
+const RACK_KEY='cellar-racks-v1';
+const rackTitles={main:'Main',small:'Small'};
+const ownerNames={mine:'Mine',shared:'Shared',unknown:'Unconfirmed'};
+const initialRack=()=>({version:1,main:{rows:18,cols:10,split:5},small:{rows:5,cols:5},slots:{}});
+let rackData=initialRack(), rackMatches=[], rackSide='main', rackSlot='', rackFocus='', moving='';
+let rackSaved=null, rackBlocked=false;
+const normaliseQuery=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().trim();
+const slotParts=key=>key.split(':');
+const rackName=key=>rackTitles[slotParts(key)[0]]+' '+slotParts(key)[1];
+const rackKeys=id=>Object.keys(rackData.slots).filter(key=>rackData.slots[key].id===id).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+const rackWine=id=>rackMatches.find(w=>w.iWine===id) || rows.find(w=>w.iWine===id) || indexRows.get(id);
+function slotOwner(key){
+  const pinned=rackData.slots[key]?.owner;
+  if(pinned && pinned!=='auto') return pinned;
+  const [side,code]=slotParts(key);
+  return side==='small'?'unknown':Number(code.slice(1))<=rackData.main.split?'mine':'shared';
+}
+function ownerMatches(key){return !$('#owner').value || slotOwner(key)===$('#owner').value;}
+function addressMatches(key,query){
+  return !/^(?:(?:main|small) )?[a-z]\d{1,2}$/.test(query) ||
+     [rackName(key).toLowerCase(),slotParts(key)[1].toLowerCase()].includes(query);
+}
+function rackFilter(wine,query){
+  const owner=$('#owner').value;
+  if(!owner && !/^(?:(?:main|small) )?[a-z]\d{1,2}$/.test(query)) return true;
+  const keys=rackKeys(wine.iWine);
+  const loose=unplaced(wine.iWine);
+  if(!/^(?:(?:main|small) )?[a-z]\d{1,2}$/.test(query) && owner){
+    if(!keys.length&&!loose.length&&owner==='unknown')return true;
+    if(loose.some(x=>ownerCode[x.who]===owner))return true;
+  }
+  return keys.some(k=>ownerMatches(k)&&addressMatches(k,query));
+}
+function clearCellarFilters(keepMode=false){
+  if(!keepMode && ['drunk','check','priority','all'].includes(location.hash.slice(1)))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+  if(!keepMode)mode='seen';
+  for(const id of ['q','sweet','type','region','drink','basis','owner']) $('#'+id).value='';
+}
+function rackLink(wine){
+  const keys=rackKeys(wine.iWine);
+  const places=unplaced(wine.iWine).map(hint);
+  if(stockState(wine)==='drunk'&&!keys.length)return '';
+  const text=keys.length ? keys.map(slotCaption).join(' / ') : places.length?'Find · '+places[0]:'Set rack location';
+  return '<button type="button" class="rack-link" data-locate="'+wine.iWine+'"><span aria-hidden="true">▦</span> '+escapeHtml(text)+'</button>';
+}
+function checkRack(data){
+  const whole=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+  if(!data || data.version!==1 || !data.slots || typeof data.slots!=='object' || Array.isArray(data.slots))throw Error('Choose a version 1 rack file.');
+  const result=initialRack();
+  for(const side of ['main','small']){
+    const spec=data[side];
+    if(!spec || !whole(spec.rows,1,26) || !whole(spec.cols,1,30))throw Error('Use 1–26 rows and 1–30 columns per rack.');
+    result[side]={rows:spec.rows,cols:spec.cols};
+  }
+  if(!whole(data.main.split,0,data.main.cols))throw Error('The number of left columns cannot exceed the main rack width.');
+  result.main.split=data.main.split;
+  const known=new Set([...rows,...embedded].map(w=>w.iWine));
+  for(const [key,item] of Object.entries(data.slots)){
+    if(!/^(main|small):[A-Z][1-9]\d?$/.test(key))throw Error('Unrecognised rack address.');
+    const [side,code]=slotParts(key);
+    if(code.charCodeAt(0)-64>result[side].rows || +code.slice(1)>result[side].cols)throw Error(rackName(key)+' is outside this layout. Move that bottle before resizing.');
+    if(!item || !known.has(item.id))throw Error(rackName(key)+' has a wine ID outside this cellar.');
+    if(!['auto','mine','shared','unknown'].includes(item.owner))throw Error('Check ownership at '+rackName(key)+'.');
+    result.slots[key]={id:item.id,owner:item.owner};
+    if(item.approx===true)result.slots[key].approx=true;
+    if(item.likely===true)result.slots[key].likely=true;
+  }
+  return result;
+}
+function readRacks(){
+  try{
+    rackSaved=localStorage.getItem(RACK_KEY);
+    rackData=rackSaved===null?checkRack(seededRack()):checkRack(JSON.parse(rackSaved));
+    rackBlocked=false;
+  }catch{
+    rackBlocked=true;
+    $('#rack-notice').textContent='Saved locations could not be read. Changes are paused to protect the saved map.';
+  }
+}
+readRacks();
+function saveRacks(candidate,notice){
+  const out=$('#rack-setup').open?$('#rack-error'):$('#rack-notice');
+  try{
+    const next=checkRack(candidate), raw=JSON.stringify(next);
+    if(rackBlocked)throw Error('Cannot overwrite unreadable map data.');
+    if(localStorage.getItem(RACK_KEY)!==rackSaved)throw Error('The rack changed in another tab. Reload before editing.');
+    localStorage.setItem(RACK_KEY,raw);
+    rackSaved=raw; rackData=next;
+  }catch(e){out.textContent='Not saved. '+e.message;return false;}
+  moving='';
+  render();
+  $('#rack-notice').textContent=notice;
+  return true;
+}
+function wineTitle(w){return (w.Vintage==='1001'?'NV':w.Vintage)+' '+w.Wine;}
+function rackAlert(w){
+  return w.windowEnd && !w.openEnded && w.windowEnd<=new Date().getFullYear();
+}
+function drawBoard(){
+  const spec=rackData[rackSide], query=normaliseQuery($('#q').value);
+  const ids=new Set(rackMatches.map(w=>w.iWine));
+  const filtered=ids.size!==rows.length || $('#owner').value || query;
+  const board=$('#rack-board');
+  const chosen=rackFocus || (moving && rackData.slots[moving]?.id);
+  const selected=rackData.slots[rackSlot];
+  const loose=chosen?unplaced(chosen):rackMatches.length===1?unplaced(rackMatches[0].iWine):[];
+  const readout=$('#rack-readout');
+  readout.hidden=!rackSlot && !chosen;
+  readout.textContent=rackSlot?(selected?slotCaption(rackSlot)+' · '+wineTitle(rackWine(selected.id)):rackName(rackSlot)+' · Unassigned'):chosen?wineTitle(rackWine(chosen))+' · '+loose.map(hint).join(' / '):'';
+  const counts={main:0,small:0}, matches={main:0,small:0};
+  const match=key=>ids.has(rackData.slots[key].id)&&ownerMatches(key)&&addressMatches(key,query);
+  for(const key of Object.keys(rackData.slots)){
+    const side=slotParts(key)[0];
+    counts[side]++;
+    if(match(key))matches[side]++;
+  }
+  for(const tab of document.querySelectorAll('[data-rack]')){
+    const side=tab.dataset.rack;
+    tab.setAttribute('aria-pressed',String(side===rackSide));
+    tab.textContent=rackTitles[side]+' rack · '+(filtered?matches:counts)[side];
+  }
+  board.style.setProperty('--cols',spec.cols);
+  board.style.setProperty('--board-max',Math.min(640,55*spec.cols+40)+'px');
+  const header=(caption,n)=>n?'<span class="rk-band" style="grid-column:span '+n+'">'+caption+'</span>':'';
+  let html='<div class="rk-matrix" style="min-width:'+(spec.cols*25+20)+'px"><span></span>';
+  if(rackSide==='main'){
+    html+=header('Mine',spec.split)+header('Shared',spec.cols-spec.split);
+  }else html+=header('Small rack',spec.cols);
+  html+='<span></span>';
+  for(let c=1;c<=spec.cols;c++)html+='<span class="rk-axis">'+c+'</span>';
+  let highlight=0;
+  for(let r=0;r<spec.rows;r++){
+    const letter=String.fromCharCode(65+r);
+    html+='<span class="rk-axis">'+letter+'</span>';
+    for(let c=1;c<=spec.cols;c++){
+      const key=rackSide+':'+letter+c, item=rackData.slots[key];
+      const w=item && rackWine(item.id);
+      const visible=w && match(key), focus=w && (chosen?item.id===chosen:filtered && visible);
+      if(focus)highlight++;
+      const title=rackName(key)+' · '+ownerNames[slotOwner(key)]+' · '+(w?wineTitle(w):'Unassigned');
+      const css=['rk-slot', w?(w.Color==='Red'?'rk-red':w.Color==='White'?'rk-white':'rk-other'):'rk-blank',
+        loose.some(x=>x.col===rackSide+':'+c)?'rk-column':'',
+        w && rackAlert(effectiveWine(w))?'rk-near':'',focus?'rk-mark':'',
+        w && !focus && (chosen || !visible)?'rk-dim':'',
+        rackSide==='main' && c===spec.split+1 && spec.split?'rk-divider':''].join(' ');
+      html+='<button type="button" data-slot="'+key+'" class="'+css+'" title="'+escapeHtml(title)+'" aria-label="'+escapeHtml(title)+'" aria-pressed="'+(rackSlot===key)+'"><span>'+(w?(w.Vintage==='1001'?'NV':escapeHtml(w.Vintage.slice(-2))):'')+'</span></button>';
+    }
+  }
+  board.innerHTML=html+'</div>';
+  fitReference(board,spec);
+  $('#rack-stat').textContent=counts[rackSide]+' of '+(spec.rows*spec.cols)+' slots assigned'+(filtered||chosen?' · '+highlight+' highlighted':'')+' · Facing the rack, A1 is top left.';
+}
+function showRackDetail(){
+  const item=rackData.slots[rackSlot];
+  const w=item && rackWine(item.id);
+  const active=rackWine(rackFocus);
+  const keys=active?rackKeys(active.iWine):[];
+  const title=rackSlot?rackName(rackSlot):'Bottle locations';
+  const button=(verb,text,primary=false)=>'<button type="button" data-rack-action="'+verb+'" class="'+(primary?'rack-go':'')+'">'+text+'</button>';
+  const ownerField='<label>Ownership<select id="slot-owner"><option value="auto">Use rack side</option><option value="mine">Mine</option><option value="shared">Shared</option><option value="unknown">Unconfirmed</option></select></label>';
+  let info='<h2>'+title+'</h2>';
+  if(moving){
+    info+='<p>Moving '+escapeHtml(wineTitle(rackWine(rackData.slots[moving].id)))+' from '+rackName(moving)+'.</p>';
+    info+=rackSlot && !item?button('finish','Move to '+title,true):'<p>Choose an unassigned slot on either rack.</p>';
+    info+=button('cancel','Cancel move');
+  }else if(w){
+    const mapped=rackKeys(w.iWine).length;
+    const count=edits[w.iWine]?.count;
+    const current=effectiveWine(w);
+    info+='<div class="rack-wine-preview">'+labelMarkup(w)+'<div><h3>'+escapeHtml(wineTitle(w))+'</h3><p class="meta">'+(item.likely?'Likely ':'')+ownerNames[slotOwner(rackSlot)]+' · '+displayStatus(current)+(current.windowEnd?' · '+(current.windowEstimate?'≈ ':'')+current.windowEnd+(current.openEnded?'+':''):'')+'</p>'+button('card','View wine',true)+'</div></div>';
+    info+='<p class="meta">'+escapeHtml(slotCaption(rackSlot))+'</p>'+infoFor(w.iWine);
+    if(count!=null && count<mapped)info+='<p class="rack-warning">Stock check shows '+count+' but '+mapped+' mapped. Check the positions or update the count.</p>';
+    if(item.approx)info+=button('verify','Confirm position');
+    info+='<div class="rack-actions">'+button('move','Move')+button('remove','Unassign')+button('more','Add another bottle')+'</div>';
+    info+='<div class="rack-actions">'+ownerField+button('owner','Save owner')+'</div>';
+  }else if(rackSlot){
+    info+='<p class="meta">Unassigned · '+ownerNames[slotOwner(rackSlot)]+'</p>';
+    if(active){
+      info+='<h3>'+escapeHtml(wineTitle(active))+'</h3>'+ownerField+button('add','Place at '+title,true);
+    }else info+='<p>Choose a wine below to place it here.</p>';
+  }else{
+    info+='<p>'+(active?(keys.length?'The marked slots hold this wine.':'Select its slot on the rack.'):'Tap a slot to see the bottle or give it a location. Search by name or address above.')+'</p>';
+  }
+  if(active && !item && !moving)info+=infoFor(active.iWine);
+  $('#rack-inspect').innerHTML=info;
+  if($('#slot-owner')){
+    $('#slot-owner').value=item?.owner || 'auto';
+    const automatic=rackSide==='small'?'Unconfirmed':(+slotParts(rackSlot)[1].slice(1)<=rackData.main.split?'Mine':'Shared');
+    $('#slot-owner').options[0].textContent='Auto · '+automatic;
+  }
+  $('.rack-finder').hidden=Boolean(moving);
+  $('#rack-find-title').textContent=rackSlot&&!w?'Choose a bottle':'Find a bottle';
+  const picker=$('#rack-wine');
+  const options=rackMatches.slice().sort((a,b)=>a.Wine.localeCompare(b.Wine)||a.Vintage.localeCompare(b.Vintage));
+  if(active && !options.some(w=>w.iWine===active.iWine))options.unshift(active);
+  picker.replaceChildren(new Option(options.length?(options.length===1?'Choose the matching wine':'Choose from '+options.length+' wines'):'No matches — clear filters',''));
+  for(const row of options) picker.add(new Option(wineTitle(row),row.iWine));
+  picker.value=rackFocus;
+  $('#rack-focus').innerHTML=active?'<div class="rack-actions">'+(keys.map(key=>'<button type="button" data-position="'+key+'">'+slotCaption(key)+'</button>').join('')||'<span class="meta">No position recorded</span>')+'</div>':'';
+}
+function drawRacks(){
+  drawBoard();showRackDetail();
+}
+function revealSlot(){
+  const b=$('#rack-board'),slot=$('[data-slot="'+rackSlot+'"]');
+  if(slot){
+    const a=b.getBoundingClientRect(),s=slot.getBoundingClientRect();
+    if(s.left<a.left||s.right>a.right)b.scrollLeft+=s.left-a.left-(b.clientWidth-s.width)/2;
+    if(s.top<0 || s.bottom>window.innerHeight)slot.scrollIntoView({block:'center',inline:'nearest'});
+  }
+}
+function chooseRackWine(id,fromCard){
+  rackFocus=id;moving='';
+  const keys=rackKeys(id);
+  if(fromCard || rackData.slots[rackSlot] || !rackSlot){
+    rackSlot=keys.find(k=>ownerMatches(k)&&addressMatches(k,normaliseQuery($('#q').value))) || keys[0] || '';
+    if(rackSlot)rackSide=slotParts(rackSlot)[0];
+    else if(fromCard)rackSide=unplaced(id)[0]?.col?.split(':')[0] || (unplaced(id)[0]?.area?.startsWith('Small')?'small':'main');
+  }
+  $('#rack-notice').textContent='';
+  if(fromCard){
+    if($('#label-dialog').open)$('#label-dialog').close();
+    setCellarView('racks');
+    $('#rack-view').scrollIntoView({block:'start'});
+  }else drawRacks();
+  revealSlot();
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('[data-locate]');
+  if(link)chooseRackWine(link.dataset.locate,true);
+});
+$('#view-racks').addEventListener('click',()=>setCellarView('racks'));
+$('#rack-wine').addEventListener('change',e=>chooseRackWine(e.target.value,false));
+for(const id of ['q','sweet','type','region','drink','basis','owner','clear-filters']){
+  $('#'+id).addEventListener(id==='clear-filters'?'click':'input',()=>{
+    if(!moving){
+      rackSlot='';rackFocus='';
+      if(id==='q'){
+        const address=normaliseQuery($('#q').value).match(/^(main|small) ([a-z]\d{1,2})$/);
+        if(address)rackSide=address[1];
+      }
+    }
+    $('#rack-notice').textContent='';
+  },true);
+}
+$('#rack-view').addEventListener('click',e=>{
+  const btn=e.target.closest('button');
+  if(!btn || btn.closest('#rack-setup'))return;
+  const {rack,slot,position,label,rackAction:act}=btn.dataset;
+  if(label){openLabel(label);return;}
+  if(!rack&&!slot&&!position&&!act)return;
+  const status=$('#rack-notice');
+  status.textContent='';
+  if(rack){
+    rackSide=rack;rackSlot='';
+    drawRacks();$('#rack-board').scrollLeft=0;return;
+  }
+  if(slot || position){
+    rackSlot=slot||position;
+    rackSide=slotParts(rackSlot)[0];
+    const current=rackData.slots[rackSlot];
+    if(current && !moving)rackFocus=current.id;
+    if(!current && !moving && !rackFocus && rackMatches.length===1)rackFocus=rackMatches[0].iWine;
+    if(current && moving)status.textContent='Occupied. Choose an unassigned position.';
+    drawRacks();revealSlot();return;
+  }
+  const next=structuredClone(rackData),item=next.slots[rackSlot];
+  const owner=$('#slot-owner')?.value;
+  const at=rackSlot && rackName(rackSlot);
+  if(act==='card' && item){
+    if(!rackMatches.some(w=>w.iWine===item.id)){clearCellarFilters();mode='all';render();}
+    jumpToWine(item.id);return;
+  }
+  if(act==='move' && item){moving=rackSlot;rackSlot='';drawRacks();return;}
+  if(act==='verify' && item){delete item.approx;saveRacks(next,'Confirmed '+at+'.');return;}
+  if(act==='cancel'){rackSlot=moving;moving='';rackSide=slotParts(rackSlot)[0];drawRacks();return;}
+  if(act==='more' && item){rackSlot='';drawRacks();status.textContent='Choose another unassigned slot on either rack.';return;}
+  if(act==='remove' && item){
+    if(!confirm('Remove the location '+at+' for '+wineTitle(rackWine(item.id))+'? The stock count will stay unchanged.'))return;
+    delete next.slots[rackSlot];
+    saveRacks(next,'Location removed.');return;
+  }
+  if(act==='owner' && item){
+    item.owner=owner;delete item.likely;saveRacks(next,'Ownership saved for '+at+'.');return;
+  }
+  if(!rackSlot||item)return;
+  if(act==='finish' && moving && next.slots[moving]){
+    const origin=moving;
+    next.slots[rackSlot]=next.slots[origin];delete next.slots[origin];
+    delete next.slots[rackSlot].approx;
+    saveRacks(next,'Moved from '+rackName(origin)+' to '+at+'.');return;
+  }
+  if(act==='add'&&rackFocus){
+    next.slots[rackSlot]={id:rackFocus,owner};
+    saveRacks(next,'Location saved.');return;
+  }
+});
+$('#rack-settings').addEventListener('click',()=>{
+  $('#rk-forget').hidden=!rackFront || rackFront===builtInFront;
+  $('#rack-error').textContent='';
+  for(const side of ['main','small'])for(const field of Object.keys(rackData[side]))$('#'+side+'-'+field).value=rackData[side][field];
+  $('#rack-setup').showModal();
+});
+$('#rack-close').addEventListener('click',()=>$('#rack-setup').close());
+$('#rack-size').addEventListener('submit',e=>{
+  e.preventDefault();
+  const next=structuredClone(rackData);
+  for(const side of ['main','small'])for(const field of Object.keys(next[side]))next[side][field]=$('#'+side+'-'+field).valueAsNumber;
+  if(saveRacks(next,'Layout saved.')){
+    rackSlot='';rackFocus='';drawRacks();$('#rack-setup').close();
+  }
+});
+$('#rack-export').addEventListener('click',()=>{
+  if(rackBlocked){$('#rack-error').textContent='Unable to read saved locations.';return;}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(rackData,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='cellar-racks.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+$('#rack-import').addEventListener('click',()=>$('#rack-file').click());
+$('#rack-file').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{
+    if(file.size>500000)throw Error('Choose a rack file smaller than 500 KB.');
+    const incoming=checkRack(JSON.parse(await file.text()));
+    if(!confirm('Replace this browser’s rack map with '+Object.keys(incoming.slots).length+' bottle positions? Stock and notes stay unchanged.'))return;
+    rackSlot='';rackFocus='';
+    if(saveRacks(incoming,'Rack map loaded.'))$('#rack-setup').close();
+  }catch(err){$('#rack-error').textContent='File not loaded. '+err.message;}
+});
+
 refreshOptions(); render();
 if(location.hash==="#map")setCellarView("map");
+if(location.hash==="#racks")setCellarView("racks");
 
 </script>
 </body></html>
