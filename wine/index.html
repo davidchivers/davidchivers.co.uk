@@ -776,6 +776,81 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 .map-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0 14px}.map-toolbar h2{margin:0 0 5px}.map-toolbar p{margin:0}.map-actions{display:flex;align-items:end;gap:8px}.map-actions button{white-space:nowrap;font-size:.82rem}.map-actions select{max-width:170px}.map-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:.77rem}.map-legend>span{display:flex;align-items:center;gap:7px}.map-dot{display:inline-block;width:13px;height:13px;border:2px solid var(--accent);border-radius:50%;background:var(--accent)}.map-dot.approximate{background:var(--card);border-style:dashed}.map-layout{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(260px,1fr);gap:16px;align-items:start}.map-stage{min-width:0}#winery-map{height:600px;border:1px solid var(--line);border-radius:12px;background:#dce8eb;z-index:0}#map-network{margin:8px 2px;font-size:.77rem}.map-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:600px;overflow:auto;min-width:0}.map-panel select{width:100%}.map-panel h3{font:1.3rem/1.25 Georgia,serif;margin:20px 0 7px}.map-panel p{font-size:.83rem}.map-precision{color:var(--accent);font-weight:600}.map-wine{display:block;text-align:left;width:100%;padding:12px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;font-size:.85rem}.map-wine strong{display:block;font-weight:500}.map-wine small{display:block;color:var(--muted);font-size:.75rem;margin-top:5px}.map-country-list{margin-top:16px}.map-country-list button{width:100%;display:flex;justify-content:space-between;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;font-size:.85rem;padding:10px 0}.map-panel .sources{font-size:.76rem}.map-panel details{margin-top:16px;font-size:.8rem}.map-panel .map-external{display:inline-block;margin:7px 0;font-size:.8rem}.map-footnote{font-size:.75rem;max-width:900px}.winery-pin{background:transparent;border:0}.winery-pin span{display:block;width:20px;height:20px;background:var(--accent);border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #34201866}.winery-pin.approximate span{background:#fff9ec;border:3px dashed var(--accent)}.winery-cluster{border-radius:50%;background:#742c4022;padding:5px}.winery-cluster span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:white;font:600 13px system-ui,sans-serif;box-shadow:0 0 0 2px #fff9}.leaflet-popup-content{font:13px/1.45 system-ui,sans-serif;margin:14px 16px;min-width:130px;max-width:245px}.leaflet-popup-content strong{font-size:14px}.leaflet-popup-content p{margin:7px 0}.leaflet-popup-content button{font-size:12px;padding:6px 9px}.leaflet-popup-content-wrapper{background:var(--card);color:var(--ink);border-radius:10px}.leaflet-popup-tip{background:var(--card)}.leaflet-control-attribution{font-size:10px!important;max-width:90%;background:#fffdf1e8!important}.leaflet-control-attribution a{color:#633044}.leaflet-container{font-family:system-ui,sans-serif}.leaflet-control-zoom a{color:var(--ink)!important;background:var(--card)!important}.leaflet-marker-icon:focus-visible{outline:3px solid #9c5a71;outline-offset:3px}.card .map-card-link{display:inline-block;font-size:.78rem;padding:4px 8px;margin-top:10px}.map-country-label{border:0;box-shadow:none;background:transparent;color:#687b7c;font-size:13px;letter-spacing:.04em}.map-country-label::before{display:none}
 @media(max-width:700px){.map-toolbar{align-items:start;flex-direction:column;gap:12px}.map-toolbar h2{font-size:1.3rem}.map-actions{width:100%;justify-content:space-between}.map-actions label{flex:1;max-width:210px}.map-actions select{max-width:none}.map-layout{grid-template-columns:1fr;gap:12px}#winery-map{height:430px;height:min(55vh,460px);min-height:320px}.map-panel{max-height:none}.map-panel h3{margin-top:16px}.map-legend{gap:12px;font-size:.72rem}.view-switch button{padding-left:.65rem;padding-right:.65rem}.map-footnote{font-size:.72rem}}
+</style><style>[hidden]{display:none!important}
+.audience{display:flex;border-radius:11px;padding:4px;gap:3px;background:#eae3d9;max-width:510px;margin:5px 0 9px}
+.audience button{flex:1;border:none;background:transparent;padding:10px 4px;font-size:1rem;font-weight:600;color:#655349;line-height:1.25;min-height:42px}
+.audience button[aria-pressed=true]{color:#742c40;background:#fffefa;box-shadow:0 1px 4px #60433329}
+.audience+.stock-tabs{margin:8px 0 13px;align-items:stretch}
+.audience+.stock-tabs button{min-height:40px}
+#order-tools #order-jump{flex:none;width:auto;max-width:100%}
+#grid.in-journal:not([hidden]),#journal-tools{display:block;max-width:810px;margin:0 auto}
+#journal-tools{margin:24px auto 14px}
+#journal-tools h2,#journal-editor h2,.journal-row h3,.journal-older h3,.journal-empty h3{margin:0;color:#392827;font:600 1.32rem/1.2 Georgia,serif;overflow-wrap:anywhere}
+#journal-tools h2{font-size:1.55rem;margin-bottom:4px}
+.journal-heading,.journal-line,.journal-wine,.journal-quantity{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.journal-line{margin:12px 0 5px;flex-wrap:wrap;font-size:.92rem}
+.journal-line label{display:flex;gap:6px;align-items:center;min-height:40px}
+.journal-line input{accent-color:#742c40;width:17px;height:17px}
+.journal-line details[open]{width:100%;padding:12px;border-radius:10px;background:#fffefa}
+.journal-line summary{color:#742c40;font-weight:600}
+button.journal-primary,.wine-quick .taste-action,button.taste-action,.sheet-drink{font-size:.94rem;font-weight:600;padding:.66rem .92rem;background:#f9eff0;color:#742c40;border:1px solid #ebd9dc;border-radius:9px;min-height:43px}
+button.journal-primary{background:#742c40;border:none;color:white}
+button.journal-primary:hover{background:#562033}
+#log-wine{flex:none}
+.journal-older,.journal-empty{margin-top:22px;color:#675c53}
+.journal-older p{margin:5px 0 14px;line-height:1.5;font-size:.95rem}
+.journal-row{background:#fffefa;border:1px solid #e5ddd4;border-radius:15px;padding:16px;margin-bottom:13px}
+.journal-wine{justify-content:flex-start;gap:16px}
+.journal-wine h3{margin-top:4px;font-size:1.24rem}
+.journal-wine .label-thumb{flex:none;width:60px;padding:1px}
+.journal-wine .photo-frame{--photo-height:86px}
+.journal-entry,.last-note{padding:12px 14px;background:#f6f2ed;margin:13px 0 0;border-radius:2px 9px 9px 2px;border-left:3px solid #a75a6f;overflow-wrap:anywhere}
+.journal-entry p,.last-note{white-space:pre-wrap;margin:7px 0;line-height:1.52;font-size:1rem}
+.entry-by{font-size:.86rem;font-weight:600;color:#705d56}
+.edit-note{padding:6px 0 0;border:0;color:#742c40;background:transparent;font-weight:600;min-height:34px;font-size:.94rem}
+.journal-actions{margin-top:12px}
+.journal-actions>.taste-action{float:right;position:relative;z-index:1}
+.journal-actions .drink-details>summary{min-height:44px;line-height:24px;font-size:.92rem}
+.journal-actions .drink-details[open] article{clear:both;margin:10px 0 0}
+.journal-saved{color:#28604e;background:#e8f3ed;font-size:.9rem;font-weight:600;border-radius:7px;padding:8px 12px;margin-bottom:10px}
+.wine-quick{margin:9px 0;display:flex;flex-wrap:wrap;gap:5px}
+.wine-quick p{width:100%}
+.wine-quick button{flex:auto}
+button.sheet-drink{width:100%;margin-top:14px}
+#bottle-sheet .sheet-buttons{margin-top:10px}
+#journal-editor{color:var(--ink);background:#fffefa;border:none;padding:20px;max-width:96vw;width:490px;margin:auto;max-height:94dvh;border-radius:18px;box-shadow:0 18px 54px #13090b59;overscroll-behavior:contain}
+#journal-editor::backdrop{background:#21131885}
+body:has(#journal-editor[open]){overflow:hidden}
+#journal-editor h2{margin:10px 0 16px}
+#journal-editor label{display:block;margin:0 0 13px;font-weight:600;color:#624a43;font-size:.9rem}
+#journal-editor input,#journal-editor textarea,#journal-editor select{display:block;width:100%;font-weight:400;font-size:16px;padding:10px;margin-top:5px;min-height:44px;background:white;box-sizing:border-box}
+#journal-editor textarea{line-height:1.45}
+#journal-editor .journal-fields{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:10px}
+#journal-editor .journal-quantity{display:flex;gap:10px}
+#journal-editor .journal-quantity input{width:74px;text-align:center;margin:0}
+#journal-editor #journal-save{width:100%;min-height:48px;font-size:1rem}
+#journal-hint{line-height:1.45}
+#journal-error{color:#991735;font-weight:600}
+.journal-private{font-size:.8rem;text-align:center;line-height:1.4;margin-bottom:0}
+#pick-list{max-height:55dvh;overflow-y:auto;margin:14px 0}
+#pick-list button{display:block;width:100%;text-align:left;padding:14px 8px;border:none;border-bottom:1px solid #ebe4dc;border-radius:0}
+#pick-list button:hover{background:#f6f2ed}
+#pick-list small{display:block;color:#856b63;margin-top:3px}
+@media(max-width:580px){
+ #journal-editor{max-width:100%;width:100%;margin:auto auto 0;border-radius:20px 20px 0 0;padding:12px 17px calc(18px + env(safe-area-inset-bottom))}
+ .journal-row{padding:13px}
+ .journal-wine{gap:9px}
+ .journal-wine h3{font-size:1.12rem}
+ .journal-wine .label-thumb{width:48px}
+ #journal-tools h2{font-size:1.32rem}
+ .journal-heading .meta{font-size:.78rem}
+ #journal-tools .journal-line{font-size:.87rem}
+ .audience+.stock-tabs{flex-wrap:nowrap;gap:4px}
+ .audience+.stock-tabs button{min-width:0;padding:7px 4px;white-space:nowrap;flex:auto;font-size:.8rem}
+ .audience+.stock-tabs button span{display:none}
+ #journal-editor input[type=date]{min-width:0;appearance:none}
+}
+@media(max-width:359px){.audience+.stock-tabs button{font-size:.75rem;padding:6px 1px}.journal-actions>.taste-action{font-size:.82rem;padding:8px}.journal-row{padding:11px}#journal-editor .journal-fields{grid-template-columns:1fr}}
 </style><style>.stock-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 8px}
 .stock-tabs button{padding:8px 13px;min-height:37px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.88rem;border-radius:24px;font-weight:600}
 .stock-tabs button[aria-pressed="true"]{color:#fff;background:#70273d;border-color:#70273d}
@@ -877,9 +952,40 @@ body:has(#bottle-sheet[open]){overflow:hidden}
 <header class="appbar wrap"><h1>Cellar</h1></header>
 <main class="wrap">
 <div class="viewbar"><div class="view-switch" role="group" aria-label="Cellar view"><button id="view-wines" aria-pressed="true">Wines</button><button id="view-racks" aria-pressed="false">Racks</button><button id="view-windows" aria-pressed="false">Drinking windows</button><button id="view-map" aria-pressed="false">Map</button></div><span id="count" class="meta"></span></div>
-<section class="browse"><label class="search-label"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search wines, grapes, regions…"></label><details id="filters-panel"><summary>Filters</summary><div class="filters"><label>Ownership<select id="owner"><option value="">Everyone</option><option value="shared">Shared</option><option value="mine">Mine</option><option value="unknown">Unconfirmed</option></select></label><label>Sweetness<select id="sweet"><option value="">All categories</option></select></label><label>Type<select id="type"><option value="">All types</option></select></label><label>Region<select id="region"><option value="">All regions</option></select></label><label>Drinking status<select id="drink"><option value="">All statuses</option><option>Drink now</option><option>Hold</option><option value="Past window">Past window / estimate</option><option>Unknown</option></select></label><label>Window basis<select id="basis"><option value="">All evidence</option><option value="published">Published windows</option><option value="estimated">All estimates</option><option value="related">Related wines or vintages</option><option value="style">Style comparisons</option></select></label><button type="button" id="clear-filters">Clear filters</button></div></details></section>
-<nav class="stock-tabs" aria-label="Stock"><button data-mode="seen">In cellar</button><button data-mode="priority">Drink first</button><button data-mode="check">Check</button><button data-mode="drunk">Drunk</button><button data-mode="all">All</button></nav>
-<div id="order-tools" hidden><select id="order-owner" aria-label="Whose wines"><option value="shared">Shared &amp; likely shared</option><option value="">All wines</option><option value="mine">Mine &amp; likely mine</option><option value="unknown">Check owner</option></select><select id="order-jump" aria-label="Jump to group"></select></div>
+<nav class="audience" aria-label="Whose wines"><button type="button" data-who="">All</button><button type="button" data-who="shared">Shared</button><button type="button" data-who="mine">Dave’s</button><button type="button" data-who="unknown" hidden>Unsure</button></nav>
+<nav class="stock-tabs" aria-label="Stock"><button data-mode="seen">In cellar</button><button data-mode="priority">Drink first</button><button data-mode="drunk">Drunk</button><button data-mode="check">Check</button><button data-mode="all">Index</button></nav>
+<section class="browse"><label class="search-label"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search wines, grapes, regions…"></label><details id="filters-panel"><summary>Filters</summary><div class="filters"><label>Ownership<select id="owner"><option value="">All</option><option value="shared">Shared</option><option value="mine">Dave’s</option><option value="unknown">Owner unknown</option></select></label><label>Sweetness<select id="sweet"><option value="">All categories</option></select></label><label>Type<select id="type"><option value="">All types</option></select></label><label>Region<select id="region"><option value="">All regions</option></select></label><label>Drinking status<select id="drink"><option value="">All statuses</option><option>Drink now</option><option>Hold</option><option value="Past window">Past window / estimate</option><option>Unknown</option></select></label><label>Window basis<select id="basis"><option value="">All evidence</option><option value="published">Published windows</option><option value="estimated">All estimates</option><option value="related">Related wines or vintages</option><option value="style">Style comparisons</option></select></label><button type="button" id="clear-filters">Clear filters</button></div></details></section>
+<div id="order-tools" hidden><select id="order-jump" aria-label="Jump to group"></select></div>
+<section id="journal-tools" hidden>
+  <div class="journal-heading"><div><h2>Tasting notes</h2><span id="journal-count" class="meta"></span></div>
+  <button type="button" class="journal-primary" id="log-wine">Log a bottle</button></div>
+  <div class="journal-line"><label><input type="checkbox" id="with-notes"> With notes only</label>
+    <details id="journal-backup"><summary>Notes &amp; backup</summary>
+      <p>Notes stay in this browser on this device. Save a private copy to move them to another phone or computer. The backup includes your stock, drinking windows and rack layout.</p>
+      <button id="backup-wines" type="button">Save backup</button> <button id="load-wines" type="button">Restore backup</button>
+      <input type="file" accept=".json,application/json" id="load-file" hidden>
+    </details></div>
+</section>
+<dialog id="journal-editor" aria-labelledby="journal-title">
+  <form id="journal-form">
+    <div class="sheet-top"><strong id="journal-title">Log a bottle</strong><button type="button" id="journal-close" aria-label="Close">×</button></div>
+    <div id="wine-picker" hidden><input id="pick-query" type="search" placeholder="Search by wine, year or slot" aria-label="Find a wine to log">
+      <div id="pick-list"></div></div>
+    <div id="note-fields" hidden>
+      <h2 id="journal-wine"></h2>
+      <div class="journal-fields"><label>Drank on<input type="date" id="tasted-on"></label>
+      <label>Whose bottle?<select id="tasted-by"><option value="shared">Shared</option><option value="mine">Dave’s</option><option value="unknown">Unsure</option></select></label></div>
+      <label>Tasting note<textarea id="tasted-note" rows="4" placeholder="How was it? Would you buy it again?"></textarea></label>
+      <div id="journal-stock"><label id="taken-label">Bottle taken from<select id="taken-from"></select></label>
+      <label class="journal-quantity">Bottles left after this one<input type="number" min="0" step="1" inputmode="numeric" id="bottles-left"></label></div>
+      <div id="journal-hint" class="meta"></div>
+      <p id="journal-error" role="alert"></p>
+      <button type="submit" class="journal-primary" id="journal-save">Save tasting</button>
+      <p class="meta journal-private">Saved privately in this browser. Use Notes &amp; backup to keep a copy.</p>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="bottle-sheet" aria-labelledby="bottle-title"></dialog>
 <p class="meta" id="survey-note"></p>
 <p id="status" role="status" aria-live="polite"></p>
@@ -5076,7 +5182,7 @@ let evidence=JSON.parse($('#private-evidence')?.textContent||'{}');
 let mode=['priority','all','check','drunk'].includes(location.hash.slice(1))?location.hash.slice(1):'seen';
 const sourceRows=id=>audit.items[id]?.records||[];
 const ownerCode={m:'mine',M:'mine',s:'shared',S:'shared',u:'unknown'};
-const surveyOwner={m:'Likely mine',M:'Mine',s:'Likely shared',S:'Shared',u:'Check owner'};
+const surveyOwner={m:'Likely Dave’s',M:'Dave’s',s:'Likely shared',S:'Shared',u:'Check owner'};
 function stockState(w) {
   const n=edits[w.iWine]?.count;
   if(n!=null)return n===0?'drunk':'seen';
@@ -5090,7 +5196,7 @@ function livingQty(w){
 }
 function stockLabel(w) {
   const id=w.iWine, state=stockState(w), n=edits[id]?.count;
-  if(state==='drunk')return n===0?'Drunk · 0':'Drunk · presumed';
+  if(state==='drunk')return n===0||tastings(id).length?'Drunk · 0':'Drunk · presumed';
   if(state==='check')return 'Check bottle';
   if(n!=null)return n+' counted';
   const records=sourceRows(id);
@@ -5098,7 +5204,7 @@ function stockLabel(w) {
 }
 function unplaced(id){
   const keys=rackKeys(id);
-  const remaining=Math.max(0,sourceRows(id).length-keys.length);
+  const remaining=Math.max(0,Math.min(sourceRows(id).length,edits[id]?.count??Infinity)-keys.length);
   return sourceRows(id).filter(x=>!keys.includes(x.at)).slice(0,remaining);
 }
 function hint(x){
@@ -5224,8 +5330,13 @@ function drinkScope(w,owner){
     || (!loose.length&&!keys.length&&owner==='unknown');
 }
 function inMode(w,m=mode){
-  if(m==='all')return true;
-  if(m==='priority')return stockState(w)==='seen' && !/0\.0|cider|mulled wine/i.test(w.Wine) && drinkScope(w,mode==='priority'?$('#order-owner').value:'shared');
+  const owner=$('#owner').value;
+  const history=tastings(w.iWine);
+  const recorded=history.some(t=>!owner||t.owner===owner);
+  if(m==='drunk')return recorded || (!history.length && stockState(w)==='drunk' && drinkScope(w,owner));
+  if(m==='all')return recorded || drinkScope(w,owner);
+  if(!drinkScope(w,owner))return false;
+  if(m==='priority')return stockState(w)==='seen' && !/0\.0|cider|mulled wine/i.test(w.Wine);
   return stockState(w)===m;
 }
 function sortPriority(a,b){
@@ -5246,11 +5357,11 @@ function stockHeader(matching,displayed){
    seen:'27 Dec 2026 · Sightings can include repeats. ≈ marks a position inferred from order. A year with ? needs checking.',
    priority:'December 2026 · Most at risk of losing fruit first. A wine can still be good past its window. ≈ marks a provisional position.',
    check:'Possible matches or uncertain stock. Check the label, then save the actual count under Sources, notes & stock.',
-   drunk:'Wines missing from the survey are presumed drunk. A saved zero also appears here. Save a positive count to put a wine back.',
+   drunk:'',
    all:'All records, including previous vintages and wines presumed drunk. Stock checks override the survey.'
   }[mode];
   $('#order-tools').hidden=mode!=='priority';
-  $('#owner').parentElement.hidden=mode==='priority';
+  refreshJournal(matching,displayed);
   if(mode==='priority'){
     const counts=drinkGroups.map((_,g)=>matching.filter(w=>drinkEntry(w).g===g).length);
     $('#order-jump').replaceChildren(new Option('Jump to…',''));
@@ -5259,7 +5370,6 @@ function stockHeader(matching,displayed){
     $('#count').textContent=(matching.length-checks)+' ranked · '+checks+' to check';
   }
 }
-$('#order-owner').onchange=()=>render();
 $('#order-jump').onchange=e=>{
   const section=$('#drink-group-'+e.target.value);
   if(section){setCellarView('wines');section.scrollIntoView({block:'start'});}
@@ -5295,8 +5405,8 @@ $('.stock-tabs').addEventListener('click',e=>{
   const b=e.target.closest('[data-mode]');if(!b)return;
   mode=b.dataset.mode;
   rackFocus='';rackSlot='';moving='';
-  if(mode==='priority'){$('#order-owner').value='shared';clearCellarFilters(true);$('#filters-panel').open=false;}
-  if(cellarView==='racks' && ['priority','drunk','check'].includes(mode))setCellarView('wines');
+  if(mode==='priority'||mode==='drunk')$('#filters-panel').open=false;
+  if(mode==='drunk'||(cellarView==='racks' && ['priority','check'].includes(mode)))setCellarView('wines');
   if(cellarView==='wines')try{history.replaceState(null,'',location.href.split('#')[0]+(mode==='seen'?'':'#'+mode));}catch{}
   render();
 });
@@ -5315,7 +5425,7 @@ function drinkingList(matching,cards){
     const heading=last===g?'':'<h2 class="drink-band band-'+g+'" id="drink-group-'+g+'">'+drinkGroups[g]+'</h2>'+
       (g===5?'<p class="drink-explain">In the order I’d check them. Some could go straight to the top.</p>':'');
     last=g;
-    const keys=rackKeys(id),scope=$('#order-owner').value;
+    const keys=rackKeys(id),scope=$('#owner').value;
     const slots=keys.filter(k=>!scope||slotOwner(k)===scope);
     const loose=unplaced(id).filter(r=>!scope||ownerCode[r.who]===scope);
     const owner=slots.length?(rackData.slots[slots[0]].likely?'Likely ':'')+ownerNames[slotOwner(slots[0])]:surveyOwner[loose[0]?.who]||'Check owner';
@@ -5348,6 +5458,7 @@ function showBottleSheet(key){
     const other=rackKeys(item.id).filter(k=>k!==key);
     if(other.length)info+='<p class="meta">Also mapped at '+escapeHtml(other.map(k=>(rackData.slots[k].approx?'≈ ':'')+rackName(k)).join(' · '))+'</p>';
   }else info+='<p>A bottle is visible here in the rack photo. The label still needs checking.</p>';
+  if(w&&stockState(w)==='seen')info+='<button class="sheet-drink" data-sheet="taste">Log a bottle</button>';
   info+='<div class="sheet-buttons">'+(w?'<button type="button" data-sheet="wine">View wine</button>':'')+
     '<button type="button" data-sheet="edit">'+(w?'Edit position':'Check position')+'</button></div>';
   sheet.innerHTML=info;
@@ -5363,12 +5474,256 @@ sheet.addEventListener('click',e=>{
     if(e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom)return;
   }
   sheet.close();
+  if(action==='taste')openTasting(rackData.slots[rackSlot].id,null,rackSlot);
   if(action==='wine')$('#rack-inspect [data-rack-action="card"]').click();
   if(action==='edit')$('#rack-inspect').scrollIntoView({block:'center'});
 });
 sheet.addEventListener('close',()=>{
   if(cellarView==='racks' && rackSlot)$( (columnMode?'[data-position="':'[data-slot="')+rackSlot+'"]')?.focus({preventScroll:true});
 });
+
+// Wine notes are private browser edits, never bundled in the site.
+const journal=$('#journal-editor');
+const tastingOwners={unknown:'Owner unknown',shared:'Shared',mine:'Dave’s'};
+const initialWho=new URLSearchParams(location.search).get('who');
+$('#owner').value=['mine','shared','unknown','all'].includes(initialWho)?(initialWho==='all'?'':initialWho):mode==='priority'?'shared':'';
+let currentTaste=null, editorDirty=false, cellarSaved=null, cellarBlocked=false;
+function localToday(d=new Date()){
+  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function checkedTastings(items){
+  if(!Array.isArray(items))throw Error('Invalid tasting list.');
+  return items.map(t=>{
+    if(!t||typeof t.note!=='string'||typeof t.date!=='string'||(t.date&&(!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!Number.isFinite(Date.parse(t.date))))||
+      !Object.hasOwn(tastingOwners,t.owner)||typeof t.updated!=='string'||typeof t.slot!=='string'||(t.slot&&!/^(main|small):[A-Z][1-9]\d?$/.test(t.slot)))throw Error('Invalid tasting record.');
+    return {date:t.date,note:t.note,owner:t.owner,slot:t.slot,updated:t.updated};
+  });
+}
+const tastings=id=>edits[id]?.tastings||[];
+const recentFirst=(a,b)=>b.date.localeCompare(a.date)||b.updated.localeCompare(a.updated);
+const visibleTastings=id=>tastings(id).filter(t=>!$('#owner').value||t.owner===$('#owner').value).sort(recentFirst);
+const hasNotes=id=>!!(edits[id]?.note?.trim()||visibleTastings(id).some(t=>t.note.trim()));
+function byTasting(a,b){
+  const x=visibleTastings(a.iWine)[0],y=visibleTastings(b.iWine)[0];
+  return Number(!!y)-Number(!!x)||(x&&y?recentFirst(x,y):0)||Number(hasNotes(b.iWine))-Number(hasNotes(a.iWine))||a.Wine.localeCompare(b.Wine);
+}
+function whoChange(who){
+  $('#owner').value=who;
+  if(!moving){rackFocus='';rackSlot='';}
+  render();
+}
+$('.audience').addEventListener('click',ev=>{
+  const tab=ev.target.closest('[data-who]');
+  if(tab)whoChange(tab.dataset.who);
+});
+function refreshJournal(matching,displayed){
+  const owner=$('#owner').value;
+  for(const b of document.querySelectorAll('[data-who]')){
+    b.hidden=b.dataset.who==='unknown'&&owner!=='unknown';
+    b.setAttribute('aria-pressed',String(owner===b.dataset.who));
+  }
+  try{
+    const url=new URL(location.href);
+    if(owner||mode==='priority')url.searchParams.set('who',owner||'all');
+    else url.searchParams.delete('who');
+    if(url.href!==location.href)history.replaceState(null,'',url.href);
+  }catch{}
+  $('#journal-tools').hidden=mode!=='drunk'||cellarView!=='wines';
+  $('#q').placeholder=mode==='drunk'?'Search wines and tasting notes…':'Search wines, grapes, regions…';
+  $('#survey-note').hidden=mode==='drunk';
+  if(mode!=='drunk')return;
+  const entries=matching.reduce((sum,w)=>sum+visibleTastings(w.iWine).length,0);
+  const earlier=matching.filter(w=>!tastings(w.iWine).length).length;
+  $('#journal-count').textContent=entries+' logged '+(entries===1?'bottle':'bottles')+(earlier?' · '+earlier+' earlier records':'');
+}
+$('#with-notes').onchange=render;
+function tastingButton(w){
+  if(mode==='drunk'||!['seen','drunk'].includes(stockState(w)))return '';
+  const latest=visibleTastings(w.iWine)[0];
+  const previous=latest?.note||edits[w.iWine]?.note;
+  return '<div class="wine-quick">'+(previous?'<p class="last-note">'+escapeHtml(previous)+'</p>':'')+
+    '<button type="button" class="taste-action" data-taste="'+w.iWine+'">'+(stockState(w)==='seen'?'Log a bottle':latest?'Add tasting':'Add tasting note')+'</button>'+
+    (latest?'<button type="button" data-taste="'+w.iWine+'" data-entry="'+tastings(w.iWine).indexOf(latest)+'">Edit last note</button>':'')+'</div>';
+}
+function tastingList(wines,cards){
+  if(!wines.length)return '<div class="journal-empty"><h3>No matching entries</h3><p>Use Log a bottle to record a tasting.'+
+    ($('#owner').value?' Earlier records with no known owner are under All.':'')+'</p><button type="button" id="show-all-drunk">Show all Drunk records</button></div>';
+  let earlier=false;
+  return wines.map((w,i)=>{
+    const id=w.iWine,notes=visibleTastings(id),personal=edits[id]?.note,qty=livingQty(w);
+    let html='';
+    if(!notes.length&&!earlier){
+      earlier=true;
+      html+='<div class="journal-older"><h3>Earlier records</h3><p>Wines missing from the survey are marked presumed drunk. Add a tasting when you recognise one.</p></div>';
+    }
+    const shot=labelFor(w);
+    html+='<section class="journal-row"><div class="journal-wine">'+(shot?labelMarkup(w):'')+'<div><div class="meta">'+escapeHtml(vintageLabel(w))+
+      (qty?' · '+qty+' left':notes.length?' · Finished':edits[id]?.count===0?' · Zero counted':' · Presumed drunk')+'</div><h3>'+escapeHtml(w.Wine)+'</h3></div></div>';
+    for(const t of notes){
+      const date=t.date?new Date(t.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Date unknown';
+      html+='<div class="journal-entry"><div class="entry-by">'+date+' · '+tastingOwners[t.owner]+(t.slot?' · '+rackName(t.slot):'')+'</div>'+
+        (t.note?'<p>'+escapeHtml(t.note)+'</p>':'')+'<button type="button" class="edit-note" data-taste="'+id+'" data-entry="'+tastings(id).indexOf(t)+'">'+(t.note?'Edit note':'Add note')+'</button></div>';
+    }
+    if(personal)html+='<div class="journal-entry"><div class="entry-by">Personal note</div><p>'+escapeHtml(personal)+'</p><button type="button" class="edit-note" data-taste="'+id+'" data-entry="personal">Edit note</button></div>';
+    html+='<div class="journal-actions"><button type="button" class="taste-action" data-taste="'+id+'">'+(notes.length?(qty?'Log another bottle':'Add earlier tasting'):'Add tasting note')+'</button>'+
+      '<details class="drink-details"><summary>Wine card</summary>'+cards[i]+'</details></div></section>';
+    return html;
+  }).join('');
+}
+function drawPicker(){
+  const q=normaliseQuery($('#pick-query').value);
+  const list=rows.filter(w=>stockState(w)==='seen'&&drinkScope(w,$('#owner').value)&&normaliseQuery([wineTitle(w),...rackKeys(w.iWine).map(rackName)].join(' ')).includes(q)).sort((a,b)=>a.Wine.localeCompare(b.Wine));
+  $('#pick-list').innerHTML=list.map(w=>'<button type="button" data-pick="'+w.iWine+'">'+escapeHtml(wineTitle(w))+'<small>'+escapeHtml(rackKeys(w.iWine).map(rackName).join(' · '))+'</small></button>').join('')||'<p>No match in this cellar selection. For an earlier bottle, use Add tasting note in Drunk.</p>';
+}
+$('#log-wine').onclick=()=>{
+  currentTaste=null;editorDirty=false;
+  $('#wine-picker').hidden=false;$('#note-fields').hidden=true;
+  $('#journal-title').textContent='Which wine did you drink?';
+  $('#pick-query').value='';drawPicker();journal.showModal();$('#pick-query').focus();
+};
+$('#pick-query').oninput=drawPicker;
+$('#pick-list').onclick=e=>{
+  const b=e.target.closest('[data-pick]');
+  if(b)openTasting(b.dataset.pick);
+};
+$('#grid').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-taste]');
+  if(btn)openTasting(btn.dataset.taste,btn.dataset.entry??null);
+  if(e.target.closest('#show-all-drunk')){
+    $('#with-notes').checked=false;clearCellarFilters(true);render();
+  }
+});
+function openTasting(id,entry=null,from=''){
+  const w=rows.find(w=>w.iWine===id);
+  if(!w){message('This bottle is outside the current inventory.');return;}
+  const old=tastings(id)[entry],personal=entry==='personal';
+  const consuming=entry===null&&stockState(w)==='seen';
+  const slots=rackKeys(id),qty=livingQty(w);
+  currentTaste={id,entry,consuming,slots,personal};
+  editorDirty=false;
+  $('#wine-picker').hidden=true;$('#note-fields').hidden=false;
+  $('#journal-error').textContent='';
+  $('#journal-title').textContent=consuming?'Log a bottle':personal?'Edit personal note':old?'Edit tasting':'Add tasting note';
+  $('#journal-wine').textContent=wineTitle(w);
+  $('.journal-fields').hidden=personal;
+  $('#tasted-note').value=personal?edits[id].note:old?.note||'';
+  $('#tasted-on').max=localToday();$('#tasted-on').value=old?.date??(consuming?localToday():'');
+  $('#journal-stock').hidden=!consuming;
+  const place=$('#taken-from');
+  place.replaceChildren();
+  if(slots.length>1)place.add(new Option('Choose the bottle…',''));
+  for(const key of slots)place.add(new Option(slotCaption(key),key));
+  if(!slots.length||qty>slots.length)place.add(new Option('Off rack','off'));
+  place.value=from||(slots.length===1?slots[0]:slots.length?'':'off');
+  $('#taken-label').hidden=!slots.length;
+  place.required=consuming;
+  $('#bottles-left').required=consuming;$('#bottles-left').value=consuming?Math.max(0,qty-1):'';
+  const loose=unplaced(id)[0];
+  const guess=slots.includes(place.value)?slotOwner(place.value):slots.length&&slots.every(k=>slotOwner(k)===slotOwner(slots[0]))?slotOwner(slots[0]):loose?ownerCode[loose.who]:$('#owner').value||visibleTastings(id)[0]?.owner||'unknown';
+  $('#tasted-by').value=old?.owner||guess;
+  $('#journal-save').textContent=consuming?'Save tasting & update stock':personal||old?'Save changes':'Save tasting';
+  updateHint();
+  if(!journal.open)journal.showModal();
+  journal.scrollTop=0;
+}
+function updateHint(){
+  if(!currentTaste)return;
+  const {consuming,slots,personal}=currentTaste;
+  const which=$('#taken-from').value,remain=Number($('#bottles-left').value);
+  $('#journal-hint').textContent=!consuming?(personal?'Only the personal note changes.':'Leave the date blank if you’re unsure. Stock stays the same.'):
+    !which?'Choose the slot to clear.':remain===0&&slots.length>1?'This will clear all '+slots.length+' positions for this wine.':
+    (slots.includes(which)?rackName(which)+' will be cleared. ':'')+(remain?'The wine stays in your cellar and appears in Drunk.':'The wine moves to Drunk.');
+}
+$('#taken-from').onchange=e=>{
+  if(currentTaste.slots.includes(e.target.value))$('#tasted-by').value=slotOwner(e.target.value);
+  updateHint();
+};
+$('#bottles-left').oninput=updateHint;
+$('#journal-form').addEventListener('input',()=>{if(currentTaste)editorDirty=true;});
+function closeEditor(){
+  if(!editorDirty||confirm('Discard your unsaved changes?'))journal.close();
+}
+$('#journal-close').onclick=closeEditor;
+journal.oncancel=e=>{e.preventDefault();closeEditor();};
+// Commit the related count, history and rack change together, restoring the
+// previous map if the larger cellar write fails (for example, a full phone).
+function commitCellar(nextRows,nextEdits,nextRack=null,restore=false){
+  const previousMap=rackSaved;
+  let wroteMap=false;
+  try{
+    if(!restore&&cellarBlocked)throw Error('Saved data could not be read. Restore a backup before editing.');
+    if(localStorage.getItem(STORAGE_KEY)!==cellarSaved)throw Error('The cellar changed in another tab. Reload before saving.');
+    const next=JSON.stringify({...envelope(),rows:nextRows,edits:nextEdits});
+    const rawMap=nextRack?JSON.stringify(checkRack(nextRack)):null;
+    if(nextRack){
+      if(rackBlocked||localStorage.getItem(RACK_KEY)!==previousMap)throw Error('The rack changed or could not be read. Reload before saving.');
+      localStorage.setItem(RACK_KEY,rawMap);wroteMap=true;
+    }
+    localStorage.setItem(STORAGE_KEY,next);
+    cellarSaved=next;cellarBlocked=false;
+    rows=nextRows;edits=nextEdits;
+    if(nextRack){rackData=nextRack;rackSaved=rawMap;}
+  }catch(err){
+    if(wroteMap){
+      if(previousMap===null)localStorage.removeItem(RACK_KEY);
+      else localStorage.setItem(RACK_KEY,previousMap);
+    }
+    throw err;
+  }
+}
+$('#journal-form').onsubmit=e=>{
+  e.preventDefault();if(!currentTaste)return;
+  try{
+    const {id,entry,slots,personal,consuming}=currentTaste;
+    const note=$('#tasted-note').value.trim(),date=$('#tasted-on').value;
+    const next={count:null,note:'',checkedAt:'',...edits[id]};
+    let map=null;
+    const owner=$('#tasted-by').value;
+    if(personal)next.note=note;
+    else{
+      const records=tastings(id).slice(),updated=new Date().toISOString();
+      const taken=$('#taken-from').value;
+      const slot=entry!==null?records[entry].slot:consuming&&slots.includes(taken)?taken:'';
+      if(!consuming&&entry===null&&!date&&!note)throw Error('Add a note or a date for this tasting.');
+      const t={note,date,owner,slot,updated};
+      if(entry!==null)records[entry]=t;else records.push(t);
+      next.tastings=checkedTastings(records);
+      if(consuming){
+        const left=Number($('#bottles-left').value);
+        if(!Number.isSafeInteger(left)||left<0)throw Error('Enter how many bottles are left.');
+        if(!slot&&taken!=='off')throw Error('Choose the bottle you took.');
+        if(left>0&&left<slots.length-Number(!!slot))throw Error('More bottles are mapped than would remain. Check their positions first.');
+        if(!left&&slots.length>1&&!confirm('Clear all '+slots.length+' mapped positions for this wine?'))return;
+        if(slot||(!left&&slots.length)){
+          map=structuredClone(rackData);
+          for(const key of left?[slot]:slots){delete map.slots[key];clearPhotoHint(map,key);}
+        }
+        next.count=left;next.checkedAt=updated;
+      }
+    }
+    commitCellar(rows,{...edits,[id]:next},map);
+    journal.close();currentTaste=null;editorDirty=false;
+    const previousOwner=$('#owner').value;
+    mode='drunk';clearCellarFilters(true);
+    $('#owner').value=personal?previousOwner:previousOwner&&owner!==previousOwner?owner:previousOwner;
+    $('#with-notes').checked=false;
+    $('#filters-panel').open=false;rackSlot='';rackFocus='';moving='';
+    setCellarView('wines');render();
+    const saved=$('[data-wine="'+id+'"]')?.closest('.journal-row');
+    if(saved){
+      const confirmation=document.createElement('div');
+      confirmation.className='journal-saved';confirmation.setAttribute('role','status');
+      confirmation.textContent=consuming?'Saved · '+next.count+' left':'Saved · stock unchanged';
+      saved.prepend(confirmation);saved.scrollIntoView({block:'nearest'});
+      setTimeout(()=>confirmation.remove(),3800);
+    }
+  }catch(err){$('#journal-error').textContent='Not saved. '+err.message;}
+};
+$('#backup-wines').onclick=downloadBackup;
+$('#load-wines').onclick=()=>$('#load-file').click();
+$('#load-file').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(f)restoreFile(f);
+};
 
 let rows = structuredClone(embedded);
 let edits = {};
@@ -5482,13 +5837,14 @@ function validateEdits(candidate, wines) {
     if (edit.count !== null && edit.count !== undefined && (!Number.isSafeInteger(edit.count) || edit.count < 0)) throw Error('A saved bottle count is invalid.');
     result[wine.iWine] = {count: edit.count ?? null, checkedAt: String(edit.checkedAt || ''), note: String(edit.note || '')};
     if (edit.manualWindow !== undefined) result[wine.iWine].manualWindow = validateManualWindow(edit.manualWindow);
+    if (edit.tastings !== undefined) result[wine.iWine].tastings = checkedTastings(edit.tastings);
   }
   return result;
 }
 function envelope() { return {schemaVersion: 2, exportedAt: new Date().toISOString(), rows, edits}; }
 function persist() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(envelope())); return true; }
-  catch { message('Browser saving is unavailable. Your latest changes have not been saved.'); return false; }
+  try { commitCellar(rows,edits); return true; }
+  catch (err) { message('Not saved. '+err.message); return false; }
 }
 function readBackup(value) {
   // Older app backups stored an array. Retain counts and personal notes, but use
@@ -5585,16 +5941,19 @@ function render() {
   const matching = displayed.filter(wine => {
     if (!inMode(wine)) return false;
     if (!rackFilter(wine,query)) return false;
-    const search = normaliseQuery([wine.Wine,wine.Producer,wine.Varietal,wine.Vintage,wine.Country,wine.Region,...rackKeys(wine.iWine).map(rackName),...unplaced(wine.iWine).map(hint)].join(' '));
+    const search = normaliseQuery([wine.Wine,wine.Producer,wine.Varietal,wine.Vintage,wine.Country,wine.Region,edits[wine.iWine]?.note,...visibleTastings(wine.iWine).map(t=>[t.note,t.date,t.slot?rackName(t.slot):''].join(' ')),...rackKeys(wine.iWine).map(rackName),...unplaced(wine.iWine).map(hint)].join(' '));
+    if(mode==='drunk' && $('#with-notes').checked && !hasNotes(wine.iWine))return false;
     return basisMatches(wine) && (!query || search.includes(query)) && (!$('#sweet').value || wine.Category === $('#sweet').value) && (!$('#type').value || wine.Type === $('#type').value) && (!$('#region').value || wine.Region === $('#region').value) && (!$('#drink').value || windowStatus(wine) === $('#drink').value);
   });
   if(mode==='priority')matching.sort(sortPriority);
+  if(mode==='drunk')matching.sort(byTasting);
   stockHeader(matching,displayed);
   renderTimeline(matching);
   renderWineryMap(matching);
   rackMatches=matching;
   if(cellarView==='racks') drawRacks();
   $('#grid').classList.toggle('in-order',mode==='priority');
+  $('#grid').classList.toggle('in-journal',mode==='drunk');
   const cards = matching.map((wine,rank) => {
     const edit = edits[wine.iWine] || {}, checked = edit.count != null;
     const vintage = wine.Vintage === '1001' ? 'NV' : wine.Vintage;
@@ -5603,9 +5962,9 @@ function render() {
     const manual = edit.manualWindow || {};
     const manualFields = `<details class="manual-window"><summary>Your drinking window</summary><p class="meta">Use your own dates or advice from a source you trust. Researched notes are kept separately.</p><label>Start year<input data-start="${wine.iWine}" type="number" min="1901" max="2200" step="1" value="${manual.start || ''}" placeholder="Optional"></label><label>End year<input data-end="${wine.iWine}" type="number" min="1901" max="2200" step="1" value="${manual.end || ''}" placeholder="Optional"></label><label>Source link<input data-url="${wine.iWine}" type="url" value="${escapeHtml(manual.url || '')}" placeholder="https://…"></label><label>Reason or source note<textarea data-window-note="${wine.iWine}" rows="2">${escapeHtml(manual.note || '')}</textarea></label><button type="button" data-save-window="${wine.iWine}">Save my window</button>${edit.manualWindow ? `<button type="button" data-reset-window="${wine.iWine}">Use researched window</button>${manual.url ? `<p><a href="${escapeHtml(safeUrl(manual.url))}" target="_blank" rel="noopener noreferrer">Your reference</a></p>` : ''}` : ''}</details>`;
     const status=windowStatus(wine), hasDate=Boolean(wine.windowStart || wine.windowEnd);
-    return `<article class="card" data-stock="${stockState(wine)}" data-wine="${wine.iWine}"><div class="card-heading">${labelMarkup(wine)}<div><div class="meta">${mode==="priority" && wine.windowEnd ? '<b class="priority-order">#'+(rank+1)+'</b>' : ""}${escapeHtml([vintage,wine.Country].filter(Boolean).join(" · "))}</div><h2>${escapeHtml(wine.Wine)}</h2><div class="meta">${escapeHtml([wine.Region,wine.Appellation].filter(value=>value && value!=='Unknown').join(' / '))}</div><div><span class="badge">${escapeHtml(wine.Type)}</span>${wine.Category==='Sweet/Dessert' ? '<span class="badge">Sweet</span>' : ''}</div><div class="stock" title="${checked ? 'Your saved stock count' : 'December inventory status'}"><strong>${stockLabel(wine)}</strong></div></div></div>${rackLink(wine)}${infoFor(wine.iWine)}<div class="window-line">${hasDate ? `<strong data-state="${status}">${displayStatus(wine)}</strong><span>${wine.windowEstimate ? '≈ ' : ''}${escapeHtml(range)}</span>` : '<span class="meta">Window unknown</span>'}</div><div class="basis-note">${escapeHtml(basisLabel(wine))}</div><details><summary>Sources, notes &amp; stock</summary>${mapLocationFor(wine) ? `<button type="button" class="map-card-link" data-find-map="${wine.iWine}">Show on map</button>` : ''}${wine.currentGuidance ? `<p>${escapeHtml(wine.currentGuidance)}</p>` : ''}${wine.evidenceKind ? `<p class="evidence">${escapeHtml(wine.evidenceKind)}</p>` : ''}${wine.windowBasis ? `<p class="window-basis"><strong>Why these dates:</strong> ${escapeHtml(wine.windowBasis)}</p>` : ''}${wine.windowCaveat ? `<p class="meta window-caveat">${escapeHtml(wine.windowCaveat)}</p>` : ''}${edit.manualWindow ? `<p class="meta">Research: ${escapeHtml(rows.find(w=>w.iWine===wine.iWine).windowBasis || 'See sources below.')}</p>` : ''}${wine.summary ? `<p class="meta">${escapeHtml(wine.summary)}</p>` : ''}<ul class="sources">${sourceMarkup(wine) || '<li>No source notes yet.</li>'}</ul><label>Counted bottles<input data-count="${wine.iWine}" type="number" min="0" step="1" value="${checked ? edit.count : ''}" placeholder="Enter zero if consumed"></label><label>Personal note<textarea data-note="${wine.iWine}" rows="2">${escapeHtml(edit.note || '')}</textarea></label><button type="button" data-save="${wine.iWine}">Save stock check</button>${checked ? `<button type="button" data-unverify="${wine.iWine}">Mark unverified</button><p class="meta">${edit.checkedAt ? 'Checked '+escapeHtml(edit.checkedAt.slice(0,10)) : 'Confirmed in an earlier backup'}</p>` : ''}${manualFields}</details></article>`;
+    return `<article class="card" data-stock="${stockState(wine)}" data-wine="${wine.iWine}"><div class="card-heading">${labelMarkup(wine)}<div><div class="meta">${mode==="priority" && wine.windowEnd ? '<b class="priority-order">#'+(rank+1)+'</b>' : ""}${escapeHtml([vintage,wine.Country].filter(Boolean).join(" · "))}</div><h2>${escapeHtml(wine.Wine)}</h2><div class="meta">${escapeHtml([wine.Region,wine.Appellation].filter(value=>value && value!=='Unknown').join(' / '))}</div><div><span class="badge">${escapeHtml(wine.Type)}</span>${wine.Category==='Sweet/Dessert' ? '<span class="badge">Sweet</span>' : ''}</div><div class="stock" title="${checked ? 'Your saved stock count' : 'December inventory status'}"><strong>${stockLabel(wine)}</strong></div></div></div>${rackLink(wine)}${tastingButton(wine)}${infoFor(wine.iWine)}<div class="window-line">${hasDate ? `<strong data-state="${status}">${displayStatus(wine)}</strong><span>${wine.windowEstimate ? '≈ ' : ''}${escapeHtml(range)}</span>` : '<span class="meta">Window unknown</span>'}</div><div class="basis-note">${escapeHtml(basisLabel(wine))}</div><details><summary>Sources, notes &amp; stock</summary>${mapLocationFor(wine) ? `<button type="button" class="map-card-link" data-find-map="${wine.iWine}">Show on map</button>` : ''}${wine.currentGuidance ? `<p>${escapeHtml(wine.currentGuidance)}</p>` : ''}${wine.evidenceKind ? `<p class="evidence">${escapeHtml(wine.evidenceKind)}</p>` : ''}${wine.windowBasis ? `<p class="window-basis"><strong>Why these dates:</strong> ${escapeHtml(wine.windowBasis)}</p>` : ''}${wine.windowCaveat ? `<p class="meta window-caveat">${escapeHtml(wine.windowCaveat)}</p>` : ''}${edit.manualWindow ? `<p class="meta">Research: ${escapeHtml(rows.find(w=>w.iWine===wine.iWine).windowBasis || 'See sources below.')}</p>` : ''}${wine.summary ? `<p class="meta">${escapeHtml(wine.summary)}</p>` : ''}<ul class="sources">${sourceMarkup(wine) || '<li>No source notes yet.</li>'}</ul><label>Counted bottles<input data-count="${wine.iWine}" type="number" min="0" step="1" value="${checked ? edit.count : ''}" placeholder="Enter zero if consumed"></label><label>Personal note<textarea data-note="${wine.iWine}" rows="2">${escapeHtml(edit.note || '')}</textarea></label><button type="button" data-save="${wine.iWine}">Save stock check</button>${checked ? `<button type="button" data-unverify="${wine.iWine}">Mark unverified</button><p class="meta">${edit.checkedAt ? 'Checked '+escapeHtml(edit.checkedAt.slice(0,10)) : 'Confirmed in an earlier backup'}</p>` : ''}${manualFields}</details></article>`;
   });
-  $('#grid').innerHTML = (mode==='priority'?drinkingList(matching,cards):cards.join('')) || '<p class="empty">No wines match these filters.</p>';
+  $('#grid').innerHTML = (mode==='drunk'?tastingList(matching,cards):mode==='priority'?drinkingList(matching,cards):cards.join('')) || '<p class="empty">No wines match these filters.</p>';
 }
 $('#grid').addEventListener('click', event => {
   const photo = event.target.closest('[data-label]');
@@ -5620,8 +5979,8 @@ $('#grid').addEventListener('click', event => {
         const year = kind => { const input = $(`[data-${kind}="${id}"]`); if (!input.validity.valid) throw Error('Enter a valid year.'); return input.value === '' ? null : Number(input.value); };
         next.manualWindow = validateManualWindow({start:year('start'),end:year('end'),note:$(`[data-window-note="${id}"]`).value,url:$(`[data-url="${id}"]`).value.trim(),updatedAt:new Date().toISOString()});
       }
-      edits[id] = next;
-      if (persist()) message(resetWindow ? 'Researched guidance restored. Your stock count and personal note are unchanged.' : 'Your window is saved separately from the researched guidance.');
+      commitCellar(rows,{...edits,[id]:next});
+      message(resetWindow ? 'Researched guidance restored. Your stock count and personal note are unchanged.' : 'Your window is saved separately from the researched guidance.');
       render();
     } catch (error) { message('Window not saved. ' + error.message); }
     return;
@@ -5638,8 +5997,9 @@ $('#grid').addEventListener('click', event => {
       if (!Number.isSafeInteger(count) || count < 0) { message('Enter a whole bottle count of zero or more.'); return; }
     }
   }
-  edits[id] = {...edits[id],count, checkedAt: count === null ? '' : new Date().toISOString(), note};
-  if (persist()) message('Stock check saved.');
+  try{commitCellar(rows,{...edits,[id]:{...edits[id],count, checkedAt: count === null ? '' : new Date().toISOString(), note}});}
+  catch(err){message('Not saved. '+err.message);return;}
+  message('Stock check saved.');
   render();
 });
 for (const id of ['q','sweet','type','region','drink','basis','owner']) $('#' + id).addEventListener('input', render);
@@ -5661,7 +6021,7 @@ async function importFile(file) {
   } catch (error) { message('Import failed. ' + error.message); }
 }
 function downloadBackup() {
-  const blob = new Blob([JSON.stringify(envelope(),null,2)], {type:'application/json'});
+  const blob = new Blob([JSON.stringify({...envelope(),rackCopy:rackData},null,2)], {type:'application/json'});
   const url = URL.createObjectURL(blob), anchor = document.createElement('a');
   anchor.href = url; anchor.download = 'cellar-backup-' + new Date().toISOString().slice(0,10) + '.json';
   anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -5670,16 +6030,20 @@ function downloadBackup() {
 async function restoreFile(file) {
   if (!file) return;
   try {
-    const next = readBackup(JSON.parse(await file.text()));
-    rows = next.rows; edits = next.edits; refreshOptions(); render();
-    if (persist()) message('Backup restored, including your stock checks and notes.');
+    const data=JSON.parse(await file.text()),next=readBackup(data);
+    const map=data.rackCopy?checkRack(data.rackCopy):null;
+    const n=Object.values(next.edits).reduce((sum,x)=>sum+(x.tastings?.length||0),0);
+    if(!confirm('Replace your current wines, notes and stock'+(map?' and rack layout':'')+' with this backup? It contains '+n+' tastings.'))return;
+    commitCellar(next.rows,next.edits,map,true);rackSlot='';rackFocus='';moving='';refreshOptions();render();
+    message('Backup restored, including your stock checks and notes.');
   } catch (error) { message('Restore failed. ' + error.message); }
 }
 try {
-  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('cellar-wines-v1');
+  cellarSaved=localStorage.getItem(STORAGE_KEY);
+  const saved = cellarSaved || localStorage.getItem('cellar-wines-v1');
   if (saved) { const restored = readBackup(JSON.parse(saved)); rows = restored.rows; edits = restored.edits; }
   message('');
-} catch { message('Saved data could not be loaded. The original inventory is shown. You can restore a backup.'); }
+} catch { cellarBlocked=true;message('Saved data could not be loaded. The original inventory is shown. You can restore a backup.'); }
 const wineryData=JSON.parse($('#embedded-map').textContent);
 let wineryMap=null,wineryCluster=null,wineryMarkers=new Map(),wineryVisible=[],wineryMatching=[],selectedWinery='',mapSignature='',mapFitNeeded=true,detailTiles=null;
 for(const country of [...new Set(wineryData.locations.map(p=>p.country))].sort()) $('#map-country').insertAdjacentHTML('beforeend',`<option>${escapeHtml(country)}</option>`);
@@ -5783,6 +6147,7 @@ $('#grid').addEventListener('click',event=>{const target=event.target.closest('[
 let cellarView='wines';
 function setCellarView(view) {
   cellarView=view;
+  $('#journal-tools').hidden=mode!=='drunk'||view!=='wines';
   $('#grid').hidden=view!=='wines';
   $('#timeline').hidden=view!=='windows';
   $('#winery-map-view').hidden=view!=='map';
@@ -5827,7 +6192,7 @@ $('#view-wines').addEventListener('click',()=>setCellarView('wines'));
 $('#view-windows').addEventListener('click',()=>setCellarView('windows'));
 $('#view-map').addEventListener('click',()=>setCellarView('map'));
 $('#horizon').addEventListener('change',render);
-$('#clear-filters').addEventListener('click',()=>{clearCellarFilters();render();});
+$('#clear-filters').addEventListener('click',()=>{const who=$('#owner').value;clearCellarFilters(true);$('#owner').value=who;$('#with-notes').checked=false;render();});
 $('#timeline').addEventListener('click',event=>{
   const target=event.target.closest('[data-jump]');if(!target) return;
   setCellarView('wines');
@@ -5926,7 +6291,7 @@ $('#rk-forget').onclick=()=>{
 // Slot addresses are physical positions, independent of the order of the wine list.
 const RACK_KEY='cellar-racks-v1';
 const rackTitles={main:'Main',small:'Small'};
-const ownerNames={mine:'Mine',shared:'Shared',unknown:'Unconfirmed'};
+const ownerNames={mine:'Dave’s',shared:'Shared',unknown:'Unconfirmed'};
 const initialRack=()=>({version:1,main:{rows:18,cols:10,split:5},small:{rows:5,cols:5},slots:{}});
 let rackData=initialRack(), rackMatches=[], rackSide='main', rackSlot='', rackFocus='', moving='';
 let rackSaved=null, rackBlocked=false;
@@ -5949,6 +6314,8 @@ function addressMatches(key,query){
 }
 function rackFilter(wine,query){
   const owner=$('#owner').value;
+  if((mode==='drunk'||mode==='all') && !/^(?:(?:main|small) )?[a-z]\d{1,2}$/.test(query))return true;
+  if(mode==='drunk'&&visibleTastings(wine.iWine).some(x=>x.slot&&addressMatches(x.slot,query)))return true;
   if(!owner && !/^(?:(?:main|small) )?[a-z]\d{1,2}$/.test(query)) return true;
   const keys=rackKeys(wine.iWine);
   const loose=unplaced(wine.iWine);
@@ -6053,7 +6420,7 @@ function drawBoard(){
   const header=(caption,n)=>n?'<span class="rk-band" style="grid-column:span '+n+'">'+caption+'</span>':'';
   let html='<div class="rk-matrix" style="min-width:'+(spec.cols*25+20)+'px"><span></span>';
   if(rackSide==='main'){
-    html+=header('Mine',spec.split)+header('Shared',spec.cols-spec.split);
+    html+=header('Dave’s',spec.split)+header('Shared',spec.cols-spec.split);
   }else html+=header('Small rack',spec.cols);
   html+='<span></span>';
   for(let c=1;c<=spec.cols;c++)html+='<span class="rk-axis">'+c+'</span>';
@@ -6096,7 +6463,7 @@ function showRackDetail(){
   const keys=active?rackKeys(active.iWine):[];
   const title=rackSlot?rackName(rackSlot):'Bottle locations';
   const button=(verb,text,primary=false)=>'<button type="button" data-rack-action="'+verb+'" class="'+(primary?'rack-go':'')+'">'+text+'</button>';
-  const ownerField='<label>Ownership<select id="slot-owner"><option value="auto">Use rack side</option><option value="mine">Mine</option><option value="shared">Shared</option><option value="unknown">Unconfirmed</option></select></label>';
+  const ownerField='<label>Ownership<select id="slot-owner"><option value="auto">Use rack side</option><option value="mine">Dave’s</option><option value="shared">Shared</option><option value="unknown">Unconfirmed</option></select></label>';
   let info='<h2>'+title+'</h2>';
   if(moving){
     info+='<p>Moving '+escapeHtml(wineTitle(rackWine(rackData.slots[moving].id)))+' from '+rackName(moving)+'.</p>';
@@ -6124,7 +6491,7 @@ function showRackDetail(){
   $('#rack-inspect').innerHTML=info;
   if($('#slot-owner')){
     $('#slot-owner').value=item?.owner || 'auto';
-    const automatic=rackSide==='small'?'Unconfirmed':(+slotParts(rackSlot)[1].slice(1)<=rackData.main.split?'Mine':'Shared');
+    const automatic=rackSide==='small'?'Unconfirmed':(+slotParts(rackSlot)[1].slice(1)<=rackData.main.split?'Dave’s':'Shared');
     $('#slot-owner').options[0].textContent='Auto · '+automatic;
   }
   $('.rack-finder').hidden=Boolean(moving);
