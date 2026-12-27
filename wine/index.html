@@ -851,6 +851,342 @@ body:has(#journal-editor[open]){overflow:hidden}
  #journal-editor input[type=date]{min-width:0;appearance:none}
 }
 @media(max-width:359px){.audience+.stock-tabs button{font-size:.75rem;padding:6px 1px}.journal-actions>.taste-action{font-size:.82rem;padding:8px}.journal-row{padding:11px}#journal-editor .journal-fields{grid-template-columns:1fr}}
+</style><style>/* Cellar visual layer. Load last. Paint and layout only: no content is hidden. */
+
+:root{
+  --paper:#f5f0e7;--card:#fffdf8;--line:#e3d9ca;
+  --title:#2f1f1c;--wood-hi:#d0a074;--wood:#a87449;--wood-lo:#54321f;--amber:#f0a23a;
+  --serif:Georgia,"Times New Roman",serif;
+}
+[data-style=red]{--tone:#8a2f45}
+[data-style=white]{--tone:#d3b455}
+[data-style=rose]{--tone:#e39a88}
+[data-style=sweet]{--tone:#d08a26}
+[data-style=sparkling]{--tone:#5d8059}
+[data-style=other]{--tone:#747a8b}
+
+/* ---------- Shell ---------- */
+body{background:linear-gradient(#faf7f0,#f5f0e7 340px) #f5f0e7}
+.appbar.wrap{padding-top:22px;padding-bottom:10px}
+main.wrap{padding-top:6px;padding-bottom:56px}
+.appbar h1{display:flex;align-items:center;gap:11px;font:400 2.2rem/1 var(--serif);letter-spacing:-.02em;color:#451a28}
+/* The capsule end is the recurring mark of the rack. */
+.appbar h1::before{content:"";flex:none;width:25px;height:25px;border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#ffffff80,#fff0 34%),radial-gradient(circle,#0000 0 28%,#4a1322a6 30% 33%,#0000 36%),conic-gradient(from 210deg,#7e2239,#cc6a80 12%,#9a324a 26%,#641a2c 46%,#b04a62 62%,#7e2239);
+  box-shadow:0 0 0 3px #3a121d,0 3px 6px 2px #3a121d4d}
+h2,#journal-tools h2,#journal-editor h2,.journal-row h3,.journal-older h3,.journal-empty h3,.drink-heading h3,.sheet-wine h2{font-weight:400;letter-spacing:-.008em;color:var(--title)}
+
+.viewbar{display:block;position:relative;margin-bottom:14px}
+.viewbar>#count{position:absolute;right:0;bottom:calc(100% + 17px);max-width:calc(100% - 150px);text-align:right;font-size:.8rem;line-height:1.35}
+.view-switch{width:100%;gap:26px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.view-switch button{min-height:46px;padding:10px 2px;border-radius:0;color:#6d5d52;white-space:nowrap}
+.view-switch button[aria-pressed=true]{background:none;color:var(--accent);font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+
+.audience{margin:0 0 10px;padding:3px;border-radius:14px;background:#e9dfd0;box-shadow:inset 0 1px 2px #6b4a3221}
+.audience button{min-height:42px;padding:8px 4px;border-radius:11px;font-size:.95rem;color:#69574b}
+.audience button[aria-pressed=true]{background:#fffdf8;box-shadow:0 1px 3px #60433333,0 0 0 .5px #6043331f}
+
+.audience+.stock-tabs{gap:7px;margin:0 0 12px}
+.stock-tabs button,.stock-tabs summary{min-height:42px;border:1px solid var(--line);border-radius:99px;background:none;color:#5a4a41;font-weight:600}
+.stock-tabs button[aria-pressed=true]{background:linear-gradient(#7e3247,#692439);border-color:#692439;color:#fff8f2;box-shadow:0 3px 8px -3px #69243980}
+.stock-tabs button span{font-weight:400;opacity:.72}
+/* Optional More menu: <details class="more-menu"><summary>More</summary><div>buttons</div></details> */
+.more-menu{position:relative}
+.more-menu>summary{display:flex;align-items:center;gap:6px;padding:7px 14px;font-size:.88rem;list-style:none;white-space:nowrap}
+.more-menu>summary::-webkit-details-marker{display:none}
+.more-menu>summary::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.more-menu[open]>summary{border-color:var(--accent);color:var(--accent)}
+.more-menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:grid;min-width:190px;padding:6px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px #6043331f,0 16px 34px -10px #3d231959}
+.audience+.stock-tabs .more-menu>div button{min-height:44px;padding:8px 12px;border:0;border-radius:9px;text-align:left;font-size:.92rem}
+.audience+.stock-tabs .more-menu>div button[aria-pressed=true]{background:#f4e7e4;color:var(--accent);box-shadow:none}
+
+input,select,textarea{border-radius:10px}
+.browse{margin-bottom:10px}
+.search-label input{min-height:46px;padding-left:42px;border-radius:12px;
+  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238b7768' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5'/%3E%3Cpath d='M11.8 11.8L16 16'/%3E%3C/svg%3E") 14px 50% no-repeat}
+#filters-panel>summary{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 14px;border-radius:12px;list-style:none}
+#filters-panel>summary::-webkit-details-marker{display:none}
+#filters-panel>summary::before{content:"";width:15px;height:11px;color:var(--accent);
+  background:linear-gradient(currentColor 0 0) 50% 0/15px 1.5px no-repeat,linear-gradient(currentColor 0 0) 50% 50%/10px 1.5px no-repeat,linear-gradient(currentColor 0 0) 50% 100%/5px 1.5px no-repeat}
+.filters{border-radius:14px}
+
+#wine-styles{display:flex;gap:7px;margin:0 -12px 10px;padding:3px 12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#wine-styles::-webkit-scrollbar{display:none}
+#wine-styles button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 13px;border-radius:99px;background:none;color:#5a4a41;font-size:.88rem;white-space:nowrap}
+#wine-styles button[aria-pressed=true]{border-color:#c98f9b;background:#f6e8e5;color:var(--accent);font-weight:600}
+#wine-styles [data-style]:not([data-style=""])::before,.card[data-style] .badge:first-child::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ffffff8c,#fff0 46%) var(--tone,#b3a390);box-shadow:inset 0 0 0 .5px #0000002e}
+
+/* ---------- Bottle alcove: photographs and drawings share one shelf ---------- */
+.label-thumb,.vb,.label-missing{
+  --bottle:184px;--ledge:11px;
+  position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:center;
+  width:100%;min-width:0;height:auto;margin:0;padding:14px 8px calc(var(--ledge)*.6);
+  border:0;border-radius:14px;overflow:hidden;
+  background:linear-gradient(to top,#b48d6652,#b48d6600 34%),radial-gradient(64% 50% at 50% 52%,#fffefa 0,#fffefa00 100%),linear-gradient(#e9decd,#f3eadb)}
+.label-thumb::before,.vb::before,.label-missing::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:26px;
+  background:
+    radial-gradient(ellipse at center,#1c0e08cc 0,#1c0e0859 45%,#1c0e0800 72%) 50% calc(100% - var(--ledge)*.35)/62% 9px no-repeat,
+    linear-gradient(#7d4f31,var(--wood-lo)) 0 100%/100% calc(var(--ledge)*.45) no-repeat,
+    linear-gradient(var(--wood),var(--wood-hi)) 0 calc(100% - var(--ledge)*.45)/100% calc(var(--ledge)*.55) no-repeat}
+.label-thumb{cursor:zoom-in}
+.label-missing{align-items:center;color:var(--muted);font-size:.78rem}
+.vb svg{display:block;flex:none;width:auto;height:var(--bottle);aspect-ratio:120/390}
+/* Crop maths follows photoMarkup: the view keeps --ratio even when width-limited. */
+.label-thumb .photo-frame{--photo-height:var(--bottle);display:flex;align-items:flex-end;justify-content:center;width:100%;height:var(--bottle);margin:0;padding:0;border:0;background:none;overflow:visible}
+.label-thumb .bottle-view{position:relative;display:block;flex:none;width:min(100%,calc(var(--bottle)*var(--ratio)));height:auto;aspect-ratio:var(--ratio);overflow:hidden;background:none;mix-blend-mode:multiply}
+.label-thumb .bottle-view>img{position:absolute;display:block;max-width:none;height:auto}
+/* Isolated bottle photos only. The button selector outranks the base thumbnail
+   background and padding; without an opaque alcove the multiply has no backdrop. */
+button.label-thumb:has(.bottle-view){padding:var(--room,24px) 6px calc(var(--ledge)*.6);
+  background:radial-gradient(30% 36% at 67% 72%,#5a352038 0,#5a352000 100%),linear-gradient(to top,#b48d6652,#b48d6600 34%),radial-gradient(64% 50% at 50% 52%,#fffefa 0,#fffefa00 100%),linear-gradient(#e9decd,#f3eadb)}
+:is(.drink-row,.journal-wine)>.label-thumb{--room:13px}
+/* Lifts off-white photo paper to true white so no faint rectangle survives. */
+.label-thumb .bottle-view>img{filter:brightness(1.03)}
+.label-thumb .flat-frame{align-items:center}
+.label-thumb .flat-frame>img{width:auto;height:auto;max-width:100%;max-height:80%;object-fit:contain;box-shadow:0 0 0 .5px #4a2e1e33,0 7px 14px -5px #4a2e1e73}
+.label-thumb .film-thumb{height:calc(var(--bottle) - 9px);margin-bottom:9px;border-radius:7px;overflow:hidden;box-shadow:0 0 0 3px #fffdf8,0 6px 14px -2px #4a2e1e66}
+
+/* ---------- Wine card ---------- */
+.grid{gap:16px}
+.card{--pad:16px;display:grid;grid-template-columns:clamp(84px,31%,112px) minmax(0,1fr);grid-template-rows:1fr auto auto;column-gap:16px;padding:var(--pad) var(--pad) 8px;border-color:#e8dfd1;border-radius:18px;box-shadow:0 1px 2px #5a3a2412,0 14px 26px -20px #5a3a2466}
+.card>*{grid-column:1/-1;min-width:0}
+.card>.card-heading{display:contents}
+.card>.card-heading>:first-child{grid-column:1;grid-row:1/span 3;width:auto;margin:calc(var(--pad)*-1) 0 0 calc(var(--pad)*-1);border-radius:17px 0 4px 0}
+.card>.card-heading>:last-child{grid-column:2;grid-row:1;min-width:0;display:flex;flex-wrap:wrap;align-content:flex-start;align-items:center;column-gap:12px}
+.card>.card-heading>:last-child>:is(.meta,h2){flex:0 0 100%;min-width:0}
+.card>.card-heading>:last-child>.meta:first-child{color:var(--accent);font-size:.84rem;font-weight:600;letter-spacing:.025em}
+.card h2{margin:4px 0 6px;font:400 1.25rem/1.2 var(--serif);overflow-wrap:anywhere;text-wrap:balance}
+.badge{display:inline-flex;align-items:center;gap:6px;margin:7px 6px 0 0;padding:0;background:none;color:#5f5148;font-size:.82rem}
+.card .stock{margin:7px 0 0;font-size:.82rem}
+.card .stock strong{font-weight:500;color:#5f5148}
+.card>.window-line{grid-column:2;grid-row:2;flex-wrap:wrap;gap:1px 10px;margin:12px 0 0;padding:10px 0 0;font-size:.87rem;font-variant-numeric:tabular-nums}
+.card>.basis-note{grid-column:2;grid-row:3;margin:1px 0 0}
+.card>.rack-link{grid-row:4;justify-self:start}
+.card>.wine-quick,.card>.taste-action{grid-row:5}
+.card>:is(.rack-link,.wine-quick,.taste-action){margin:14px 0 0}
+/* One action sits beside the location; notes or several actions get their own row. */
+.card:has(>.wine-quick>button:only-child)>.rack-link{max-width:calc(100% - 158px)}
+.card>.wine-quick:has(>button:only-child){grid-row:4;justify-self:end;align-self:start}
+.rack-link{min-height:42px;padding:6px 12px;border-color:#eadfce;border-radius:11px;background:#f8f2e8;color:#6a3a35}
+.rack-link span{color:#a5714a}
+.wine-quick .taste-action,button.taste-action,.sheet-drink{min-height:42px;padding:8px 14px;border-color:#dcbcc1;border-radius:11px;background:none;font-size:.9rem}
+.card>details{margin-top:8px}
+.card>details>summary{padding:9px 0}
+.card details[open]>summary{color:var(--accent)}
+#grid .card[data-stock=drunk]>.card-heading>:first-child{filter:saturate(.72)}
+
+/* ---------- Drink first ---------- */
+.drink-band{margin-top:28px;padding:13px 16px;border-radius:16px 16px 0 0;font:400 1.42rem/1.15 var(--serif)}
+.drink-row{background:var(--card);border-color:#ebe2d6}
+.drink-rank{font-weight:600}
+button.drink-at{border-color:#eadfce;border-radius:11px;background:#f8f2e8}
+.drink-details>summary{min-height:42px;line-height:22px}
+/* Active when labelMarkup(w) is placed after the rank in drinkingList. */
+.drink-row:has(>:is(.label-thumb,.vb)){grid-template-columns:62px minmax(0,1fr);gap:14px;padding:14px 14px 6px 10px}
+.drink-row>:is(.label-thumb,.vb){--bottle:98px;--ledge:8px;grid-column:1;grid-row:1;align-self:start;padding:11px 4px 5px;border-radius:11px}
+.drink-row:has(>:is(.label-thumb,.vb))>.drink-rank{grid-column:1;grid-row:1;align-self:start;justify-self:start;z-index:1;width:26px;height:26px;margin:-5px 0 0 -5px;line-height:26px;font-size:.8rem;box-shadow:0 0 0 2px var(--card)}
+.drink-row:has(>:is(.label-thumb,.vb))>.drink-body{grid-column:2}
+.drink-row:has(>:is(.label-thumb,.vb)) .drink-details[open] article{margin-left:-76px}
+
+/* ---------- Rack ---------- */
+.rack-surface,.rack-panel{border-color:#e8dfd1;border-radius:18px}
+.rack-tabs,#rack-browse{padding:3px;gap:2px;border-radius:13px;background:#e9dfd0;box-shadow:inset 0 1px 2px #6b4a3221}
+.rack-top .rack-tabs button,#rack-mode .rack-tabs button,#rack-browse button{min-height:40px;border:0;border-radius:10px;background:none;color:#69574b}
+.rack-top .rack-tabs [aria-pressed=true],#rack-mode .rack-tabs [aria-pressed=true],#rack-browse [aria-pressed=true]{background:#fffdf8;color:var(--accent);font-weight:600;box-shadow:0 1px 3px #60433333}
+#rack-settings{background:none;border-color:transparent;color:var(--accent)}
+#rack-readout{letter-spacing:-.005em}
+
+.rk-red{--g-hi:#96495b;--g:#4e1a29;--g-lo:#1d0a10;--f:#8a2a41;--f-hi:#d47a8e;--f-lo:#5f1829}
+.rk-white{--g-hi:#ddd18c;--g:#8f8440;--g-lo:#45401a;--f:#e6cc87;--f-hi:#fffbe6;--f-lo:#b48c43}
+.rk-other{--g-hi:#9aa1b2;--g:#545a6b;--g-lo:#232733;--f:#7c8397;--f-hi:#ccd1dc;--f-lo:#4a5062}
+
+#rack-board:not(.rk-real){border-color:#331c11;border-radius:13px;
+  background:repeating-linear-gradient(91deg,#ffffff0a 0 1px,#fff0 1px 5px,#0000000f 5px 6px,#0000 6px 13px),linear-gradient(165deg,#7b5238,#5b3826 46%,#432718);
+  box-shadow:0 22px 34px -20px #3b2215b3,0 3px 8px #3b221533,inset 0 1px 0 #e0b38673,inset 0 -2px 4px #1a0c0666}
+#rack-board:not(.rk-real) .rk-band{border-color:#d9b17066;color:#f6e3c4;font:400 .92rem/1.3 var(--serif);letter-spacing:.03em}
+#rack-board:not(.rk-real) .rk-band+.rk-band{border-left-color:#d9b17066}
+#rack-board:not(.rk-real) .rk-axis{color:#e2c7a4}
+/* Each row is one continuous shelf, darker where the next batten shades it. */
+#rack-board:not(.rk-real) .rk-slot{background:linear-gradient(#b98658 0,#a06d45 52%,#875836 86%,#5d3821 100%);box-shadow:inset 1px 0 0 #ffe2b81c,inset -1px 0 0 #3a21152b,inset 0 1px 0 #f0c79866}
+#rack-board:not(.rk-real) .rk-slot::before{inset:7%;background:radial-gradient(circle at 50% 76%,#4f3323 0,#2b1910 48%,#140a06 100%);box-shadow:inset 0 3px 5px #000000b8,0 1px 0 #f6cd9a80,0 -1px 0 #00000047}
+#rack-board:not(.rk-real) .rk-blank:not(.rk-mark)::before{opacity:.78}
+#rack-board:not(.rk-real) .rk-divider::after{width:3px;background:linear-gradient(90deg,#3a2115,#d9b170 38%,#f5dba6 58%,#4a2b1a);box-shadow:0 0 3px #1f0f0780}
+
+/* Shoulder glass, capsule, then the embossed top. */
+#rack-board:not(.rk-real) .rk-slot:is(.rk-red,.rk-white,.rk-other,.rk-sweet,.rk-rose) span{position:relative;width:77%;background:radial-gradient(circle at 33% 25%,var(--g-hi) 0,var(--g) 40%,var(--g-lo) 84%);box-shadow:0 2px 4px #0009,inset 0 -2px 3px #00000073,inset 0 1px 1px #ffffff47}
+#rack-board:not(.rk-real) .rk-slot:is(.rk-red,.rk-white,.rk-other,.rk-sweet,.rk-rose) span::before{inset:16%;border:0;background:conic-gradient(from 205deg,var(--f),var(--f-hi) 13%,var(--f) 27%,var(--f-lo) 47%,var(--f) 62%,var(--f-hi) 70%,var(--f) 82%,var(--f));box-shadow:0 1px 3px #000000b3,inset 0 0 0 .5px #ffffff61,inset 0 -1px 2px #0000004d}
+#rack-board:not(.rk-real) .rk-slot:is(.rk-red,.rk-white,.rk-other,.rk-sweet,.rk-rose) span::after{inset:30%;background:radial-gradient(circle at 36% 28%,#ffffff94,#ffffff24 44%,#fff0 70%);box-shadow:0 0 0 .75px #00000038,inset 0 0 0 .5px #ffffff4d}
+#rack-board:not(.rk-real) .rk-photo-only span{width:77%;border:0;background:radial-gradient(circle,#1f4a4f 0 53%,#0b2022 55% 59%,#4f8387 62%,#1d4044 84%,#0c1d1f 100%);color:#e2f3ee;font-family:var(--serif);font-weight:400;font-size:clamp(11px,1.2vw,17px);box-shadow:0 2px 4px #0009,inset 0 1px 1px #ffffff33}
+
+#rack-board:not(.rk-real) .rk-near span{outline:2px solid var(--amber);outline-offset:0}
+#rack-board:not(.rk-real) .rk-dim span{opacity:.32}
+#rack-board:not(.rk-real) .rk-column{outline:2px dashed #ffdf9b;outline-offset:-3px;background:linear-gradient(#d6ac78,#b38650)}
+/* A match lights its niche; the selected slot is also set on burgundy. */
+#rack-board:not(.rk-real) .rk-mark{z-index:2}
+#rack-board:not(.rk-real) .rk-mark::before{background:radial-gradient(circle,#fffaf0 0 60%,#ffeec6 80%,#eec37c);box-shadow:0 0 0 1.5px #fff8e6,0 0 11px 3px #ffe5a8}
+#rack-board:not(.rk-real) .rk-mark.rk-near span{outline-color:#cc6a10}
+#rack-board:not(.rk-real) .rk-slot:hover{outline:none}
+#rack-board:not(.rk-real) .rk-slot:is([aria-pressed=true],:focus-visible){z-index:3;border-radius:8px;outline:2.5px solid #fffaf0;outline-offset:-1px;background:linear-gradient(#8a3a50,#5a1c2e);box-shadow:0 4px 12px #1a0c0699}
+@media(hover:hover){#rack-board:not(.rk-real) .rk-slot:hover{z-index:3;outline:2px solid #fff3d8;outline-offset:-1px}}
+
+.rack-key{gap:7px 14px;color:#5f5148}
+.rack-key i{width:16px;height:16px;font-size:9px}
+.rack-key i:is(.rk-red,.rk-white,.rk-other,.rk-sweet,.rk-rose){background:radial-gradient(circle at 42% 36%,var(--f-hi) 0,var(--f) 26%,var(--f-lo) 50%,var(--g-lo) 54%,var(--g) 78%,var(--g-lo) 100%)}
+.rack-key i.rk-photo-only{border:0;font-family:var(--serif);font-weight:400;background:radial-gradient(circle,#1f4a4f 0 56%,#4f8387 64%,#1d4044 100%)}
+.rack-key i.rk-blank{background:radial-gradient(circle at 50% 76%,#5a3b29,#24140d 80%)}
+.rack-key i.rk-near{border:2px solid #e08a25;background:none}
+
+.rack-wine-preview{grid-template-columns:100px minmax(0,1fr);gap:16px}
+.rack-wine-preview :is(.label-thumb,.vb){--bottle:140px;--ledge:9px}
+#column-list button,#rack-elsewhere button{border-color:#eadfce;border-radius:11px}
+
+/* ---------- Bottle sheet and other dialogs ---------- */
+#bottle-sheet{border-radius:24px;background:#fffdf8}
+#bottle-sheet::backdrop,#journal-editor::backdrop,#rack-setup::backdrop{background:#24110fa6}
+.sheet-top b,.sheet-top strong{font-weight:600;font-size:.92rem}
+.sheet-wine{align-items:stretch;gap:18px;margin:12px 0 16px}
+.sheet-wine :is(.label-thumb,.vb){--bottle:192px;flex:0 0 118px;width:118px;max-width:none}
+.sheet-wine>div{align-self:center}
+.sheet-wine h2{margin-top:6px;font:400 1.6rem/1.13 var(--serif);text-wrap:balance}
+.sheet-vintage{color:var(--accent);font-size:.88rem;font-weight:600}
+.sheet-note{border-radius:14px}
+button.sheet-drink,.sheet-buttons button{min-height:48px;border-radius:13px;font-size:.96rem}
+.sheet-buttons [data-sheet=wine]{background:linear-gradient(#7e3247,#692439);border-color:#692439}
+#label-dialog{border:0;border-radius:22px;background:#fffdf8;color:var(--ink);box-shadow:0 24px 60px -12px #14070399}
+#label-dialog::backdrop{background:#24110fb3}
+
+/* ---------- Tasting journal ---------- */
+.journal-row{border-color:#e8dfd1;border-radius:18px;background:var(--card);box-shadow:0 14px 26px -22px #5a3a2466}
+.journal-wine :is(.label-thumb,.vb){--bottle:104px;--ledge:8px;flex:0 0 68px;width:68px;padding:9px 4px 5px;border-radius:11px}
+button.journal-primary{border-radius:12px;background:linear-gradient(#7e3247,#692439)}
+
+/* ---------- Drinking windows and map ---------- */
+.timeline-row{border-color:#e8dfd1}
+.timeline-name strong{font:400 1.06rem/1.25 var(--serif);color:var(--title)}
+.year-track{border-left-color:#c9b9a4}
+.range-bar{border-radius:7px;box-shadow:inset 0 1px 0 #ffffff66,inset 0 -2px 3px #00000024}
+.range-bar.estimated{outline-style:solid;outline-color:#fff0;opacity:.82}
+/* Optional: <span class="confidence" data-level="high|medium|low">High confidence</span> */
+.confidence{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted)}
+.confidence::before{content:"";width:23px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--ready) var(--sure,33%),#ddd1c0 0)}
+.confidence[data-level=medium]{--sure:66%}
+.confidence[data-level=high]{--sure:100%}
+#winery-map,.map-panel{border-color:#e8dfd1;border-radius:18px}
+
+/* ---------- Sizes ---------- */
+@media(max-width:760px){
+  .appbar.wrap{padding-top:20px}
+  .appbar h1{font-size:2rem;gap:10px}
+  .appbar h1::before{width:22px;height:22px}
+  .view-switch{gap:6px}
+  .view-switch button{font-size:.92rem;padding:10px 3px}
+  .viewbar>#count{font-size:.78rem}
+  .rack-wine-preview :is(.label-thumb,.vb){--bottle:128px}
+  #rack-readout:not([hidden]){border-radius:12px;box-shadow:0 8px 18px -12px #3b221580}
+}
+@media(min-width:360px) and (max-width:580px){
+  .audience+.stock-tabs button,.more-menu>summary{font-size:.86rem;padding:7px 6px}
+}
+@media(max-width:580px){
+  #bottle-sheet{border-radius:24px 24px 0 0}
+  .journal-wine :is(.label-thumb,.vb){--bottle:92px;flex-basis:58px;width:58px}
+  .journal-wine{gap:13px}
+}
+@media(max-width:364px){
+  .view-switch button{font-size:.8rem}
+  .sheet-wine :is(.label-thumb,.vb){flex-basis:98px;width:98px}
+  .sheet-wine h2{font-size:1.32rem}
+  .card>.card-heading>:first-child{--bottle:168px}
+}
+@media(max-height:640px){.sheet-wine :is(.label-thumb,.vb){--bottle:138px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .label-thumb .bottle-view{transition:transform .22s ease}
+  .label-thumb:hover .bottle-view{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){#rack-board .rk-slot span{transition:none}}
+
+/* The same drinking guide is used on the gallery, rack, and windows list. */
+.stock-tabs #extra-modes{margin-left:0}
+.stock-tabs #more-title{display:flex;align-items:center;justify-content:center}
+
+.audience+.stock-tabs button,.stock-tabs #more-title{padding:8px 17px}
+.quick-wines{display:flex;align-items:center;gap:8px;margin:10px 0 15px;min-width:0}
+.quick-wines #wine-styles{margin:0;padding:2px 1px;min-width:0}
+#pick-region,#filter-clear{white-space:nowrap;flex:none;max-width:41%;overflow:hidden;text-overflow:ellipsis;font-size:.9rem;border-radius:22px;min-height:40px;color:var(--accent);font-weight:600;background:#fffefa;padding:7px 12px}
+#filter-clear{border:none;background:none;padding:5px}
+#regions{width:355px;max-width:95vw;border:none;padding:20px;color:var(--ink);border-radius:16px;background:#fffefa}
+#regions::backdrop{background:#2c1a1880}
+#region-pop{width:100%;font-size:16px;padding:0;margin:10px 0}
+#region-pop option{padding:9px}
+#order-tools:not([hidden]),.atlas-tabs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0 13px}
+#order-tools button,.atlas-tabs button{background:transparent;border-radius:10px;font-size:.9rem;min-height:42px}
+#order-tools button[aria-pressed=true],.atlas-tabs button[aria-pressed=true]{background:#eee0da;border-color:#cfa49f;color:var(--accent)}
+#order-tools #order-jump{margin-left:auto;max-width:40%;width:135px;font-size:.95rem}
+.wine-dates{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;color:#4b453e;font-size:.92rem;font-variant-numeric:tabular-nums;margin-top:9px}
+.wine-dates span{color:#6e5850;font-size:.86rem;font-weight:600}
+.phase-0 span{color:#922b3f}.phase-1 span{color:#88520c}.phase-2 span{color:#216352}.phase-3 span{color:#425e78}
+.card>.wine-dates{grid-row:2;grid-column:2;border-top:1px solid var(--line);padding-top:9px}
+.card>details.date-reason{grid-row:3;grid-column:2;margin-top:0;border:none;padding:0}
+.card>.date-reason>summary,.date-reason>summary{font-size:.8rem;font-weight:500;color:#68584e;line-height:1.42;padding:8px 0;overflow-wrap:anywhere}
+.date-reason p,.sheet-note .date-reason p{font-size:.9rem;margin:3px 0 9px;line-height:1.46;overflow-wrap:anywhere}
+.date-reason a{color:var(--accent);text-decoration:underline}
+#grid .drink-details .card .wine-dates{grid-column:2}
+.sheet-note .wine-dates{margin:0}
+.sheet-note{background:#f8f1ea}
+.rk-rose,.rack-key i.rk-rose{--g-hi:#ffc6b5;--g:#c06358;--g-lo:#572324;--f:#e69c8d;--f-hi:#ffe3ca;--f-lo:#aa4b4b}
+.rk-sweet,.rack-key i.rk-sweet{--g-hi:#e8b254;--g:#9c560d;--g-lo:#6a270a;--f:#bf761c;--f-hi:#ffdf89;--f-lo:#7a400a}
+.rk-slot:is(.rk-rose,.rk-sweet) span,.rack-key i:is(.rk-rose,.rk-sweet){background:radial-gradient(circle at 34% 26%,var(--f-hi),var(--f) 49%,var(--f-lo))}
+#area-body h2,#area-results h3{font:normal 1.58rem/1.2 var(--serif);margin:0}
+#area-summary{margin:5px 0 12px}
+.area-layout{display:grid;grid-template-columns:1.72fr minmax(280px,1fr);gap:22px}
+#area-drawing{background:#dce7e6;border-radius:18px;border:1px solid #c6d6d5;overflow:hidden}
+#area-drawing svg{display:block;width:100%;height:auto}
+.area-land{fill:#faf5e7;stroke:#d6cab4;stroke-width:1.1;fill-rule:evenodd}
+#area-drawing [data-area]{cursor:pointer;outline-offset:-4px}
+#area-drawing text{font:600 18px var(--sans,Arial,sans-serif);text-anchor:middle;fill:#492a33;paint-order:stroke;stroke:#fffaf0;stroke-width:5px;stroke-linejoin:round}
+#area-drawing line{stroke:#815163;stroke-width:1.3}
+.area-hit{fill:transparent}
+.area-point{fill:#852f48;stroke:#fff;stroke-width:2}
+#area-drawing [data-area]:is(:hover,[aria-pressed=true]) .area-point{fill:#145848;stroke-width:4}
+#area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#area-grid button,.area-wine{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:.88rem;min-height:44px;text-align:left;padding:8px 10px;overflow-wrap:anywhere}
+#area-grid b{color:var(--accent)}
+#area-grid button[aria-pressed=true]{background:#e9d7d4;border-color:#945a67}
+#area-results{padding:13px;background:#fffcf6;border-radius:15px;margin-bottom:14px}
+#area-results>div{display:flex;align-items:center;justify-content:space-between}
+#area-results button{width:100%;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0}
+#area-results #area-view{text-align:left;color:var(--accent);font-weight:600;border:none}
+#area-results #area-clear{width:44px;border:0;font-size:1.25rem}
+@media(max-width:810px){.area-layout{display:block}#area-drawing text{font-size:20px}.area-layout>div>p.meta{margin:7px 0 11px}}
+@media(max-width:510px){#wine-styles button{padding:6px 10px}.quick-wines{gap:5px}#order-tools #order-jump{width:105px}#order-tools button{font-size:.86rem;padding:8px}.card>.date-reason>summary{font-size:.79rem}.card h2{font-size:1.16rem}.audience+.stock-tabs button,.stock-tabs #more-title{padding:8px 12px}.stock-tabs #extra-modes{flex:1}}
+
+#grid>.card{align-self:stretch}
+#grid .card>.date-reason[open]{grid-column:1/-1;grid-row:6}
+#grid .card>.wine-sources{grid-row:7}
+#grid .card>.date-reason[open]>summary{font-weight:600;color:var(--accent)}
+#grid .card .stock{margin-top:6px}
+#grid .card .meta{overflow-wrap:anywhere}
+#grid .card .card-heading .badge:empty{display:none}
+.wine-quick .taste-action,.drink-at,.sheet-buttons button{touch-action:manipulation}
+#grid .drink-body .drink-details[open]>.card{max-width:none}
+#winery-map-view .area-layout>div{min-width:0}
+#area-grid button b{font-size:.86rem}
+#area-grid button:focus-visible,.area-point:focus{outline:3px solid #854661}
+@media(max-width:560px){
+ .quick-wines{display:grid;grid-template-columns:auto 1fr;align-items:start;column-gap:7px;row-gap:1px}
+ .quick-wines #wine-styles{display:flex;flex-flow:row wrap;overflow:visible;gap:5px 5px;padding:0;grid-column:2;grid-row:1/span 2}
+ .quick-wines #wine-styles button{padding:4px 9px;font-size:.81rem;min-height:37px;gap:5px}
+ .quick-wines #pick-region,.quick-wines #filter-clear{max-width:95px;padding:4px 8px;min-height:37px;font-size:.84rem}
+ .quick-wines #filter-clear{grid-row:2;grid-column:1}
+ #grid .drink-row:has(>.vb,>.label-thumb) .drink-details[open]>.card{margin-left:-76px;padding-left:12px}
+ .view-switch button{white-space:nowrap}
+}
+@media(max-width:355px){
+ .view-switch button{font-size:.77rem;padding-left:3px;padding-right:3px}
+ .quick-wines #wine-styles button{font-size:.77rem;padding:4px 7px}
+ #order-tools #order-jump{width:91px}
+ #order-tools button{font-size:.8rem;padding:6px}
+}
 </style><style>.stock-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 8px}
 .stock-tabs button{padding:8px 13px;min-height:37px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.88rem;border-radius:24px;font-weight:600}
 .stock-tabs button[aria-pressed="true"]{color:#fff;background:#70273d;border-color:#70273d}
@@ -953,9 +1289,11 @@ body:has(#bottle-sheet[open]){overflow:hidden}
 <main class="wrap">
 <div class="viewbar"><div class="view-switch" role="group" aria-label="Cellar view"><button id="view-wines" aria-pressed="true">Wines</button><button id="view-racks" aria-pressed="false">Racks</button><button id="view-windows" aria-pressed="false">Drinking windows</button><button id="view-map" aria-pressed="false">Map</button></div><span id="count" class="meta"></span></div>
 <nav class="audience" aria-label="Whose wines"><button type="button" data-who="">All</button><button type="button" data-who="shared">Shared</button><button type="button" data-who="mine">Dave’s</button><button type="button" data-who="unknown" hidden>Unsure</button></nav>
-<nav class="stock-tabs" aria-label="Stock"><button data-mode="seen">In cellar</button><button data-mode="priority">Drink first</button><button data-mode="drunk">Drunk</button><button data-mode="check">Check</button><button data-mode="all">Index</button></nav>
-<section class="browse"><label class="search-label"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search wines, grapes, regions…"></label><details id="filters-panel"><summary>Filters</summary><div class="filters"><label>Ownership<select id="owner"><option value="">All</option><option value="shared">Shared</option><option value="mine">Dave’s</option><option value="unknown">Owner unknown</option></select></label><label>Sweetness<select id="sweet"><option value="">All categories</option></select></label><label>Type<select id="type"><option value="">All types</option></select></label><label>Region<select id="region"><option value="">All regions</option></select></label><label>Drinking status<select id="drink"><option value="">All statuses</option><option>Drink now</option><option>Hold</option><option value="Past window">Past window / estimate</option><option>Unknown</option></select></label><label>Window basis<select id="basis"><option value="">All evidence</option><option value="published">Published windows</option><option value="estimated">All estimates</option><option value="related">Related wines or vintages</option><option value="style">Style comparisons</option></select></label><button type="button" id="clear-filters">Clear filters</button></div></details></section>
-<div id="order-tools" hidden><select id="order-jump" aria-label="Jump to group"></select></div>
+<nav class="stock-tabs" aria-label="Collection"><button data-mode="seen">In cellar</button><button data-mode="drunk">Drunk</button><details class="more-menu" id="extra-modes"><summary id="more-title">More</summary><div><button data-mode="check">Review matches</button><button data-mode="all">Full index</button></div></details></nav>
+<section class="browse"><label class="search-label"><span class="sr-only">Search</span><input id="q" type="search" placeholder="Search wines, grapes, regions…"></label><details id="filters-panel"><summary>Filters</summary><div class="filters"><label>Ownership<select id="owner"><option value="">All</option><option value="shared">Shared</option><option value="mine">Dave’s</option><option value="unknown">Owner unknown</option></select></label><label>Sweetness<select id="sweet"><option value="">All categories</option></select></label><label>Type<select id="type"><option value="">All types</option></select></label><label>Region<select id="region"><option value="">All regions</option></select></label><label>Country<select id="country"></select></label><label>Vintage<select id="vintage"></select></label><label>Drinking window<select id="drink"><option value="">Any stage</option><option>Past peak?</option><option>Drink soon</option><option>In window</option><option>Hold</option><option>Reassess</option><option>Undated</option></select></label><label>Confidence<select id="confidence"><option value="">Any confidence</option><option>High</option><option>Medium</option><option>Low</option><option>Your dates</option></select></label><label>Window basis<select id="basis"><option value="">All evidence</option><option value="published">Published windows</option><option value="estimated">All estimates</option><option value="related">Related wines or vintages</option><option value="style">Style comparisons</option></select></label><button type="button" id="clear-filters">Clear filters</button></div></details></section>
+<div class="quick-wines"><button id="pick-region" type="button">Region ▾</button><div id="wine-styles" aria-label="Style"><button type="button" data-style="">All styles</button><button type="button" data-style="red">Red</button><button type="button" data-style="white">White</button><button type="button" data-style="rose">Rosé</button><button type="button" data-style="sweet">Sweet</button><button type="button" data-style="sparkling">Sparkling</button><button type="button" data-style="other">Other</button></div><button id="filter-clear" hidden>Clear</button></div>
+<dialog id="regions"><div class="sheet-top"><strong>Wine regions</strong><button id="region-close" aria-label="Close">×</button></div><select size="10" aria-label="Wine region" id="region-pop"></select><button id="regions-reset">All regions</button></dialog>
+<div id="order-tools" hidden><button id="window-list">Ranked list</button><button id="window-chart">Timeline</button><select id="order-jump" aria-label="Jump to group"></select></div>
 <section id="journal-tools" hidden>
   <div class="journal-heading"><div><h2>Tasting notes</h2><span id="journal-count" class="meta"></span></div>
   <button type="button" class="journal-primary" id="log-wine">Log a bottle</button></div>
@@ -1021,7 +1359,7 @@ body:has(#bottle-sheet[open]){overflow:hidden}
       <div id="rack-board"></div>
       <div class="rack-key">
         <span><i class="rk-red"></i>Red</span><span><i class="rk-white"></i>White</span>
-        <span><i class="rk-other"></i>Other / unknown</span>
+        <span><i class="rk-rose"></i>Rosé</span><span><i class="rk-sweet"></i>Sweet</span><span><i class="rk-other"></i>Other / unknown</span>
         <span><i class="rk-photo-only">?</i>Label unknown</span>
         <span><i class="rk-blank"></i>No bottle recorded</span>
         <span><i class="rk-near"></i>At or past window end</span>
@@ -1072,17 +1410,698 @@ body:has(#bottle-sheet[open]){overflow:hidden}
     <p id="rack-error" role="alert"></p>
   </dialog>
 </section>
-<section id="winery-map-view" hidden aria-label="Winery map">
+<section id="winery-map-view" hidden aria-label="Wine map">
+  <div class="atlas-tabs"><button id="map-regions" aria-pressed="true">Regions</button><button id="map-producers" aria-pressed="false">Producer sites</button></div>
+  <div id="area-body"><h2>Wine regions of Europe</h2><p class="meta" id="area-summary"></p>
+  <div class="area-layout"><div><div id="area-drawing"></div><p class="meta">Tap a pin or region to see the wines. Pins show approximate centres. Other regions are listed too. <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></p></div>
+  <div><div id="area-results" hidden></div><div id="area-grid"></div></div></div></div>
+  <div id="producer-body" hidden>
   <div class="map-toolbar"><div><h2>Where the wines come from</h2><p id="map-summary" class="meta"></p></div><div class="map-actions"><label>Country<select id="map-country"><option value="">All countries</option></select></label><button type="button" id="map-fit">Show all pins</button></div></div>
   <div class="map-legend meta"><span><i class="map-dot"></i> Producer site</span><span><i class="map-dot approximate"></i> Approximate town / area</span></div>
   <div class="map-layout"><div class="map-stage"><div id="winery-map" role="region" aria-label="Interactive winery map" data-tile-url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></div><p id="map-network" class="meta" role="status" hidden></p></div><aside class="map-panel"><label>Winery<select id="map-producer"><option value="">Choose a winery</option></select></label><div id="map-details" aria-live="polite"></div></aside></div>
   <p class="map-footnote meta">Pins show producer bases or approximate areas. Wine appellations are listed with each bottle. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a basemap issue</a></p>
-</section>
+</div></section>
 
 <section id="grid" class="grid"></section>
 </main>
 <script type="application/json" id="survey">{"extra":[{"iWine":"9800000180","Wine":"Schloss Johannisberg · Riesling","Vintage":"?","Producer":"Schloss Johannisberg","Region":"Rheingau","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800001100","Wine":"Viognier · dog on label","Vintage":"2015","Producer":"Viognier","Region":"","Country":"","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800001545","Wine":"Château Tour St Bonnet · Médoc Cru Bourgeois","Vintage":"2010","Producer":"Château Tour St Bonnet","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800002470","Wine":"Puritan · cider","Vintage":"2019?","Producer":"Puritan","Region":"","Country":"","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800003020","Wine":"Vigna Lenuzza · Merlot","Vintage":"?","Producer":"Vigna Lenuzza","Region":"","Country":"","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800003590","Wine":"Champagne Brut · MM monogram","Vintage":"?","Producer":"Champagne Brut","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800004350","Wine":"Hughes & Béguet · Arbois Pupillin","Vintage":"2009?","Producer":"Hughes & Béguet","Region":"Jura","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800004890","Wine":"Château Coutet · Barsac","Vintage":"?","Producer":"Château Coutet","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9800005860","Wine":"Château Batailley · Pauillac","Vintage":"2005","Producer":"Château Batailley","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800006300","Wine":"Louis Chèze · Ro-Rée Saint-Joseph","Vintage":"2014","Producer":"Louis Chèze","Region":"Rhône","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800006950","Wine":"Château Potensac · Médoc","Vintage":"2010","Producer":"Château Potensac","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800008700","Wine":"Mulled wine","Vintage":"?","Producer":"Mulled wine","Region":"","Country":"","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800009400","Wine":"La Rioja Alta · Gran Reserva 890","Vintage":"2004","Producer":"La Rioja Alta","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800009960","Wine":"La Rioja Alta · Gran Reserva 904","Vintage":"2001","Producer":"La Rioja Alta","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800010460","Wine":"La Rioja Alta · Gran Reserva 904","Vintage":"2005","Producer":"La Rioja Alta","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800010860","Wine":"The Society’s Exhibition · La Rioja Alta Selección Especial Reserva","Vintage":"2021","Producer":"The Society’s Exhibition","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800011280","Wine":"Domaine du Tunnel · Stéphane Robert Cornas","Vintage":"2015","Producer":"Domaine du Tunnel","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800011755","Wine":"The Society’s Exhibition · Margaux","Vintage":"2016","Producer":"The Society’s Exhibition","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800012185","Wine":"Château Macquin · Saint-Georges-Saint-Émilion","Vintage":"2016?","Producer":"Château Macquin","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800012540","Wine":"La Réserve de Léoville Barton · Saint-Julien","Vintage":"2017","Producer":"La Réserve de Léoville Barton","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800012960","Wine":"Château Haut-Batailley · Pauillac","Vintage":"2010","Producer":"Château Haut-Batailley","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800013350","Wine":"Les Fiefs de Lagrange · Saint-Julien","Vintage":"2010","Producer":"Les Fiefs de Lagrange","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800013730","Wine":"The Society’s Exhibition · Pauillac","Vintage":"2015","Producer":"The Society’s Exhibition","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800015040","Wine":"Piper-Heidsieck · Rare Millésime Champagne","Vintage":"2002","Producer":"Piper-Heidsieck","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800015740","Wine":"Lamblot · Champagne","Vintage":"?","Producer":"Lamblot","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800016500","Wine":"The Society’s Exhibition · Brunello di Montalcino","Vintage":"2020","Producer":"The Society’s Exhibition","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800016920","Wine":"Poderi Colla · Barolo Dardi Le Rose Bussia","Vintage":"2010","Producer":"Poderi Colla","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800017440","Wine":"Canalicchio di Sopra · Brunello di Montalcino","Vintage":"2016","Producer":"Canalicchio di Sopra","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"4"},{"iWine":"9800018345","Wine":"G.D. Vajra · Langhe Nebbiolo","Vintage":"2018","Producer":"G.D. Vajra","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800019750","Wine":"Massolino · Barolo","Vintage":"?","Producer":"Massolino","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800020165","Wine":"Il Poggione · Brunello di Montalcino","Vintage":"2018","Producer":"Il Poggione","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800020630","Wine":"Filetta di Lamole · Chianti Classico","Vintage":"2016","Producer":"Filetta di Lamole","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"2"},{"iWine":"9800021410","Wine":"Argiano · Brunello di Montalcino","Vintage":"2010","Producer":"Argiano","Region":"Tuscany","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800023170","Wine":"Briego · Vendimia Seleccionada Ribera del Duero","Vintage":"?","Producer":"Briego","Region":"Castilla y León","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800023590","Wine":"Freixenet 0.0 · sparkling","Vintage":"?","Producer":"Freixenet 0.0","Region":"","Country":"","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800024040","Wine":"Domaine Lathuilière Gravallon · Roche Noire Beaujolais Blanc","Vintage":"?","Producer":"Domaine Lathuilière Gravallon","Region":"Beaujolais","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800024500","Wine":"Domaine Labruyère · Le Clos du Moulin-à-Vent Monopole","Vintage":"2017","Producer":"Domaine Labruyère","Region":"Beaujolais","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800024960","Wine":"Domaine Weinbach · Schlossberg Grand Cru Riesling Cuvée Ste Catherine","Vintage":"2014","Producer":"Domaine Weinbach","Region":"Alsace","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800025400","Wine":"Tyrrell’s · Stevens Hunter Semillon","Vintage":"2011","Producer":"Tyrrell’s","Region":"","Country":"Australia","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800025845","Wine":"Grabenwerk · Grüner Veltliner","Vintage":"?","Producer":"Grabenwerk","Region":"","Country":"","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9800026160","Wine":"Grosset · Polish Hill Riesling","Vintage":"2016?","Producer":"Grosset","Region":"","Country":"Australia","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801000100","Wine":"Porta 6 · tram label","Vintage":"?","Producer":"Porta 6","Region":"","Country":"Portugal","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"2"},{"iWine":"9801001265","Wine":"Canti · Prosecco","Vintage":"2023?","Producer":"Canti","Region":"","Country":"Italy","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801001810","Wine":"Freixenet 0.0 · sparkling","Vintage":"?","Producer":"Freixenet 0.0","Region":"","Country":"","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801002550","Wine":"Château La Gaffelière · Saint-Émilion Premier Grand Cru Classé","Vintage":"2003","Producer":"Château La Gaffelière","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801002960","Wine":"Clos La Gaffelière · Saint-Émilion","Vintage":"2011","Producer":"Clos La Gaffelière","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801003415","Wine":"Pierre André · Corton Les Chaumes Grand Cru","Vintage":"2010","Producer":"Pierre André","Region":"Burgundy","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801003825","Wine":"Muscadet Sèvre et Maine sur lie","Vintage":"2008","Producer":"Muscadet Sèvre et Maine sur lie","Region":"Loire Valley","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801004260","Wine":"Comte Leloup · Château de Chasseloir Muscadet Sèvre et Maine sur lie","Vintage":"2014?","Producer":"Comte Leloup","Region":"Loire Valley","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801004605","Wine":"Jean-Maurice Raffault · Chinon","Vintage":"2023","Producer":"Jean-Maurice Raffault","Region":"Loire Valley","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9801006500","Wine":"Giovanni Rosso · Barolo Serra","Vintage":"2015","Producer":"Giovanni Rosso","Region":"Piedmont","Country":"Italy","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802001100","Wine":"Malpuesto · Rioja","Vintage":"?","Producer":"Malpuesto","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802002575","Wine":"Champagne Brut · MM monogram","Vintage":"?","Producer":"Champagne Brut","Region":"Champagne","Country":"France","Type":"Sparkling","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802002945","Wine":"Château Thivin · Côte de Brouilly Cuvée Zaccharie","Vintage":"2022","Producer":"Château Thivin","Region":"Beaujolais","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802003345","Wine":"Briego · Reserva Ribera del Duero","Vintage":"?","Producer":"Briego","Region":"Castilla y León","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802003675","Wine":"Briego · Vendimia Seleccionada Ribera del Duero","Vintage":"?","Producer":"Briego","Region":"Castilla y León","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802004090","Wine":"Abel Mendoza · Rioja, green motif","Vintage":"?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9802006800","Wine":"Abel Mendoza · Tempranillo Grano a Grano Rioja","Vintage":"?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803001705","Wine":"Côte-Rôtie · Les Grandes Places","Vintage":"?","Producer":"Côte-Rôtie","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803002762","Wine":"Georges Vernay · Côte-Rôtie Blonde du Seigneur","Vintage":"?","Producer":"Georges Vernay","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803003080","Wine":"Domaine de Corps de Loup · Côte-Rôtie","Vintage":"?","Producer":"Domaine de Corps de Loup","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803003420","Wine":"Muga · Rioja Rosado","Vintage":"?","Producer":"Muga","Region":"Rioja","Country":"Spain","Type":"Rosé","Color":"Rosé","Category":"","sources":[],"Quantity":"1"},{"iWine":"9803005235","Wine":"Peter Jakob Kühn · Riesling","Vintage":"?","Producer":"Peter Jakob Kühn","Region":"Rheingau","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9804000225","Wine":"Château du Moulin-à-Vent · Les Vérillats","Vintage":"2015","Producer":"Château du Moulin-à-Vent","Region":"Beaujolais","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9804000556","Wine":"Selbach-Oster · Zeltinger Riesling Kabinett trocken","Vintage":"2012","Producer":"Selbach-Oster","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9806000560","Wine":"Paul Jaboulet Aîné · Hermitage Le Chevalier de Stérimberg","Vintage":"?","Producer":"Paul Jaboulet Aîné","Region":"Rhône","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9806001650","Wine":"Jean-Luc Colombo · Cornas","Vintage":"?","Producer":"Jean-Luc Colombo","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9806002015","Wine":"Trimbach · Ribeauvillé","Vintage":"?","Producer":"Trimbach","Region":"Alsace","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9807001300","Wine":"Peller Estates · Vidal Icewine Niagara","Vintage":"2017","Producer":"Peller Estates","Region":"Niagara","Country":"Canada","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807002300","Wine":"M. Chapoutier · La Muse de R.W. Saint-Péray","Vintage":"2012","Producer":"M. Chapoutier","Region":"Rhône","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9807003160","Wine":"M. Chapoutier · Le Coufis","Vintage":"?","Producer":"M. Chapoutier","Region":"","Country":"","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807004390","Wine":"Château Climens · Barsac","Vintage":"2009","Producer":"Château Climens","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807004900","Wine":"Taylor’s · Vintage Port","Vintage":"1994","Producer":"Taylor’s","Region":"","Country":"Portugal","Type":"Port","Color":"Red","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807005425","Wine":"M. Chapoutier · Le Coufis","Vintage":"?","Producer":"M. Chapoutier","Region":"","Country":"","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9807005840","Wine":"Domaine Weinbach · Pinot Gris Altenbourg","Vintage":"2012","Producer":"Domaine Weinbach","Region":"Alsace","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9807006345","Wine":"Markus Molitor · Zeltinger Sonnenuhr Riesling Spätlese","Vintage":"2009","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809000210","Wine":"Markus Molitor · Mandelgraben Riesling Eiswein","Vintage":"2009","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809000535","Wine":"Château Sigalas Rabaud · Sauternes","Vintage":"2010","Producer":"Château Sigalas Rabaud","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809000920","Wine":"Muscat de Beaumes-de-Venise","Vintage":"2013","Producer":"Muscat de Beaumes-de-Venise","Region":"Rhône","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809001245","Wine":"Berthet-Bondet · Château-Chalon","Vintage":"2009","Producer":"Berthet-Bondet","Region":"Jura","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809001780","Wine":"Markus Molitor · Erdener Treppchen Riesling Auslese **","Vintage":"2011","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809002180","Wine":"Peter Jakob Kühn · Lenchen Riesling Beerenauslese","Vintage":"2014","Producer":"Peter Jakob Kühn","Region":"Rheingau","Country":"Germany","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809003190","Wine":"Viranel · Gourmandise Cartagène N°172","Vintage":"?","Producer":"Viranel","Region":"","Country":"","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9809003650","Wine":"Domaine Huet · Le Haut-Lieu Sec Vouvray","Vintage":"2013","Producer":"Domaine Huet","Region":"Loire Valley","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9809004230","Wine":"Barmès-Buecher · Gewurztraminer Pfersigberg Vendanges Tardives","Vintage":"2007","Producer":"Barmès-Buecher","Region":"Alsace","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9810000010","Wine":"Hugel · Pinot Gris","Vintage":"?","Producer":"Hugel","Region":"Alsace","Country":"France","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9810000370","Wine":"Château Doisy-Daëne · Barsac","Vintage":"2010","Producer":"Château Doisy-Daëne","Region":"Bordeaux","Country":"France","Type":"White - Sweet/Dessert","Color":"White","Category":"Sweet/Dessert","sources":[],"Quantity":"1"},{"iWine":"9810000770","Wine":"Markus Molitor · Erdener Treppchen Riesling Auslese **","Vintage":"2011?","Producer":"Markus Molitor","Region":"Mosel","Country":"Germany","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000001","Wine":"Château Mont-Redon · Châteauneuf-du-Pape","Vintage":"2005","Producer":"Château Mont-Redon","Region":"Rhône","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000002","Wine":"Zind · white","Vintage":"?","Producer":"Zind","Region":"","Country":"","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000003","Wine":"Prieuré de Saint Jean de Bébian · Grand Vin du Languedoc","Vintage":"2008","Producer":"Prieuré de Saint Jean de Bébian","Region":"Languedoc","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000005","Wine":"Prieuré de Saint Jean de Bébian · Grand Vin du Languedoc","Vintage":"2012","Producer":"Prieuré de Saint Jean de Bébian","Region":"Languedoc","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000006","Wine":"Gevrey-Chambertin","Vintage":"2012","Producer":"Gevrey-Chambertin","Region":"Burgundy","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000007","Wine":"Château Marquis de Terme · Margaux","Vintage":"?","Producer":"Château Marquis de Terme","Region":"Bordeaux","Country":"France","Type":"Red","Color":"Red","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000008","Wine":"Château Mont-Redon · Lirac","Vintage":"2015","Producer":"Château Mont-Redon","Region":"Rhône","Country":"France","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000011","Wine":"Rioja · Zárate?","Vintage":"?","Producer":"Rioja","Region":"Rioja","Country":"Spain","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000012","Wine":"Abel Mendoza · Rioja","Vintage":"?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"Unclassified","Color":"","Category":"","sources":[],"Quantity":"1"},{"iWine":"9899000013","Wine":"Abel Mendoza · Malvasía Rioja","Vintage":"2015?","Producer":"Abel Mendoza","Region":"Rioja","Country":"Spain","Type":"White","Color":"White","Category":"","sources":[],"Quantity":"1"}],"items":{"3915182":{"state":"check","records":[]},"3925542":{"state":"check","records":[]},"2580951":{"state":"check","records":[]},"3000949":{"state":"drunk","records":[]},"3927594":{"state":"drunk","records":[]},"3715108":{"state":"check","records":[]},"3537189":{"state":"seen","records":[{"key":"1-5000","who":"u","at":"main:K6"}]},"3927601":{"state":"drunk","records":[]},"2155554":{"state":"drunk","records":[]},"2019347":{"state":"drunk","records":[]},"3642716":{"state":"drunk","records":[]},"4736332":{"state":"drunk","records":[]},"3927610":{"state":"drunk","records":[]},"3597832":{"state":"seen","records":[{"key":"1-5370","who":"u","at":"main:L6"}]},"1967307":{"state":"drunk","records":[]},"5080266":{"state":"drunk","records":[]},"1773664":{"state":"drunk","records":[]},"2062551":{"state":"seen","records":[{"key":"3-775","who":"s","at":"main:B9"}]},"3597826":{"state":"seen","records":[{"key":"1-7565","who":"u","at":"main:R6"}]},"3579202":{"state":"seen","records":[{"key":"1-5750","who":"u","at":"main:M6"}]},"2485969":{"state":"drunk","records":[]},"2253566":{"state":"seen","records":[{"key":"3-2450","who":"s","at":"main:F9"}]},"2635099":{"state":"seen","records":[{"key":"2-5830","who":"s","col":"main:7","at":"main:M7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2493750":{"state":"seen","records":[{"key":"2-5475","who":"s","col":"main:7","at":"main:L7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2462683":{"state":"seen","records":[{"key":"3-3810","who":"s","at":"main:K9"}]},"2191443":{"state":"check","records":[]},"4772247":{"state":"drunk","records":[]},"2322797":{"state":"seen","records":[{"key":"3-2120","who":"s","at":"main:E9"}]},"2306413":{"state":"seen","records":[{"key":"3-1295","who":"s","at":"main:C9"}]},"2416974":{"state":"seen","records":[{"key":"2-90","who":"u","area":"Main · already in hand before column 7"}]},"3706225":{"state":"seen","records":[{"key":"1-7255","who":"u","at":"main:Q6"}]},"694315":{"state":"seen","records":[{"key":"0-7390","who":"m","col":"main:2","at":"main:P2","guide":"The three Desmirails appear together at the foot of column 2."},{"key":"0-7710","who":"m","col":"main:2","at":"main:Q2","guide":"The three Desmirails appear together at the foot of column 2."},{"key":"0-8020","who":"m","col":"main:2","at":"main:R2","guide":"The three Desmirails appear together at the foot of column 2."}]},"3109723":{"state":"drunk","records":[]},"2854509":{"state":"drunk","records":[]},"3125200":{"state":"drunk","records":[]},"1611566":{"state":"drunk","records":[]},"2832895":{"state":"seen","records":[{"key":"1-6895","who":"u","at":"main:P6"}]},"3205179":{"state":"drunk","records":[]},"3087415":{"state":"seen","records":[{"key":"col8-9","who":"s","at":"main:J8"},{"key":"col8-10","who":"s","at":"main:K8"}]},"5080257":{"state":"drunk","records":[]},"4776416":{"state":"drunk","records":[]},"5080253":{"state":"drunk","records":[]},"1129116":{"state":"drunk","records":[]},"5080250":{"state":"drunk","records":[]},"1928597":{"state":"drunk","records":[]},"1502302":{"state":"seen","records":[{"key":"3-4500","who":"s","col":"main:9","at":"main:O9","guide":"Five lower bottles after the Condrieu, allowing for the two visible gaps."}]},"2021096":{"state":"drunk","records":[]},"2247720":{"state":"check","records":[]},"2121316":{"state":"seen","records":[{"key":"3-5720","who":"s","col":"main:9","at":"main:R9","guide":"Five lower bottles after the Condrieu, allowing for the two visible gaps."}]},"5080265":{"state":"drunk","records":[]},"880836":{"state":"seen","records":[{"key":"9-2580","who":"u","at":"small:B4"}]},"1745975":{"state":"seen","records":[{"key":"2-5040","who":"s","col":"main:7","at":"main:K7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2983049":{"state":"seen","records":[{"key":"2-4565","who":"s","col":"main:7","at":"main:J7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2502952":{"state":"seen","records":[{"key":"2-7505","who":"s","col":"main:7","at":"main:R7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2468807":{"state":"seen","records":[{"key":"2-7130","who":"s","col":"main:7","at":"main:Q7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2539544":{"state":"seen","records":[{"key":"2-6410","who":"s","col":"main:7","at":"main:O7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"1383082":{"state":"check","records":[]},"3275740":{"state":"drunk","records":[]},"2116072":{"state":"drunk","records":[]},"1759283":{"state":"seen","records":[{"key":"3-4855","who":"s","col":"main:9","at":"main:P9","guide":"Five lower bottles after the Condrieu, allowing for the two visible gaps."}]},"2424110":{"state":"drunk","records":[]},"3436363":{"state":"drunk","records":[]},"2031815":{"state":"seen","records":[{"key":"3-355","who":"s","at":"main:A9"}]},"2390889":{"state":"drunk","records":[]},"2907445":{"state":"check","records":[]},"1494495":{"state":"drunk","records":[]},"3105373":{"state":"drunk","records":[]},"3275666":{"state":"drunk","records":[]},"4106902":{"state":"drunk","records":[]},"3503417":{"state":"drunk","records":[]},"2907068":{"state":"drunk","records":[]},"2359443":{"state":"drunk","records":[]},"1900743":{"state":"drunk","records":[]},"1462605":{"state":"drunk","records":[]},"3145733":{"state":"drunk","records":[]},"2693646":{"state":"seen","records":[{"key":"col8-4","who":"s","at":"main:D8"}]},"2257828":{"state":"seen","records":[{"key":"2-6140","who":"s","col":"main:7","at":"main:N7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"3490468":{"state":"seen","records":[{"key":"1-6080","who":"u","at":"main:N6"}]},"3692884":{"state":"check","records":[]},"2921820":{"state":"drunk","records":[]},"3755976":{"state":"drunk","records":[]},"1632382":{"state":"check","records":[]},"1859405":{"state":"seen","records":[{"key":"7-3650","who":"u","at":"small:D1"}]},"1642783":{"state":"seen","records":[{"key":"3-4190","who":"s","col":"main:9","at":"main:N9","guide":"Five lower bottles after the Condrieu, allowing for the two visible gaps."}]},"4106903":{"state":"drunk","records":[]},"2904698":{"state":"drunk","records":[]},"3019386":{"state":"drunk","records":[]},"2208890":{"state":"drunk","records":[]},"2071808":{"state":"check","records":[]},"2499640":{"state":"seen","records":[{"key":"2-1700","who":"s","col":"main:7","at":"main:C7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2582552":{"state":"seen","records":[{"key":"0-22855","who":"S","at":"main:C5"},{"key":"2-2155","who":"s","col":"main:7","at":"main:D7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"2444700":{"state":"drunk","records":[]},"2244729":{"state":"drunk","records":[]},"1560585":{"state":"drunk","records":[]},"2165067":{"state":"drunk","records":[]},"2289676":{"state":"drunk","records":[]},"1808056":{"state":"drunk","records":[]},"5080245":{"state":"drunk","records":[]},"3927598":{"state":"drunk","records":[]},"9800000180":{"state":"seen","records":[{"key":"0-180","who":"u","area":"Beside rack"}]},"9800001100":{"state":"seen","records":[{"key":"0-1100","who":"u","area":"Beside rack"}]},"9800001545":{"state":"seen","records":[{"key":"0-1545","who":"u","area":"Beside rack"}]},"9800002470":{"state":"seen","records":[{"key":"0-2470","who":"m","at":"main:A1"}]},"9800003020":{"state":"check","records":[{"key":"0-3020","who":"m","at":"main:B1"}]},"9800003590":{"state":"seen","records":[{"key":"0-3590","who":"m","at":"main:C1"}]},"9800004350":{"state":"seen","records":[{"key":"0-4350","who":"u","at":"small:E1"}]},"9800004890":{"state":"seen","records":[{"key":"0-4890","who":"u","area":"Small · bottom left by E1"}]},"9800005860":{"state":"seen","records":[{"key":"0-5860","who":"m","at":"main:G2"}]},"9800006300":{"state":"seen","records":[{"key":"0-6300","who":"m","at":"main:I2"}]},"9800006950":{"state":"seen","records":[{"key":"0-6950","who":"m","at":"main:J2"}]},"9800008700":{"state":"seen","records":[{"key":"0-8700","who":"m","col":"main:3","at":"main:A3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800009400":{"state":"seen","records":[{"key":"0-9400","who":"m","col":"main:3","at":"main:B3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800009960":{"state":"seen","records":[{"key":"0-9960","who":"m","col":"main:3","at":"main:C3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800010460":{"state":"seen","records":[{"key":"0-10460","who":"m","col":"main:3","at":"main:D3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800010860":{"state":"seen","records":[{"key":"0-10860","who":"m","col":"main:3","at":"main:E3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800011280":{"state":"seen","records":[{"key":"0-11280","who":"m","col":"main:3","at":"main:L3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800011755":{"state":"seen","records":[{"key":"0-11755","who":"m","col":"main:3","at":"main:M3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800012185":{"state":"seen","records":[{"key":"0-12185","who":"m","col":"main:3","at":"main:N3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800012540":{"state":"seen","records":[{"key":"0-12540","who":"m","col":"main:3","at":"main:O3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800012960":{"state":"seen","records":[{"key":"0-12960","who":"m","col":"main:3","at":"main:P3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800013350":{"state":"seen","records":[{"key":"0-13350","who":"m","col":"main:3","at":"main:Q3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800013730":{"state":"seen","records":[{"key":"0-13730","who":"m","col":"main:3","at":"main:R3","guide":"Five bottles at the top and seven below the gap, in filming order."}]},"9800015040":{"state":"seen","records":[{"key":"0-15040","who":"m","at":"main:A4"}]},"9800015740":{"state":"seen","records":[{"key":"0-15740","who":"m","col":"main:4","at":"main:C4","guide":"Lamblot was shown here. There was a possible move to the second column."}]},"9800016500":{"state":"seen","records":[{"key":"0-16500","who":"m","col":"main:4","at":"main:F4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800016920":{"state":"seen","records":[{"key":"0-16920","who":"m","col":"main:4","at":"main:G4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800017440":{"state":"seen","records":[{"key":"0-17440","who":"m","col":"main:4","at":"main:I4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."},{"key":"0-17810","who":"m","col":"main:4","at":"main:J4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."},{"key":"0-18810","who":"m","col":"main:4","at":"main:L4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."},{"key":"0-19400","who":"m","col":"main:4","at":"main:M4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800018345":{"state":"seen","records":[{"key":"0-18345","who":"m","col":"main:4","at":"main:K4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800019750":{"state":"seen","records":[{"key":"0-19750","who":"m","col":"main:4","at":"main:N4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800020165":{"state":"seen","records":[{"key":"0-20165","who":"m","col":"main:4","at":"main:O4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800020630":{"state":"seen","records":[{"key":"0-20630","who":"m","col":"main:4","at":"main:P4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."},{"key":"0-21040","who":"m","col":"main:4","at":"main:Q4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800021410":{"state":"seen","records":[{"key":"0-21410","who":"m","col":"main:4","at":"main:R4","guide":"In filming order below the 2002 Champagne, skipping the visible gaps."}]},"9800023170":{"state":"seen","records":[{"key":"0-23170","who":"S","at":"main:D5"}]},"9800023590":{"state":"seen","records":[{"key":"0-23590","who":"u","at":"main:E5"}]},"9800024040":{"state":"seen","records":[{"key":"0-24040","who":"M","col":"main:5","at":"main:F5","guide":"In filming order below the sparkling bottle. Check the lower positions."}]},"9800024500":{"state":"seen","records":[{"key":"0-24500","who":"M","col":"main:5","at":"main:J5","guide":"In filming order below the sparkling bottle. Check the lower positions."}]},"9800024960":{"state":"seen","records":[{"key":"0-24960","who":"M","col":"main:5","at":"main:N5","guide":"In filming order below the sparkling bottle. Check the lower positions."}]},"9800025400":{"state":"seen","records":[{"key":"0-25400","who":"M","col":"main:5","at":"main:O5","guide":"In filming order below the sparkling bottle. Check the lower positions."}]},"9800025845":{"state":"seen","records":[{"key":"0-25845","who":"M","col":"main:5","at":"main:P5","guide":"In filming order below the sparkling bottle. Check the lower positions."}]},"9800026160":{"state":"seen","records":[{"key":"0-26160","who":"M","col":"main:5","at":"main:Q5","guide":"In filming order below the sparkling bottle. Check the lower positions."}]},"9801000100":{"state":"seen","records":[{"key":"1-100","who":"S","at":"main:A6"},{"key":"1-640","who":"s","at":"main:B6"}],"uncertain":true},"9801001265":{"state":"seen","records":[{"key":"1-1265","who":"s","at":"main:C6"}]},"9801001810":{"state":"seen","records":[{"key":"1-1810","who":"u","at":"main:D6"}]},"9801002550":{"state":"seen","records":[{"key":"1-2550","who":"u","at":"main:E6"}]},"9801002960":{"state":"seen","records":[{"key":"1-2960","who":"u","at":"main:F6"}]},"9801003415":{"state":"seen","records":[{"key":"1-3415","who":"u","at":"main:G6"}]},"9801003825":{"state":"seen","records":[{"key":"1-3825","who":"u","at":"main:H6"}]},"9801004260":{"state":"seen","records":[{"key":"1-4260","who":"u","at":"main:I6"}]},"9801004605":{"state":"seen","records":[{"key":"1-4605","who":"u","at":"main:J6"}]},"9801006500":{"state":"seen","records":[{"key":"1-6500","who":"u","at":"main:O6"}]},"9802001100":{"state":"seen","records":[{"key":"2-1100","who":"s","col":"main:7","at":"main:B7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"9802002575":{"state":"seen","records":[{"key":"2-2575","who":"s","col":"main:7","at":"main:E7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"9802002945":{"state":"seen","records":[{"key":"2-2945","who":"s","col":"main:7","at":"main:F7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"9802003345":{"state":"seen","records":[{"key":"2-3345","who":"s","col":"main:7","at":"main:G7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"9802003675":{"state":"seen","records":[{"key":"2-3675","who":"s","col":"main:7","at":"main:H7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"9802004090":{"state":"seen","records":[{"key":"2-4090","who":"s","col":"main:7","at":"main:I7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"9802006800":{"state":"seen","records":[{"key":"2-6800","who":"s","col":"main:7","at":"main:P7","guide":"Fourth column from the right. The starting level is uncertain by one place."}]},"9803001705":{"state":"seen","records":[{"key":"3-1705","who":"s","at":"main:D9"}]},"9803002762":{"state":"seen","records":[{"key":"3-2762","who":"s","at":"main:G9"}]},"9803003080":{"state":"seen","records":[{"key":"3-3080","who":"s","at":"main:H9"}]},"9803003420":{"state":"seen","records":[{"key":"3-3420","who":"s","at":"main:I9"}]},"9803005235":{"state":"seen","records":[{"key":"3-5235","who":"s","col":"main:9","at":"main:Q9","guide":"Five lower bottles after the Condrieu, allowing for the two visible gaps."}]},"9804000225":{"state":"seen","records":[{"key":"4-225","who":"s","area":"Main · 9 or 10","at":"main:Q10","guide":"Last two bottles shown beside the wooden cases. Check the precise level."}]},"9804000556":{"state":"seen","records":[{"key":"4-556","who":"s","area":"Main · 9 or 10","at":"main:R10","guide":"Last two bottles shown beside the wooden cases. Check the precise level."}]},"9806000560":{"state":"seen","records":[{"key":"6-560","who":"S","area":"Wooden case"}]},"9806001650":{"state":"seen","records":[{"key":"6-1650","who":"s","area":"Wooden case"}]},"9806002015":{"state":"seen","records":[{"key":"6-2015","who":"M","area":"Wooden case"}]},"9807001300":{"state":"seen","records":[{"key":"7-1300","who":"u","at":"small:A1"}]},"9807002300":{"state":"seen","records":[{"key":"7-2300","who":"u","at":"small:B1"}]},"9807003160":{"state":"seen","records":[{"key":"7-3160","who":"u","at":"small:C1"}]},"9807004390":{"state":"seen","records":[{"key":"7-4390","who":"u","at":"small:A2"}]},"9807004900":{"state":"seen","records":[{"key":"7-4900","who":"u","at":"small:B2"}]},"9807005425":{"state":"seen","records":[{"key":"7-5425","who":"u","at":"small:C2"}]},"9807005840":{"state":"seen","records":[{"key":"7-5840","who":"u","at":"small:D2"}]},"9807006345":{"state":"seen","records":[{"key":"7-6345","who":"u","at":"small:E2"}]},"9809000210":{"state":"seen","records":[{"key":"9-210","who":"u","at":"small:A3"}]},"9809000535":{"state":"seen","records":[{"key":"9-535","who":"u","at":"small:B3"}]},"9809000920":{"state":"seen","records":[{"key":"9-920","who":"u","at":"small:C3"}]},"9809001245":{"state":"seen","records":[{"key":"9-1245","who":"u","at":"small:D3"}]},"9809001780":{"state":"seen","records":[{"key":"9-1780","who":"u","at":"small:E3"}]},"9809002180":{"state":"seen","records":[{"key":"9-2180","who":"u","at":"small:A4"}]},"9809003190":{"state":"seen","records":[{"key":"9-3190","who":"u","at":"small:C4"}]},"9809003650":{"state":"seen","records":[{"key":"9-3650","who":"u","at":"small:D4"}]},"9809004230":{"state":"seen","records":[{"key":"9-4230","who":"u","at":"small:E4"}]},"9810000010":{"state":"seen","records":[{"key":"10-10","who":"u","at":"small:A5"}]},"9810000370":{"state":"seen","records":[{"key":"10-370","who":"u","at":"small:B5"}]},"9810000770":{"state":"seen","records":[{"key":"10-770","who":"u","col":"small:5","at":"small:D5","guide":"The pale green capsule appears near the bottom right of the small rack."}]},"9899000001":{"state":"seen","records":[{"key":"col8-1","who":"s","at":"main:A8"}]},"9899000002":{"state":"seen","records":[{"key":"col8-2","who":"s","at":"main:B8"}]},"9899000003":{"state":"seen","records":[{"key":"col8-3","who":"s","at":"main:C8"}]},"9899000005":{"state":"seen","records":[{"key":"col8-5","who":"s","at":"main:E8"}]},"9899000006":{"state":"seen","records":[{"key":"col8-6","who":"s","at":"main:F8"}]},"9899000007":{"state":"seen","records":[{"key":"col8-7","who":"s","at":"main:G8"}]},"9899000008":{"state":"seen","records":[{"key":"col8-8","who":"s","at":"main:H8"}]},"9899000011":{"state":"seen","records":[{"key":"col8-11","who":"s","at":"main:L8"}]},"9899000012":{"state":"seen","records":[{"key":"col8-12","who":"s","at":"main:N8"}]},"9899000013":{"state":"seen","records":[{"key":"col8-13","who":"s","at":"main:O8"}]}},"photoOnly":["main:A7","main:R5","main:B10","main:C10","main:D10","main:E10","main:F10","main:G10","main:H10","main:I10","main:K10","main:L10","main:M10","main:P10"],"order":{"694315":{"g":1,"rank":66,"name":"Château Desmirail","note":"Try the first of the three sightings. Let its freshness guide when to open the rest.","year":"2008"},"880836":{"g":3,"rank":105,"name":"Château La Tour Blanche","note":"The recorded window runs into the 2030s. Enjoy when the occasion suits.","year":"2009"},"1502302":{"g":2,"rank":22,"name":"Josmeyer · Brand Pinot Gris","note":"A full-bodied alternative to the white Rioja. I’d enjoy it now with roast pork.","year":"2010"},"1642783":{"g":3,"rank":31,"name":"Selbach-Oster · Sonnenuhr Rotlay","note":"One I’d keep for a special dinner. The cellar estimate runs well into the 2030s.","year":"2012"},"1745975":{"g":2,"rank":23,"name":"López de Heredia · Viña Bosconia Reserva","note":"My pick for classic mature Rioja. This is the Reserva, and its age alone wouldn’t worry me.","year":"2005","source":["K&L · 2005 Reserva","https://www.klwines.com/products/details/1281989"]},"1759283":{"g":2,"rank":27,"name":"Molitor · Wehlener Klosterberg Kabinett","note":"The white capsule points to a dry style. A good one to compare with the Selbach-Oster.","year":"2012"},"1859405":{"g":1,"rank":59,"name":"Selbach-Oster · Schlossberg Spätlese trocken","note":"At nineteen, I’d try this dry Riesling soon.","year":"2007"},"2031815":{"g":1,"rank":13,"name":"Mont-Redon · Châteauneuf-du-Pape","note":"Wine Spectator suggested drinking by 2025. I’d open it before the 2005.","year":"2013","source":["Wine Spectator via Wine.com","https://www.wine.com/product/chateau-mont-redon-chateauneuf-du-pape-2013/160819"]},"2062551":{"g":2,"rank":24,"name":"Chapoutier · Cornas Les Arènes","note":"Try this after Le Village. I’d expect some structure alongside the mature savoury flavours.","year":"2013"},"2121316":{"g":3,"rank":30,"name":"Kühn · Lenchen Riesling Kabinett","note":"Try for freshness now or keep for more mature Riesling flavours. No need to hurry.","year":"2014"},"2253566":{"g":0,"rank":1,"name":"Colombo · Les Collines de Laure Syrah","note":"Decanter picked 2016 for this vintage. Taste it before dinner and have a second choice ready.","year":"2014","source":["Decanter","https://www.decanter.com/wine-reviews/x/x/x-8284/"]},"2257828":{"g":1,"rank":17,"name":"Fincas de Ganuza · Reserva","note":"I’d enjoy the mix of developed Rioja flavours and remaining red fruit now.","year":"2009"},"2306413":{"g":2,"rank":21,"name":"Cuilleron · Cornas Le Village","note":"My red for dinner. A promising balance of mature Syrah, pepper and remaining dark fruit.","year":"2013"},"2322797":{"g":2,"rank":25,"name":"Courbis · Cornas Les Eygats","note":"Good time to explore it. I’d open the two 2013 Cornas first.","year":"2014"},"2416974":{"g":1,"rank":57,"name":"Cuilleron · Saint-Joseph Blanc Digue","note":"High on my list for a full white. The estimated window ended in 2025.","year":"2015"},"2462683":{"g":0,"rank":4,"name":"Corps de Loup · Condrieu","note":"I’d catch what’s left of the apricot perfume. A rich texture can outlast the fruit.","year":"2015"},"2468807":{"g":0,"rank":6,"name":"Valserrano · Crianza","note":"At thirteen, the fruit may be giving way to oak. Little to gain by waiting.","year":"2013"},"2493750":{"g":3,"rank":29,"name":"Contino · Viña del Olivo","note":"The Wine Society gives it to 2033. Leave it while you explore the more fragile wines.","year":"2014","source":["The Wine Society","https://www.thewinesociety.com/product/contino-vina-del-olivo-rioja-2014/"]},"2499640":{"g":0,"rank":7,"name":"Vetus · Toro","note":"The tannin may have lasted better than the dark fruit. Open soon.","year":"2011"},"2502952":{"g":0,"rank":2,"name":"Riscal · Limousin Rueda","note":"The cellar window ended in 2020. I’d check whether the fruit is still there before serving it.","year":"2015"},"2539544":{"g":2,"rank":26,"name":"Valserrano · Finca Monteviejo","note":"I’d enjoy this for richer, more developed Rioja after the Crianza.","year":"2012"},"2582552":{"g":1,"rank":12,"name":"Finca Villacreces · Ribera del Duero","note":"Try one now while there’s a chance of plenty of plum fruit. Check both positions.","year":"2014"},"2635099":{"g":0,"rank":9,"name":"Contino · Graciano","note":"Wine Advocate suggested drinking by 2022. The acidity gives it a fighting chance.","year":"2012","source":["Wine Advocate via FINE+RARE","https://www.finerare.hk/product/612ec280010000000004c9b6/2012-contino-graciano-rioja-vinedos-del-contino"]},"2693646":{"g":1,"rank":15,"name":"Remírez de Ganuza · Blanco","note":"My white for dinner. A good bet for richness and savoury complexity while some fruit remains.","year":"2015"},"2832895":{"g":2,"rank":87,"name":"Il Poggione · Vigna Paganelli Riserva","note":"A good point to try mature Brunello with some structure left.","year":"2012"},"2983049":{"g":3,"rank":28,"name":"Riscal · Gran Reserva","note":"A mature choice already. I’d put the older Rioja and fading whites ahead of it.","year":"2010"},"3087415":{"g":0,"rank":3,"name":"Izadi · Rioja Blanco","note":"Try one of the pair now. If it’s losing freshness, open the second soon.","year":"2016"},"3490468":{"g":3,"rank":99,"name":"Rocche Costamagna · Rocche dell’Annunziata","note":"Keep for a future comparison with the other 2016 Barolos.","year":"2016"},"3537189":{"g":4,"rank":111,"name":"Famiglia Anselma · Barolo","note":"Leave this unless you particularly enjoy young tannins.","year":"2016"},"3579202":{"g":4,"rank":112,"name":"Poderi Colla · Dardi Le Rose Bussia","note":"Let the younger bottle mature while you enjoy the 2010.","year":"2016"},"3597826":{"g":3,"rank":98,"name":"Ciabot Berton · Barolo Roggeri","note":"No rush. Its recorded window gives you time to try other Barolos first.","year":"2016"},"3597832":{"g":2,"rank":89,"name":"Silvano Bolmida · Le Coste di Monforte","note":"I’d open after Arborina if you want to start exploring the 2016s.","year":"2016"},"3706225":{"g":2,"rank":88,"name":"Nadia Curto · Barolo Arborina","note":"One of the first 2016 Barolos I’d try, given the recorded window.","year":"2016"},"9899000008":{"g":0,"rank":5,"name":"Mont-Redon · Lirac","note":"If red, it’s beyond the estate’s usual three to seven years. I’d try it now either way.","year":"2015","source":["Mont-Redon · red Lirac","https://www.chateaumontredon.com/wp-content/uploads/sites/3/2022/11/FT-P-LIR-RG-EN.pdf"]},"9899000013":{"g":0,"rank":8,"name":"Abel Mendoza · Malvasía","note":"If the 2015 reading is right, I’d open this aromatic white soon.","year":"2015?"},"9801001265":{"g":1,"rank":10,"name":"Canti · Prosecco","note":"If 2023 is right, drink for the remaining freshness and fizz.","year":"2023?"},"9899000003":{"g":1,"rank":11,"name":"Bébian · Grand Vin du Languedoc","note":"Start with the older Bébian. Taste before giving it much air and use it as a guide to the 2012.","year":"2008"},"9899000001":{"g":1,"rank":14,"name":"Mont-Redon · Châteauneuf-du-Pape","note":"A mature gamble at 21. Stand it upright ahead of dinner, then taste on opening.","year":"2005"},"9899000006":{"g":1,"rank":16,"name":"Gevrey-Chambertin","note":"At fourteen, I’d enjoy it soon unless the producer points to a particularly long-lived bottling.","year":"2012"},"9899000005":{"g":1,"rank":18,"name":"Bébian · Grand Vin du Languedoc","note":"Try after the 2008. I’d favour the younger bottle if you want more fruit.","year":"2012"},"9804000225":{"g":1,"rank":19,"name":"Château du Moulin-à-Vent · Les Vérillats","note":"Serious Beaujolais, now eleven. I’d take the chance of mature cherry fruit this winter.","year":"2015"},"9804000556":{"g":1,"rank":20,"name":"Selbach-Oster · Zeltinger Kabinett trocken","note":"I’d open this dry Kabinett ahead of the sweeter or more concentrated Rieslings.","year":"2012"},"9802002945":{"g":4,"rank":32,"name":"Thivin · Côte de Brouilly Cuvée Zaccharie","note":"The youngest serious red here. I’d leave it to develop while you drink the older Beaujolais.","year":"2022"},"9803003420":{"g":5,"rank":33,"name":"Muga · Rioja Rosado","note":"Check this first. If it’s a few years old, move it straight into the first group.","year":"?"},"9899000011":{"g":5,"rank":34,"name":"Rioja · possibly Zárate","note":"Read the producer and colour as well as the year. An older white would be urgent.","year":"?"},"9899000012":{"g":5,"rank":35,"name":"Abel Mendoza · Rioja","note":"Check the grape and year. It could be a different wine from the Malvasía beside it.","year":"?"},"9899000002":{"g":5,"rank":36,"name":"Zind · white","note":"Get the vintage before deciding. An older bottle belongs high on the white list.","year":"?"},"9801000100":{"g":5,"rank":37,"name":"Porta 6 · tram label","note":"Check both labels. I’d drink an older everyday bottling fairly promptly.","year":"?"},"9802004090":{"g":5,"rank":38,"name":"Abel Mendoza · green motif","note":"Check whether this is a white or red and read the grape from the label.","year":"?"},"9802002575":{"g":5,"rank":39,"name":"Champagne Brut · MM monogram","note":"Look for a disgorgement date or recall when you bought it. Open soon if long stored.","year":"?"},"9800023170":{"g":5,"rank":40,"name":"Briego · Vendimia Seleccionada","note":"Check against H7. If the same vintage, try one to judge the other.","year":"?"},"9802003675":{"g":5,"rank":41,"name":"Briego · Vendimia Seleccionada","note":"Compare with D5 before counting these as two separate bottles of the same vintage.","year":"?"},"9806000560":{"g":5,"rank":42,"name":"Jaboulet · Hermitage Le Chevalier de Stérimberg","note":"Read the year on the case. Mature white Hermitage could be a lovely dinner choice.","year":"?"},"9803005235":{"g":5,"rank":43,"name":"Kühn · Riesling","note":"Check the vineyard and sweetness as well as the year. A dry bottling may come first.","year":"?"},"9802003345":{"g":5,"rank":44,"name":"Briego · Reserva","note":"Check the year separately from the Vendimia Seleccionada bottles.","year":"?"},"9802001100":{"g":5,"rank":45,"name":"Malpuesto · Rioja","note":"Look for the vintage. A mature bottle could belong with the richer Riojas.","year":"?"},"9802006800":{"g":5,"rank":46,"name":"Abel Mendoza · Tempranillo Grano a Grano","note":"Check the vintage before deciding where it sits among the mature Rioja reds.","year":"?"},"9803002762":{"g":5,"rank":47,"name":"Vernay · Côte-Rôtie Blonde du Seigneur","note":"If it’s from the early 2010s, try it alongside the Cornas.","year":"?"},"9803003080":{"g":5,"rank":48,"name":"Corps de Loup · Côte-Rôtie","note":"Check the vintage against the Vernay next door. Start with the older of the two.","year":"?"},"9803001705":{"g":5,"rank":49,"name":"Côte-Rôtie · Les Grandes Places","note":"Find the producer and vintage. The vineyard name alone won’t tell us when to open it.","year":"?"},"9806001650":{"g":5,"rank":50,"name":"Colombo · Cornas","note":"Check the case for the cuvée and year. This is separate from the Syrah at F9.","year":"?"},"9899000007":{"g":5,"rank":51,"name":"Marquis de Terme · Margaux","note":"Confirm ownership first. This Bordeaux is on the shared side and may be yours.","year":"?"},"9801003825":{"g":0,"rank":52,"name":"Muscadet Sèvre et Maine sur lie","note":"At eighteen this is the first white I’d test outside the shared group. Look for the grower’s name.","year":"2008"},"9800001100":{"g":0,"rank":53,"name":"Viognier · dog on label","note":"Confirm the bottle beside the rack. I’d drink promptly if the 2015 label is right.","year":"2015"},"9809000920":{"g":0,"rank":54,"name":"Muscat de Beaumes-de-Venise","note":"I’d taste it soon for the remaining grape and blossom aromas.","year":"2013"},"9807002300":{"g":0,"rank":55,"name":"Chapoutier · La Muse de R.W. Saint-Péray","note":"A mature Rhône white. Check the cuvée and taste now before the freshness recedes further.","year":"2012"},"9800004350":{"g":0,"rank":56,"name":"Hughes & Béguet · Arbois Pupillin","note":"Confirm the style and 2009 reading. I’d check this before planning a meal around it.","year":"2009?"},"9801004260":{"g":1,"rank":58,"name":"Comte Leloup · Château de Chasseloir","note":"Confirm 2014. Try after the 2008 Muscadet while there’s still some lift.","year":"2014?"},"9800006300":{"g":1,"rank":60,"name":"Louis Chèze · Ro-Rée Saint-Joseph","note":"Try this before the more structured Cornas.","year":"2014"},"9801002550":{"g":1,"rank":61,"name":"Château La Gaffelière","note":"A mature Saint-Émilion from a hot year. I’d check it while there’s still fruit.","year":"2003"},"9801002960":{"g":1,"rank":62,"name":"Clos La Gaffelière","note":"Try this 2011 before the younger Bordeaux. No obvious reason to wait.","year":"2011"},"9800018345":{"g":1,"rank":63,"name":"G.D. Vajra · Langhe Nebbiolo","note":"Enjoy before the Barolos for a better chance of bright cherry fruit.","year":"2018"},"9800020630":{"g":1,"rank":64,"name":"Filetta di Lamole · Chianti Classico","note":"Start one of the pair this winter. The other can follow if the fruit is softening.","year":"2016"},"9800001545":{"g":1,"rank":65,"name":"Château Tour St Bonnet · Médoc","note":"A mature claret for dinner. Check the bottle beside the rack.","year":"2010"},"9800013350":{"g":1,"rank":67,"name":"Les Fiefs de Lagrange","note":"I’d open this Saint-Julien before the more structured 2010s.","year":"2010"},"9801003415":{"g":1,"rank":68,"name":"Pierre André · Corton Les Chaumes Grand Cru","note":"I’d open this now for mature Burgundy. Confirm ownership and taste before decanting.","year":"2010"},"9800009960":{"g":1,"rank":69,"name":"La Rioja Alta · Gran Reserva 904","note":"Start with the 2001, then compare with the 2005. Age alone needn’t mean it has faded.","year":"2001"},"9809004230":{"g":1,"rank":70,"name":"Barmès-Buecher · Gewurztraminer Vendanges Tardives","note":"I’d catch the remaining floral perfume in this mature sweet wine.","year":"2007"},"9800015040":{"g":2,"rank":71,"name":"Piper-Heidsieck · Rare Millésime","note":"A celebration bottle to enjoy for mature Champagne flavours. Check condition on opening.","year":"2002"},"9800024500":{"g":2,"rank":72,"name":"Labruyère · Le Clos du Moulin-à-Vent","note":"Try now for the overlap of fruit and mature Gamay.","year":"2017"},"9800006950":{"g":2,"rank":73,"name":"Château Potensac","note":"A good candidate for classic mature Médoc with dinner.","year":"2010"},"9800021410":{"g":2,"rank":74,"name":"Argiano · Brunello di Montalcino","note":"I’d start on this before the younger Brunellos.","year":"2010"},"9800016920":{"g":2,"rank":75,"name":"Poderi Colla · Dardi Le Rose Bussia","note":"Try the 2010 before the 2016. Taste for how far the tannins have softened.","year":"2010"},"9800010460":{"g":2,"rank":76,"name":"La Rioja Alta · Gran Reserva 904","note":"Try after the 2001 for a younger expression of mature Rioja.","year":"2005"},"9800009400":{"g":2,"rank":77,"name":"La Rioja Alta · Gran Reserva 890","note":"A special mature Rioja. I’d choose an occasion for it while the fruit is expressive.","year":"2004"},"9800025400":{"g":2,"rank":78,"name":"Tyrrell’s · Stevens Hunter Semillon","note":"A good moment for the savoury, toasty side of aged Hunter Semillon.","year":"2011"},"9809003650":{"g":2,"rank":79,"name":"Huet · Le Haut-Lieu Sec","note":"A mature dry Vouvray. I’d try it while there’s still a balance of fruit and acidity.","year":"2013"},"9807005840":{"g":2,"rank":80,"name":"Weinbach · Altenbourg Pinot Gris","note":"An appealing richer white. Check sweetness before matching it to food.","year":"2012"},"9800012185":{"g":2,"rank":81,"name":"Château Macquin","note":"If 2016, try ahead of the more structured Bordeaux.","year":"2016?"},"9800013730":{"g":2,"rank":82,"name":"The Society’s Exhibition · Pauillac","note":"I’d try this before Haut-Batailley to see how far the fruit has developed.","year":"2015"},"9801004605":{"g":2,"rank":83,"name":"Jean-Maurice Raffault · Chinon","note":"For a younger red, enjoy now for fresh fruit. No urgency from age.","year":"2023"},"9800012540":{"g":2,"rank":84,"name":"La Réserve de Léoville Barton","note":"A good choice for earlier drinking than the older grand vins.","year":"2017"},"9800011755":{"g":2,"rank":85,"name":"The Society’s Exhibition · Margaux","note":"Try now if you want the fruit to lead.","year":"2016"},"9800005860":{"g":2,"rank":86,"name":"Château Batailley","note":"A substantial mature Pauillac. Open on a suitable occasion and judge the air it needs.","year":"2005"},"9807006345":{"g":2,"rank":90,"name":"Molitor · Sonnenuhr Spätlese","note":"Worth trying now for developed Riesling flavours. Check the capsule colour.","year":"2009"},"9807001300":{"g":2,"rank":91,"name":"Peller Estates · Vidal Icewine","note":"Enjoy with a fruit dessert while it still tastes bright.","year":"2017"},"9800012960":{"g":3,"rank":92,"name":"Château Haut-Batailley","note":"A structured Pauillac. Work through the earlier-drinking clarets first.","year":"2010"},"9800024960":{"g":3,"rank":93,"name":"Weinbach · Schlossberg Cuvée Ste Catherine","note":"A serious Riesling. Open if you want a fuller white or keep for greater complexity.","year":"2014"},"9800026160":{"g":3,"rank":94,"name":"Grosset · Polish Hill Riesling","note":"Confirm the year. If 2016, I’d feel comfortable keeping it longer.","year":"2016?"},"9800011280":{"g":3,"rank":95,"name":"Domaine du Tunnel · Cornas","note":"I’d keep this until you’ve tried the older Cornas.","year":"2015"},"9800010860":{"g":3,"rank":96,"name":"The Society’s Exhibition · La Rioja Alta Reserva","note":"Enjoy for younger fruit if you wish. Older Rioja takes priority.","year":"2021"},"9801006500":{"g":3,"rank":97,"name":"Giovanni Rosso · Barolo Serra","note":"Open for a structured red or leave to soften further.","year":"2015"},"9800020165":{"g":3,"rank":100,"name":"Il Poggione · Brunello di Montalcino","note":"I’d leave it while the 2010 and 2012 Brunellos are ready.","year":"2018"},"9800017440":{"g":3,"rank":101,"name":"Canalicchio di Sopra · Brunello di Montalcino","note":"Enough sightings to try one and leave the rest if the tannins still dominate.","year":"2016"},"9807004900":{"g":3,"rank":102,"name":"Taylor’s · Vintage Port","note":"A mature choice for a special occasion. Give any sediment time to settle upright.","year":"1994"},"9809000535":{"g":3,"rank":103,"name":"Château Sigalas Rabaud","note":"Ready for a sweet wine evening, with little pressure to finish it now.","year":"2010"},"9810000370":{"g":3,"rank":104,"name":"Château Doisy-Daëne","note":"Compare with the 2010 Sigalas Rabaud when you want mature sweet Bordeaux.","year":"2010"},"9807004390":{"g":3,"rank":106,"name":"Château Climens","note":"I’d hold for more layers of mature Barsac unless a special occasion calls.","year":"2009"},"9809000210":{"g":3,"rank":107,"name":"Molitor · Mandelgraben Eiswein","note":"I’d keep this concentrated sweet Riesling for a special occasion.","year":"2009"},"9809001780":{"g":3,"rank":108,"name":"Molitor · Erdener Treppchen Auslese **","note":"Plenty of scope to mature. Check the similar-looking bottle at D5 in the small rack.","year":"2011"},"9810000770":{"g":3,"rank":109,"name":"Molitor · Erdener Treppchen Auslese **","note":"Check whether the vintage matches E3 in the small rack before opening either.","year":"2011?"},"9800016500":{"g":4,"rank":110,"name":"The Society’s Exhibition · Brunello di Montalcino","note":"I’d give it time to soften and enjoy the mature Brunellos first.","year":"2020"},"9809002180":{"g":4,"rank":113,"name":"Kühn · Lenchen Beerenauslese","note":"Keep for more depth. I’d try the Kabinett first.","year":"2014"},"9809001245":{"g":4,"rank":114,"name":"Berthet-Bondet · Château-Chalon","note":"I’d keep this distinctive Jura wine until you have an occasion for it.","year":"2009"},"9800024040":{"g":5,"rank":115,"name":"Lathuilière Gravallon · Roche Noire Beaujolais Blanc","note":"Check first for an older white that may be losing freshness.","year":"?"},"9810000010":{"g":5,"rank":116,"name":"Hugel · Pinot Gris","note":"Check for a late harvest designation as well as a year.","year":"?"},"9800025845":{"g":5,"rank":117,"name":"Grabenwerk · Grüner Veltliner","note":"Check the vineyard and year to judge whether to drink for freshness.","year":"?"},"9800003590":{"g":5,"rank":118,"name":"Champagne Brut · MM monogram","note":"Compare with E7. Check for a disgorgement date on the back label.","year":"?"},"9800015740":{"g":5,"rank":119,"name":"Lamblot · Champagne","note":"Check the cuvée and disgorgement date or the purchase year.","year":"?"},"9800000180":{"g":5,"rank":120,"name":"Schloss Johannisberg · Riesling","note":"Read the colour designation and vintage. The style makes a big difference.","year":"?"},"9806002015":{"g":5,"rank":121,"name":"Trimbach · Ribeauvillé","note":"Check which wine the case contains and read the year.","year":"?"},"9807003160":{"g":5,"rank":122,"name":"Chapoutier · Le Coufis","note":"Compare both labels for the year and style.","year":"?"},"9807005425":{"g":5,"rank":123,"name":"Chapoutier · Le Coufis","note":"Check if it matches the one at C1 in the small rack.","year":"?"},"9809003190":{"g":5,"rank":124,"name":"Viranel · Gourmandise Cartagène N°172","note":"Look for a bottling date and any guidance on the back.","year":"?"},"9800004890":{"g":5,"rank":125,"name":"Château Coutet · Barsac","note":"Read the vintage at the bottom left of the small rack.","year":"?"},"9800019750":{"g":5,"rank":126,"name":"Massolino · Barolo","note":"Check the year and vineyard before placing it among the other Barolos.","year":"?"}}}</script>
-<dialog id="label-dialog" aria-labelledby="label-title">
+<script type="application/json" id="maturity-data">{
+ "9800001100": {
+  "start": 2016,
+  "end": 2020,
+  "why": "Early-drinking Viognier. Floral aromas usually fade before the texture does.",
+  "name": "Viognier",
+  "year": "2015"
+ },
+ "9800001545": {
+  "start": 2015,
+  "end": 2027,
+  "why": "A mature Médoc cru bourgeois from a structured year.",
+  "year": "2010"
+ },
+ "9800004350": {
+  "start": 2012,
+  "end": 2020,
+  "why": "Indicative for an ordinary dry Jura bottling. A different cuvée could last much longer.",
+  "year": "2009?"
+ },
+ "9800005860": {
+  "start": 2015,
+  "end": 2035,
+  "why": "Classed Pauillac from a strong year. Allow substantial time for structure to soften.",
+  "year": "2005"
+ },
+ "9800006300": {
+  "start": 2017,
+  "end": 2025,
+  "why": "Based on mid-weight Saint-Joseph. The precise colour and cuvée matter.",
+  "year": "2014"
+ },
+ "9800006950": {
+  "start": 2017,
+  "end": 2031,
+  "why": "Structured northern Médoc with room for bottle age.",
+  "year": "2010"
+ },
+ "9800009400": {
+  "start": 2018,
+  "end": 2040,
+  "why": "Long maturation before release and an unusually ageable Rioja style.",
+  "year": "2004"
+ },
+ "9800009960": {
+  "start": 2012,
+  "end": 2030,
+  "why": "Traditional Rioja with long barrel ageing. Expect mature flavours by now.",
+  "year": "2001"
+ },
+ "9800010460": {
+  "start": 2016,
+  "end": 2035,
+  "why": "Extended maturation and strong vintage give this Rioja a longer horizon.",
+  "year": "2005"
+ },
+ "9800010860": {
+  "start": 2025,
+  "end": 2033,
+  "why": "A younger Rioja Reserva. Enjoy the fruit before extended bottle age.",
+  "year": "2021"
+ },
+ "9800011280": {
+  "start": 2023,
+  "end": 2038,
+  "why": "Structured Cornas from a concentrated vintage. Allow the tannin time to soften.",
+  "year": "2015"
+ },
+ "9800011755": {
+  "start": 2022,
+  "end": 2032,
+  "why": "Based on a mid-term window for this Margaux bottling.",
+  "year": "2016"
+ },
+ "9800012185": {
+  "start": 2020,
+  "end": 2029,
+  "why": "Assumes the label reads 2016. A moderate window for satellite Saint-Émilion.",
+  "year": "2016?"
+ },
+ "9800012540": {
+  "start": 2021,
+  "end": 2030,
+  "why": "A second wine from Saint-Julien, usually approachable earlier than the grand vin.",
+  "year": "2017"
+ },
+ "9800012960": {
+  "start": 2020,
+  "end": 2037,
+  "why": "Allow time for the structure of 2010 Pauillac before a long mature phase.",
+  "year": "2010"
+ },
+ "9800013350": {
+  "start": 2015,
+  "end": 2027,
+  "why": "This second wine should be approachable sooner than the estate’s first wine.",
+  "year": "2010"
+ },
+ "9800013730": {
+  "start": 2021,
+  "end": 2031,
+  "why": "Based on mature claret from a relatively generous Pauillac vintage.",
+  "year": "2015"
+ },
+ "9800015040": {
+  "start": 2014,
+  "end": 2032,
+  "why": "A prestige vintage Champagne. Storage and disgorgement can shift the window.",
+  "year": "2002"
+ },
+ "9800016500": {
+  "start": 2027,
+  "end": 2036,
+  "why": "Young Brunello. Give the tannins time to soften before opening for mature fruit.",
+  "year": "2020"
+ },
+ "9800016920": {
+  "start": 2020,
+  "end": 2035,
+  "why": "Structured Bussia Barolo from a strong year.",
+  "year": "2010"
+ },
+ "9800017440": {
+  "start": 2026,
+  "end": 2041,
+  "why": "A long-lived style of Brunello from a structured year. Try one before opening the others.",
+  "year": "2016"
+ },
+ "9800018345": {
+  "start": 2020,
+  "end": 2026,
+  "why": "Langhe Nebbiolo generally shows its fresh cherry fruit earlier than Barolo.",
+  "year": "2018"
+ },
+ "9800020165": {
+  "start": 2025,
+  "end": 2035,
+  "why": "A medium to long horizon for mature Brunello.",
+  "year": "2018"
+ },
+ "9800020630": {
+  "start": 2019,
+  "end": 2027,
+  "why": "Allow several years for Chianti Classico, with earlier priority than Brunello.",
+  "year": "2016"
+ },
+ "9800021410": {
+  "start": 2018,
+  "end": 2032,
+  "why": "Structured 2010 Brunello should be well into its mature phase.",
+  "year": "2010"
+ },
+ "9800024500": {
+  "start": 2021,
+  "end": 2029,
+  "why": "A structured cru Beaujolais can develop for considerably longer than village wine.",
+  "year": "2017"
+ },
+ "9800024960": {
+  "start": 2021,
+  "end": 2036,
+  "why": "A concentrated Alsace grand cru Riesling with acidity for ageing.",
+  "year": "2014"
+ },
+ "9800025400": {
+  "start": 2018,
+  "end": 2031,
+  "why": "Hunter Semillon develops savoury and toasty flavours over a long period.",
+  "region": "Hunter Valley",
+  "country": "Australia",
+  "year": "2011"
+ },
+ "9800026160": {
+  "start": 2022,
+  "end": 2036,
+  "why": "Assumes 2016. Clare Valley Riesling can keep for many years in cool storage.",
+  "region": "Clare Valley",
+  "country": "Australia",
+  "year": "2016?"
+ },
+ "9801001265": {
+  "start": 2023,
+  "end": 2025,
+  "why": "Assumes the 2023 reading. Prosecco is usually enjoyed for young fruit and fizz.",
+  "region": "Prosecco",
+  "country": "Italy",
+  "year": "2023?"
+ },
+ "9801002550": {
+  "start": 2010,
+  "end": 2026,
+  "why": "The heat of 2003 makes the remaining fruit particularly dependent on storage.",
+  "year": "2003"
+ },
+ "9801002960": {
+  "start": 2015,
+  "end": 2025,
+  "why": "A second wine from Saint-Émilion, intended for earlier drinking.",
+  "year": "2011"
+ },
+ "9801003415": {
+  "start": 2020,
+  "end": 2033,
+  "why": "A mature Corton grand cru. This is a conservative fruit-led estimate for 2010.",
+  "year": "2010"
+ },
+ "9801003825": {
+  "start": 2009,
+  "end": 2015,
+  "why": "A conservative window for ordinary sur-lie Muscadet. A long-aged special cuvée could outlast it.",
+  "year": "2008"
+ },
+ "9801004260": {
+  "start": 2017,
+  "end": 2026,
+  "why": "Assumes 2014. A more concentrated Muscadet can mature beyond a simple early-drinking style.",
+  "year": "2014?"
+ },
+ "9801004605": {
+  "start": 2024,
+  "end": 2030,
+  "why": "Based on approachable Chinon. A more structured vineyard selection could last longer.",
+  "year": "2023"
+ },
+ "9801006500": {
+  "start": 2024,
+  "end": 2038,
+  "why": "A structured single-vineyard Barolo. Give the tannins time to soften.",
+  "year": "2015"
+ },
+ "9802002945": {
+  "start": 2025,
+  "end": 2032,
+  "why": "The merchant suggests drinking before 2032. The start is an estimate for this structured cru Beaujolais.",
+  "ref": [
+   "1jour1vin · 2022",
+   "https://www.1jour1vin.com/en/guide-achat-vin/beaujolais/vins-cote-de-brouilly/thivin/24712-vin-rouge-zaccharie-chateau-thivin-2022?shopping=9"
+  ],
+  "year": "2022"
+ },
+ "9804000225": {
+  "start": 2019,
+  "end": 2027,
+  "why": "A mature, structured Moulin-à-Vent. The vintage review favoured opening rather than waiting.",
+  "ref": [
+   "Millésima · 2015",
+   "https://www.millesima.com/chateau-du-moulin-a-vent-les-verillats-2015.html"
+  ],
+  "prior": "2907445",
+  "year": "2015"
+ },
+ "9804000556": {
+  "start": 2015,
+  "end": 2030,
+  "why": "Dry Mosel Kabinett. The previous listing has the same vintage but the vineyard is uncertain.",
+  "prior": "1632382",
+  "year": "2012"
+ },
+ "9807001300": {
+  "start": 2019,
+  "end": 2032,
+  "why": "Concentrated Vidal icewine can age, with brighter fruit earlier on.",
+  "year": "2017"
+ },
+ "9807002300": {
+  "start": 2015,
+  "end": 2023,
+  "why": "A mature northern Rhône white. The exact style and storage can alter its longevity.",
+  "year": "2012"
+ },
+ "9807004390": {
+  "start": 2019,
+  "end": 2050,
+  "why": "Rich Barsac from a concentrated year. Acidity and sugar support extended ageing.",
+  "year": "2009"
+ },
+ "9807004900": {
+  "start": 2015,
+  "end": 2050,
+  "why": "A structured vintage Port, usually still developing well after two decades.",
+  "region": "Douro",
+  "country": "Portugal",
+  "year": "1994"
+ },
+ "9807005840": {
+  "start": 2017,
+  "end": 2030,
+  "why": "Concentrated Alsace Pinot Gris. Sweetness and acidity affect how long it keeps.",
+  "year": "2012"
+ },
+ "9807006345": {
+  "start": 2015,
+  "end": 2035,
+  "why": "An ageworthy Mosel Riesling. The precise sweetness level could change the estimate.",
+  "year": "2009"
+ },
+ "9809000210": {
+  "start": 2016,
+  "end": 2042,
+  "why": "High acidity and concentration give Riesling Eiswein a long mature phase.",
+  "year": "2009"
+ },
+ "9809000535": {
+  "start": 2018,
+  "end": 2040,
+  "why": "Mature Sauternes can keep well with cool storage.",
+  "year": "2010"
+ },
+ "9809000920": {
+  "start": 2014,
+  "end": 2021,
+  "why": "A fruit-led fortified Muscat is often best while its floral aromas remain vivid.",
+  "year": "2013"
+ },
+ "9809001245": {
+  "start": 2020,
+  "end": 2055,
+  "why": "Long oxidative maturation gives Château-Chalon exceptional ageing potential.",
+  "year": "2009"
+ },
+ "9809001780": {
+  "start": 2021,
+  "end": 2046,
+  "why": "A concentrated sweet Mosel Riesling with potential for long ageing.",
+  "sweet": true,
+  "year": "2011"
+ },
+ "9809002180": {
+  "start": 2027,
+  "end": 2054,
+  "why": "A concentrated Beerenauslese. Keep for a more developed style if preferred.",
+  "year": "2014"
+ },
+ "9809003650": {
+  "start": 2018,
+  "end": 2033,
+  "why": "Dry Chenin Blanc from Vouvray can retain freshness through a long mature phase.",
+  "year": "2013"
+ },
+ "9809004230": {
+  "start": 2012,
+  "end": 2027,
+  "why": "Late-harvest Alsace with enough sweetness to age, but its perfume may soften.",
+  "year": "2007"
+ },
+ "9810000370": {
+  "start": 2018,
+  "end": 2040,
+  "why": "Concentrated Barsac can develop over several decades.",
+  "year": "2010"
+ },
+ "9810000770": {
+  "start": 2021,
+  "end": 2046,
+  "why": "Assumes 2011 and the same two-star Auslese bottling as the other Treppchen.",
+  "sweet": true,
+  "year": "2011?"
+ },
+ "9899000001": {
+  "start": 2013,
+  "end": 2030,
+  "why": "A conservative horizon for the estate’s mature red Châteauneuf. Longer life is possible.",
+  "ref": [
+   "Mont-Redon · estate guide",
+   "https://www.chateaumontredon.com/wp-content/uploads/sites/3/2022/11/FT-P-CTN-RG-EN.pdf"
+  ],
+  "year": "2005"
+ },
+ "9899000003": {
+  "start": 2014,
+  "end": 2026,
+  "why": "The Grand Vin is built for ageing. At eighteen, I would favour remaining fruit over further development.",
+  "year": "2008"
+ },
+ "9899000005": {
+  "start": 2018,
+  "end": 2030,
+  "why": "The same mature Languedoc style as the 2008, with four fewer years in bottle.",
+  "year": "2012"
+ },
+ "9899000006": {
+  "start": 2017,
+  "end": 2027,
+  "why": "Broad village Gevrey estimate. A premier cru or a long-lived producer could last longer.",
+  "year": "2012"
+ },
+ "9899000008": {
+  "start": 2017,
+  "end": 2021,
+  "why": "Based on published guidance for the 2015 red Lirac. The bottle colour needs confirming.",
+  "ref": [
+   "The Vine Press · red Lirac 2015",
+   "https://thevinepress.com.au/product/reds/other-varietals-and-blends/mont-redon-lirac-rouge-2015-2/"
+  ],
+  "year": "2015",
+  "unverifiedStyle": true
+ },
+ "9899000013": {
+  "start": 2016,
+  "end": 2023,
+  "why": "Assumes 2015. Similar Abel Mendoza white Rioja in the previous list suggests an early window.",
+  "shared": true,
+  "prior": "3915182",
+  "year": "2015?"
+ },
+ "9803002762": {
+  "ref": [
+   "K&L · 2013",
+   "https://www.klwines.com/products/details/1407354"
+  ],
+  "prior": "2071808",
+  "vintage": 2013,
+  "year": "?"
+ },
+ "9800023170": {
+  "prior": "3715108",
+  "vintage": 2018,
+  "year": "?"
+ },
+ "9802003675": {
+  "prior": "3715108",
+  "vintage": 2018,
+  "year": "?"
+ },
+ "9802006800": {
+  "prior": "2580951",
+  "vintage": 2014,
+  "shared": true,
+  "year": "?"
+ },
+ "9803003080": {
+  "prior": "2191443",
+  "vintage": 2013,
+  "year": "?"
+ },
+ "9803005235": {
+  "prior": "2247720",
+  "vintage": 2014,
+  "year": "?"
+ },
+ "9802004090": {
+  "shared": true,
+  "age": [
+   2,
+   10
+  ],
+  "style": "Rioja, depending on the grape",
+  "base": "vintage",
+  "name": "Abel Mendoza · Rioja",
+  "year": "?"
+ },
+ "9899000012": {
+  "shared": true,
+  "age": [
+   2,
+   10
+  ],
+  "style": "Rioja, depending on the grape",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9800000180": {
+  "age": [
+   4,
+   18
+  ],
+  "style": "Riesling",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9800003590": {
+  "age": [
+   0,
+   4
+  ],
+  "style": "Brut Champagne",
+  "base": "disgorgement",
+  "name": "Champagne Brut",
+  "year": "?"
+ },
+ "9800004890": {
+  "age": [
+   8,
+   30
+  ],
+  "style": "Barsac",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9800015740": {
+  "age": [
+   0,
+   5
+  ],
+  "style": "Champagne",
+  "base": "disgorgement",
+  "year": "?"
+ },
+ "9800019750": {
+  "age": [
+   9,
+   25
+  ],
+  "style": "Barolo",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9800024040": {
+  "age": [
+   1,
+   5
+  ],
+  "style": "Beaujolais Blanc",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9800025845": {
+  "age": [
+   1,
+   7
+  ],
+  "style": "Grüner Veltliner",
+  "base": "vintage",
+  "region": "Niederösterreich",
+  "country": "Austria",
+  "year": "?"
+ },
+ "9801000100": {
+  "age": [
+   0,
+   4
+  ],
+  "style": "young Portuguese table wine",
+  "base": "vintage",
+  "region": "Lisboa",
+  "country": "Portugal",
+  "name": "Porta 6",
+  "year": "?"
+ },
+ "9802001100": {
+  "age": [
+   4,
+   14
+  ],
+  "style": "structured Rioja",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9802002575": {
+  "age": [
+   0,
+   4
+  ],
+  "style": "Brut Champagne",
+  "base": "disgorgement",
+  "name": "Champagne Brut",
+  "year": "?"
+ },
+ "9802003345": {
+  "age": [
+   5,
+   14
+  ],
+  "style": "Ribera Reserva",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9803001705": {
+  "age": [
+   7,
+   20
+  ],
+  "style": "Côte-Rôtie",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9803003420": {
+  "age": [
+   0,
+   2
+  ],
+  "style": "Rioja rosé",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9806000560": {
+  "age": [
+   6,
+   18
+  ],
+  "style": "white Hermitage",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9806001650": {
+  "age": [
+   7,
+   20
+  ],
+  "style": "Cornas",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9807003160": {
+  "age": [
+   2,
+   12
+  ],
+  "style": "sweet Rhône wine",
+  "base": "vintage",
+  "region": "Rhône",
+  "country": "France",
+  "year": "?"
+ },
+ "9807005425": {
+  "age": [
+   2,
+   12
+  ],
+  "style": "sweet Rhône wine",
+  "base": "vintage",
+  "region": "Rhône",
+  "country": "France",
+  "year": "?"
+ },
+ "9809003190": {
+  "age": [
+   1,
+   8
+  ],
+  "style": "Cartagène",
+  "base": "vintage",
+  "region": "Languedoc",
+  "country": "France",
+  "year": "?"
+ },
+ "9810000010": {
+  "age": [
+   3,
+   12
+  ],
+  "style": "Alsace Pinot Gris",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9899000002": {
+  "age": [
+   2,
+   10
+  ],
+  "style": "Alsace white",
+  "base": "vintage",
+  "region": "Alsace",
+  "country": "France",
+  "year": "?"
+ },
+ "9899000007": {
+  "age": [
+   7,
+   22
+  ],
+  "style": "Margaux",
+  "base": "vintage",
+  "year": "?"
+ },
+ "9899000011": {
+  "age": [
+   1,
+   6
+  ],
+  "style": "white Rioja, if correctly identified",
+  "base": "vintage",
+  "name": "Rioja Blanco",
+  "kind": "White",
+  "year": "?"
+ }
+}</script><dialog id="label-dialog" aria-labelledby="label-title">
   <div class="label-dialog-heading"><h2 id="label-title"></h2><button id="label-close" type="button" autofocus>Close</button></div>
   <div id="photo-location"></div>
   <div id="label-closeup"></div>
@@ -5182,7 +6201,7 @@ let evidence=JSON.parse($('#private-evidence')?.textContent||'{}');
 let mode=['priority','all','check','drunk'].includes(location.hash.slice(1))?location.hash.slice(1):'seen';
 const sourceRows=id=>audit.items[id]?.records||[];
 const ownerCode={m:'mine',M:'mine',s:'shared',S:'shared',u:'unknown'};
-const surveyOwner={m:'Likely Dave’s',M:'Dave’s',s:'Likely shared',S:'Shared',u:'Check owner'};
+const surveyOwner={m:'Dave’s',M:'Dave’s',s:'Shared',S:'Shared',u:'Unassigned'};
 function stockState(w) {
   const n=edits[w.iWine]?.count;
   if(n!=null)return n===0?'drunk':'seen';
@@ -5197,10 +6216,11 @@ function livingQty(w){
 function stockLabel(w) {
   const id=w.iWine, state=stockState(w), n=edits[id]?.count;
   if(state==='drunk')return n===0||tastings(id).length?'Drunk · 0':'Drunk · presumed';
-  if(state==='check')return 'Check bottle';
+  if(state==='reference')return 'Earlier record';
+  if(state==='check')return 'Earlier record · possible match';
   if(n!=null)return n+' counted';
   const records=sourceRows(id);
-  return records.length?records.length+(audit.items[id]?.uncertain?' sightings · check repeat':' seen'):w.Quantity+' listed';
+  const amount=records.length||Number(w.Quantity);return audit.items[id]?.uncertain?'2 sightings':amount+(amount===1?' bottle':' bottles');
 }
 function unplaced(id){
   const keys=rackKeys(id);
@@ -5213,20 +6233,20 @@ function hint(x){
     const follows={'2-1100':'top','2-1700':'near top','2-2155':'near top','2-5830':'after Viña del Olivo','2-7130':'second last shown','2-7505':'last shown, near bottom'};
     return rackTitles[rack]+' · column '+c+(follows[x.key]?' · '+follows[x.key]:'');
   }
-  return x.area||(x.at?rackName(x.at)+' · original estimate':'');
+  return x.area||(x.at?rackName(x.at):'');
 }
 function infoFor(id) {
   const all=sourceRows(id), extras=unplaced(id);
-  const tags=extras.map(x=>hint(x)+' · '+surveyOwner[x.who]);
+  const tags=extras.map(x=>hint(x));
   const sources=all.map(x=>evidence[x.key]).filter(Boolean);
   const old=indexRows.get(id);
   if(!old)return '';
   const info=[];
   const guide=all.find(x=>x.guide&&rackData.slots[x.at]?.id===id&&rackData.slots[x.at].approx)?.guide;
-  if(guide)info.push(guide);
-  if(tags.length && stockState(old)!=='drunk')info.push([...new Set(tags)].join(' / '));
+  if(guide&&$('#private-evidence'))info.push(guide);
+  if(tags.length && rackKeys(id).length && stockState(old)!=='drunk')info.push([...new Set(tags)].join(' / '));
   if(sources.length)info.push(sources.map(s=>s.time).join(' / '));
-  if(sources[0]?.note)info.push(sources[0].note);
+  if(sources[0]?.note&&!guideFor(old).shared)info.push(sources[0].note);
   if(sources[0]?.moved)info.push('Moved · '+sources[0].moved);
   return info.map(t=>'<p class="survey-source">'+escapeHtml(t)+'</p>').join('');
 }
@@ -5310,19 +6330,7 @@ function drawRemainder(){
 }
 function slotCaption(key){
   const item=rackData.slots[key];
-  return (item?.approx?'≈ ':'')+rackName(key)+' · '+(item?.likely?'Likely ':'')+ownerNames[slotOwner(key)];
-}
-const drinkGroups=['Most at risk','Open next','Drinking well now','No hurry','Keep for later','Check the label'];
-function drinkEntry(w){
-  const entry=audit.order[w.iWine];
-  const saved=edits[w.iWine]?.manualWindow;
-  if(saved){
-    const status=windowStatus(effectiveWine(w));
-    return {name:w.Wine,g:status==='Hold'?4:status==='Past window'?0:status==='Drink now'?2:5,rank:0,
-      note:'Your window · '+[saved.start,saved.end].filter(Boolean).join(' – ')+(saved.note?' · '+saved.note:'')};
-  }
-  if(entry&&w.Vintage===entry.year)return entry;
-  return {name:w.Wine,g:5,rank:999,note:'Check the label and drinking window for this wine.'};
+  return rackName(key);
 }
 function drinkScope(w,owner){
   const keys=rackKeys(w.iWine),loose=unplaced(w.iWine);
@@ -5334,18 +6342,13 @@ function inMode(w,m=mode){
   const history=tastings(w.iWine);
   const recorded=history.some(t=>!owner||t.owner===owner);
   if(m==='drunk')return recorded || (!history.length && stockState(w)==='drunk' && drinkScope(w,owner));
-  if(m==='all')return recorded || drinkScope(w,owner);
+  if(m==='all')return recorded || drinkScope(w,owner) || (owner==='shared'&&linkedArchive.has(w.iWine));
   if(!drinkScope(w,owner))return false;
   if(m==='priority')return stockState(w)==='seen' && !/0\.0|cider|mulled wine/i.test(w.Wine);
   return stockState(w)===m;
 }
-function sortPriority(a,b){
-  const x=drinkEntry(a),y=drinkEntry(b);
-  return x.g-y.g || x.rank-y.rank || a.Wine.localeCompare(b.Wine);
-}
 function stockHeader(matching,displayed){
-  const amount=matching.reduce((s,w)=>s+livingQty(w),0);
-  $('#count').textContent=matching.length+' '+(matching.length===1?'wine':'wines')+(['seen','priority'].includes(mode)?' · '+amount+' counted or seen':'');
+  $('#count').textContent=matching.length+' '+(matching.length===1?'entry':'entries');
   for(const b of document.querySelectorAll('[data-mode]')){
     b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
     const label=b.dataset.label || b.textContent;
@@ -5353,26 +6356,15 @@ function stockHeader(matching,displayed){
     const total=displayed.filter(w=>inMode(w,b.dataset.mode)).length;
     b.replaceChildren(label,Object.assign(document.createElement('span'),{textContent:' '+total}));
   }
-  $('#survey-note').textContent={
-   seen:'27 Dec 2026 · Sightings can include repeats. ≈ marks a position inferred from order. A year with ? needs checking.',
-   priority:'December 2026 · Most at risk of losing fruit first. A wine can still be good past its window. ≈ marks a provisional position.',
-   check:'Possible matches or uncertain stock. Check the label, then save the actual count under Sources, notes & stock.',
-   drunk:'',
-   all:'All records, including previous vintages and wines presumed drunk. Stock checks override the survey.'
-  }[mode];
-  $('#order-tools').hidden=mode!=='priority';
   refreshJournal(matching,displayed);
-  if(mode==='priority'){
-    const counts=drinkGroups.map((_,g)=>matching.filter(w=>drinkEntry(w).g===g).length);
-    $('#order-jump').replaceChildren(new Option('Jump to…',''));
-    counts.forEach((n,g)=>{if(n)$('#order-jump').add(new Option(drinkGroups[g]+' · '+n,g));});
-    const checks=counts[5];
-    $('#count').textContent=(matching.length-checks)+' ranked · '+checks+' to check';
-  }
+  $('#survey-note').hidden=!['priority','all','check'].includes(mode)||cellarView==='racks'||cellarView==='map';
+  $('#survey-note').textContent=mode==='priority'?'Earliest end first. Tap confidence for sources or reasoning.':mode==='check'?'Older records that may match a bottle already listed. They are excluded from stock totals.':'Includes earlier records and wines already drunk.';
+  if(mode==='priority')windowBar(matching);
+  quickFilters();
 }
 $('#order-jump').onchange=e=>{
   const section=$('#drink-group-'+e.target.value);
-  if(section){setCellarView('wines');section.scrollIntoView({block:'start'});}
+  if(section)section.scrollIntoView({block:'start'});
   e.target.value='';
 };
 function findEvidence(w){
@@ -5403,57 +6395,29 @@ $('#album-file').addEventListener('change',async e=>{
 });
 $('.stock-tabs').addEventListener('click',e=>{
   const b=e.target.closest('[data-mode]');if(!b)return;
-  mode=b.dataset.mode;
+  mode=b.dataset.mode;$('#extra-modes').open=false;
   rackFocus='';rackSlot='';moving='';
   if(mode==='priority'||mode==='drunk')$('#filters-panel').open=false;
-  if(mode==='drunk'||(cellarView==='racks' && ['priority','check'].includes(mode)))setCellarView('wines');
+  if(cellarView!=='wines' && (mode!=='seen'||cellarView==='windows'))setCellarView('wines');
   if(cellarView==='wines')try{history.replaceState(null,'',location.href.split('#')[0]+(mode==='seen'?'':'#'+mode));}catch{}
   render();
 });
 
-function vintageLabel(w){
-  return w.Vintage==='1001'?'NV':w.Vintage==='?'?'Check year':w.Vintage;
-}
-function reviewLink(entry){
-  if(!entry.source || !safeUrl(entry.source[1]))return '';
-  return ' <a class="order-source" href="'+escapeHtml(entry.source[1])+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(entry.source[0])+' ↗</a>';
-}
-function drinkingList(matching,cards){
-  let last=-1;
-  return matching.map((w,i)=>{
-    const entry=drinkEntry(w),g=entry.g,id=w.iWine;
-    const heading=last===g?'':'<h2 class="drink-band band-'+g+'" id="drink-group-'+g+'">'+drinkGroups[g]+'</h2>'+
-      (g===5?'<p class="drink-explain">In the order I’d check them. Some could go straight to the top.</p>':'');
-    last=g;
-    const keys=rackKeys(id),scope=$('#owner').value;
-    const slots=keys.filter(k=>!scope||slotOwner(k)===scope);
-    const loose=unplaced(id).filter(r=>!scope||ownerCode[r.who]===scope);
-    const owner=slots.length?(rackData.slots[slots[0]].likely?'Likely ':'')+ownerNames[slotOwner(slots[0])]:surveyOwner[loose[0]?.who]||'Check owner';
-    const where=slots.map(k=>(rackData.slots[k].approx?'≈ ':'')+(k.startsWith('main:')?slotParts(k)[1]:rackName(k))).join(' · ');
-    const place=where?'<button class="drink-at" data-locate="'+id+'" data-place="'+slots[0]+'" aria-label="Show '+escapeHtml(where)+' on rack">'+escapeHtml(where)+' ↗</button>':
-      '<span class="drink-loose">'+escapeHtml(loose.length?hint(loose[0]):'Unplaced')+'</span>';
-    const tag=g===5?'?':i+1;
-    return heading+'<div class="drink-row band-'+g+'"><b class="drink-rank">'+tag+'</b><div class="drink-body">'+
-      '<div class="drink-heading"><div><span class="drink-year">'+escapeHtml(vintageLabel(w))+'</span> <span class="drink-owner">'+escapeHtml(owner)+'</span>'+
-      '<h3>'+escapeHtml(entry.name)+'</h3></div>'+place+'</div>'+
-      '<p>'+escapeHtml(entry.note)+reviewLink(entry)+'</p><details class="drink-details"><summary>Wine card</summary>'+cards[i]+'</details></div></div>';
-  }).join('');
-}
+function vintageLabel(w){return cleanVintage(w);}
 const sheet=$('#bottle-sheet');
 function showBottleSheet(key){
-  const item=rackData.slots[key],w=item&&rackWine(item.id),entry=w&&drinkEntry(w);
-  const title=w?escapeHtml(w.Wine):'Label unknown';
+  const item=rackData.slots[key],w=item&&rackWine(item.id);
+  const title=w?escapeHtml(neatName(w)):'Label unknown';
   const pos=w?slotCaption(key):rackName(key);
   let info='<div class="sheet-top"><b>'+escapeHtml(pos)+'</b><button type="button" data-sheet="close" aria-label="Close">×</button></div>';
-  info+='<div class="sheet-wine">'+(w&&labelFor(w)?labelMarkup(w):'')+'<div>';
-  if(w)info+='<div class="sheet-vintage">'+escapeHtml([vintageLabel(w),w.Type==='Unclassified'?'':w.Type,w.Region].filter(Boolean).join(' · '))+'</div>';
+  info+='<div class="sheet-wine">'+(w?labelMarkup(w):visualBottle(null))+'<div>';
+  if(w)info+='<div class="sheet-vintage">'+escapeHtml([vintageLabel(w),applyGuide(w).Type==='Unclassified'?'':applyGuide(w).Type,applyGuide(w).Region].filter(Boolean).join(' · '))+'</div>';
   info+='<h2 id="bottle-title">'+title+'</h2></div></div>';
   if(w){
     const wine=effectiveWine(w);
     if(stockState(w)!=='seen')info+='<p>'+escapeHtml(stockLabel(w))+' · Check this position.</p>';
     else if(audit.order[w.iWine] || edits[w.iWine]?.manualWindow){
-      const dates=wine.windowEnd?' · '+(wine.windowEstimate?'estimated ':'')+(wine.windowStart===wine.windowEnd?'':wine.windowStart?wine.windowStart+'–':'to ')+wine.windowEnd+(wine.openEnded?'+':''):'';
-      info+='<div class="sheet-note band-'+entry.g+'"><b>'+drinkGroups[entry.g]+dates+'</b><p>'+escapeHtml(entry.note)+reviewLink(entry)+'</p></div>';
+      info+='<div class="sheet-note">'+dateLabel(wine)+'</div>';
     }else info+='<p>'+escapeHtml(stockLabel(w))+'</p>';
     const other=rackKeys(item.id).filter(k=>k!==key);
     if(other.length)info+='<p class="meta">Also mapped at '+escapeHtml(other.map(k=>(rackData.slots[k].approx?'≈ ':'')+rackName(k)).join(' · '))+'</p>';
@@ -5529,7 +6493,7 @@ function refreshJournal(matching,displayed){
     if(url.href!==location.href)history.replaceState(null,'',url.href);
   }catch{}
   $('#journal-tools').hidden=mode!=='drunk'||cellarView!=='wines';
-  $('#q').placeholder=mode==='drunk'?'Search wines and tasting notes…':'Search wines, grapes, regions…';
+  $('#q').placeholder=mode==='drunk'?'Search wines and tasting notes…':'Search wines or slots…';
   $('#survey-note').hidden=mode==='drunk';
   if(mode!=='drunk')return;
   const entries=matching.reduce((sum,w)=>sum+visibleTastings(w.iWine).length,0);
@@ -5557,8 +6521,8 @@ function tastingList(wines,cards){
       html+='<div class="journal-older"><h3>Earlier records</h3><p>Wines missing from the survey are marked presumed drunk. Add a tasting when you recognise one.</p></div>';
     }
     const shot=labelFor(w);
-    html+='<section class="journal-row"><div class="journal-wine">'+(shot?labelMarkup(w):'')+'<div><div class="meta">'+escapeHtml(vintageLabel(w))+
-      (qty?' · '+qty+' left':notes.length?' · Finished':edits[id]?.count===0?' · Zero counted':' · Presumed drunk')+'</div><h3>'+escapeHtml(w.Wine)+'</h3></div></div>';
+    html+='<section class="journal-row"><div class="journal-wine">'+labelMarkup(w)+'<div><div class="meta">'+escapeHtml(vintageLabel(w))+
+      (qty?' · '+qty+' left':notes.length?' · Finished':edits[id]?.count===0?' · Zero counted':' · Presumed drunk')+'</div><h3>'+escapeHtml(neatName(w))+'</h3></div></div>';
     for(const t of notes){
       const date=t.date?new Date(t.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Date unknown';
       html+='<div class="journal-entry"><div class="entry-by">'+date+' · '+tastingOwners[t.owner]+(t.slot?' · '+rackName(t.slot):'')+'</div>'+
@@ -5725,6 +6689,479 @@ $('#load-file').onchange=e=>{
   const f=e.target.files[0];e.target.value='';if(f)restoreFile(f);
 };
 
+const cellarGuide=JSON.parse($('#maturity-data').textContent);
+const guideFor=w=>cellarGuide[w.iWine]?.year===w.Vintage?cellarGuide[w.iWine]:{};
+const linkedArchive=new Set(['3915182','3925542','2580951']);
+for(const [id,g] of Object.entries(cellarGuide)){
+  if(g.shared)for(const slot of sourceRows(id))slot.who='S';
+}
+for(const id of linkedArchive)audit.items[id].state='reference';
+function applyGuide(w){
+  const g=guideFor(w),past=g.prior&&indexRows.get(g.prior);
+  const region=g.region||({'La Rioja':'Rioja','Mosel Saar Ruwer':'Mosel','Languedoc Roussillon':'Languedoc'}[w.Region]||w.Region);
+  const current={...w,Region:region,Country:g.country||w.Country};
+  if(g.sweet){current.Category='Sweet/Dessert';current.Type='White - Sweet/Dessert';}
+  if(g.kind){current.Color=g.kind;current.Type=g.kind;}
+  if(current.Type==='White - Off-dry')current.Category='Off-dry';
+  if(!g.start&&!g.vintage)return current;
+  const assumption=g.vintage?'Assuming '+g.vintage+' from the earlier cellar record. The vintage on this bottle is unconfirmed. ':'';
+  const note=assumption+(g.why||past?.windowBasis||'An estimate based on the previous cellar entry.');
+  const sources=g.ref?[{title:g.ref[0],url:g.ref[1],note,accessedDate:'2026-12-27'}]:(past?.sources||[]);
+  return {...current,windowStart:g.start||past?.windowStart,windowEnd:g.end||past?.windowEnd,windowEstimate:true,
+    evidenceLevel:g.vintage||past?'related':g.ref?'wine':'style',evidenceKind:g.vintage?'Possible vintage match':g.ref?'Published guide, dates interpreted':'Style estimate',
+    windowBasis:note,windowCaveat:'Assumes good storage. The dates are a guide to flavour.',currentGuidance:'',sources};
+}
+const neatName=w=>guideFor(w).name||w.Wine;
+function cleanVintage(w){
+  if(w.Vintage==='1001')return 'NV';
+  if(w.Vintage==='?')return guideFor(w).vintage?'Possibly '+guideFor(w).vintage:'Year unknown';
+  return w.Vintage;
+}
+function stage(w){
+  const now=new Date().getFullYear();
+  if(w.windowStart>now)return 'Hold';
+  if(!w.windowEnd)return w.windowStart?'In window':'Undated';
+  if(w.windowEnd<now)return w.openEnded?'Reassess':'Past peak?';
+  return w.windowEnd<=now+2&&!w.openEnded?'Drink soon':'In window';
+}
+const states=['Past peak?','Drink soon','In window','Hold','Reassess','Undated'];
+function windowFacts(w){
+  const g=guideFor(w),personal=edits[w.iWine]?.manualWindow;
+  const a=w.windowStart,b=w.windowEnd,body=a&&b?(a===b?String(a):a+'–'+b):a?'From '+a:b?'By '+b:g.age?g.age[0]+'–'+g.age[1]+' yrs from '+g.base:'No date';
+  const dates=body+(b&&w.openEnded?'+':'');
+  const tentative=g.vintage||String(w.Vintage).includes('?')||g.age||g.unverifiedStyle||!b;
+  const level=personal?'Your dates':tentative&&!g.age&&!a&&!b?'Unrated':tentative?'Low':!w.windowEstimate&&w.evidenceLevel==='wine'?'High':w.evidenceLevel==='wine'||w.evidenceLevel==='producer'?'Medium':'Low';
+  const source=w.sources?.find(x=>safeUrl(x.url));
+  const url=personal?safeUrl(personal.url):safeUrl(g.ref?.[1]||source?.url);
+  const label=personal?'Personal source':g.ref?.[0]||source?.title||'Reference';
+  const basis=personal?personal.note||'Your own drinking window.':
+    g.age?'A broad guide for '+g.style+'. Without a year, this bottle has no place in the calendar ranking.':
+    !a&&!b?'The label does not give enough information for a useful estimate.':
+    w.reviewUpdate?(w.iWine==='2031815'?'Wine Spectator gives the end year. The start is estimated from the vintage.':w.iWine==='2493750'?'The Wine Society gives a window from now to 2033. The start shown is the year of review.':'Decanter’s panel recommended 2016 for this vintage. The condition of an individual bottle can vary.'):(w.windowBasis||basisLabel(w));
+  return {dates,level,basis,url,label,status:stage(w),est:!personal&&(w.windowEstimate||g.age),conditional:!personal&&g.vintage};
+}
+function reason(w){
+  const f=windowFacts(w);
+  const explanation=f.level==='High'?'A published window for this wine and vintage.':f.level==='Medium'?'The dates interpret a review or producer guidance.':f.level==='Low'?'A broad estimate based on style or a possible match.':'';
+  const ref=f.url?' <a href="'+escapeHtml(f.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(f.label)+' ↗</a>':'';
+  return '<details class="date-reason"><summary>'+escapeHtml(['Your dates','Unrated'].includes(f.level)?f.level:f.level+' confidence')+
+    (f.est?' · Estimate':'')+'</summary><p>'+escapeHtml(f.basis)+ref+'</p>'+(explanation?'<p class="meta">'+explanation+' Confidence refers to the evidence, not the condition of this bottle.</p>':'')+'</details>';
+}
+function dateLabel(w){
+  const f=windowFacts(w);
+  return '<div class="wine-dates phase-'+states.indexOf(f.status)+'"><b>'+escapeHtml(f.dates)+'</b><span>'+f.status+'</span></div>'+reason(w);
+}
+function chronological(a,b){
+  return (a.windowEnd||9999)-(b.windowEnd||9999)||(a.windowStart||9999)-(b.windowStart||9999)||a.Wine.localeCompare(b.Wine);
+}
+function windowsList(matching,cards){
+  let last=-1;
+  return matching.map((w,i)=>{
+    const id=w.iWine,f=windowFacts(w),g=guideFor(w),row=audit.order[w.iWine],hasEnd=!!w.windowEnd;
+    const segment=hasEnd?(w.windowEnd<new Date().getFullYear()?0:w.windowEnd<=new Date().getFullYear()+2?1:2):3;
+    const heading=segment===last?'':'<h2 class="drink-band band-'+segment+'" id="drink-group-'+segment+'">'+windowBands[segment]+'</h2>';
+    last=segment;
+    const keys=rackKeys(id).filter(k=>ownerMatches(k));
+    const at=keys.length?'<button type="button" class="drink-at" data-locate="'+id+'" data-place="'+keys[0]+'">'+keys.map(k=>k.startsWith('main:')?slotParts(k)[1]:rackName(k)).join(' · ')+' ↗</button>':'';
+    const year=cleanVintage(w);
+    const name=g.name||row?.name||w.Wine;
+    const note=g.vintage?'Year inferred from the earlier list.':'';
+    return heading+'<div class="drink-row band-'+segment+'"><b class="drink-rank">'+(hasEnd?i+1:'–')+'</b>'+labelMarkup(w)+'<div class="drink-body"><div class="drink-heading"><div><span class="drink-year">'+escapeHtml(year)+'</span> <span class="drink-owner">'+escapeHtml(w.Region)+'</span><h3>'+escapeHtml(name)+'</h3></div>'+at+'</div>'+dateLabel(w)+(note&&note.length<130&&g.vintage?'<p class="meta">'+escapeHtml(note)+'</p>':'')+'<details class="drink-details"><summary>Wine card</summary>'+cards[i]+'</details></div></div>';
+  }).join('');
+}
+const windowBands=['Past the window','Ending soon','Later windows','No confirmed dates'];
+function windowBar(matching){
+  const n=new Date().getFullYear();
+  const groups=matching.map(w=>!w.windowEnd?3:w.windowEnd<n?0:w.windowEnd<=n+2?1:2);
+  const jump=$('#order-jump');
+  jump.replaceChildren(new Option('Jump to…',''));
+  windowBands.forEach((l,i)=>{const count=groups.filter(g=>g===i).length;if(count)jump.add(new Option(l+' · '+count,i));});
+  const left=groups.filter(g=>g===3).length;
+  $('#count').textContent=(matching.length-left)+' dated · '+left+' undated';
+}
+function styleOf(w){
+  if(w.Type==='Sparkling')return 'Sparkling';
+  if(w.Category==='Sweet/Dessert'||w.Type==='Port')return 'Sweet';
+  if(w.Type==='Rosé')return 'Rosé';
+  if(w.Color==='White'||w.Color==='Red')return w.Color;
+  return 'Other';
+}
+function extraMatch(w){
+  return (!wineStyle||wineStyle===styleOf(w).toLowerCase().replace('é','e'))&&(!$('#country').value||w.Country===$('#country').value)&&(!$('#vintage').value||w.Vintage===$('#vintage').value)&&(!$('#confidence').value||windowFacts(w).level===$('#confidence').value);
+}
+let wineStyle='';
+function quickFilters(){
+  for(const b of document.querySelectorAll('[data-style]'))b.setAttribute('aria-pressed',String(wineStyle===b.dataset.style));
+  $('#pick-region').textContent=($('#region').value||'Region')+' ▾';
+  const active=['sweet','type','region','drink','basis','country','vintage','confidence'].filter(k=>$('#'+k).value);
+  $('#filters-panel summary').textContent=active.length?'Filters · '+active.length:'Filters';
+  $('#filter-clear').hidden=!active.length&&!wineStyle;
+  $('#regions-reset').hidden=!$('#region').value;
+  const win=mode==='priority'&&['windows','wines'].includes(cellarView);
+  $('#view-windows').setAttribute('aria-pressed',String(win));
+  $('#view-wines').setAttribute('aria-pressed',String(cellarView==='wines'&&!win));
+  $('#order-tools').hidden=!win;
+  $('#window-chart').setAttribute('aria-pressed',String(cellarView==='windows'));
+  $('#window-list').setAttribute('aria-pressed',String(cellarView==='wines'));
+  $('#order-jump').hidden=cellarView==='windows';
+  $('#more-title').textContent=mode==='check'?'Review':mode==='all'?'Index':'More';
+}
+function clearExtra(){wineStyle='';for(const key of ['country','vintage','confidence'])$('#'+key).value='';}
+function filterChanged(){rackFocus='';rackSlot='';render();}
+$('#wine-styles').addEventListener('click',e=>{
+  const b=e.target.closest('[data-style]');
+  if(b){wineStyle=b.dataset.style;$('#type').value='';$('#sweet').value='';filterChanged();}
+});
+$('#region-pop').onchange=e=>{$('#region').value=e.target.value;$('#regions').close();filterChanged();};
+$('#pick-region').onclick=()=>{
+  const wines=rows.map(effectiveWine).filter(w=>inMode(w)&&extraMatch(w));
+  const groups=new Map();
+  for(const w of wines)if(w.Region)groups.set(w.Region,(groups.get(w.Region)||0)+1);
+  const select=$('#region-pop');select.replaceChildren(new Option('All regions',''));
+  for(const [name,count] of [...groups].sort(([a],[b])=>a.localeCompare(b)))select.add(new Option(name+' · '+count,name));
+  select.value=$('#region').value;$('#regions').showModal();
+};
+$('#regions-reset').onclick=()=>{$('#region').value='';$('#regions').close();filterChanged();};
+$('#region-close').onclick=()=>$('#regions').close();
+$('#filter-clear').onclick=()=>{$('#clear-filters').click();$('#filters-panel').open=false;};
+for(const id of ['country','vintage','confidence'])$('#'+id).onchange=filterChanged;
+$('#window-chart').onclick=()=>{setCellarView('windows');quickFilters();};
+$('#window-list').onclick=()=>{setCellarView('wines');quickFilters();};
+document.addEventListener('click',e=>{if(!e.target.closest('#extra-modes'))$('#extra-modes').open=false;});
+
+// Approximate region centres in longitude, latitude. Labels sit away from dense clusters.
+// The outline data is the same Natural Earth collection used by the producer map.
+const regionsAtlas={
+ 'Bordeaux':[-.55,44.87,-4,44.6],'Burgundy':[4.81,47.02,3.1,48.15],'Loire Valley':[.6,47.35,-4.1,47.9],
+ 'Rioja':[-2.55,42.48,-5.15,42.0],'Rhône':[4.83,44.69,3.2,45.2],'Piedmont':[7.99,44.64,9.1,43.82],
+ 'Castilla y León':[-4.9,41.57,-6.4,40.65],'Mosel':[6.96,49.94,4,50.8],'Rheingau':[8.04,50.02,10.5,50.9],
+ 'Beaujolais':[4.65,46.13,1.35,46.35],'Languedoc':[3.47,43.53,2.1,42.3],'Alsace':[7.32,48.14,10.1,48.45],
+ 'Champagne':[3.94,49.04,.91,49.4],'Jura':[5.72,46.81,7.43,47.4],'Tuscany':[11.24,43.48,13.53,42.75],
+ 'Niederösterreich':[15.6,48.36,15.07,49.6],'Lisboa':[-9.05,39.2,-8.1,38.1],'Douro':[-7.69,41.16,-9.2,42.35],
+ 'Prosecco':[12.18,45.84,14.36,46.1],'Navarra':[-1.65,42.48,-.58,41.36]
+};
+let areaTab=true,areaChosen='',areaPath='';
+const projectArea=(x,y)=>[Math.round((x+11.4)*23.6),Math.round((52.3-y)*33.8)];
+function outlinesHTML(){
+  if(areaPath)return areaPath;
+  for(const f of wineryData.outlines.features){
+    const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+    for(const poly of polys)areaPath+='<path d="'+poly.map(r=>'M'+r.map(pt=>projectArea(...pt).join(',')).join('L')+'Z').join('')+'"/>';
+  }
+  return areaPath;
+}
+function fillAreas(wines){
+  const count=new Map();
+  for(const w of wines)if(w.Region)count.set(w.Region,1+(count.get(w.Region)||0));
+  const regions=[...count].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  if(!count.has(areaChosen))areaChosen='';
+  const europe=regions.filter(([n])=>regionsAtlas[n]);
+  const pins=europe.map(([name,n])=>{
+    const [lng,lat,lx,ly]=regionsAtlas[name],[x,y]=projectArea(lng,lat),[cx,cy]=projectArea(lx,ly);
+    const active=areaChosen===name,show=active||name==='Burgundy'||n>=3||europe.length<10;
+    const label=name==='Castilla y León'?'Castilla y León':name==='Niederösterreich'?'Lower Austria':name;
+    return '<g data-area="'+escapeHtml(name)+'" tabindex="0" role="button" aria-pressed="'+active+'" aria-label="'+escapeHtml(name)+' · '+n+'"><title>'+escapeHtml(name)+' · '+n+'</title>'+
+      (show?'<line x1="'+x+'" x2="'+cx+'" y1="'+y+'" y2="'+cy+'"/><text x="'+cx+'" y="'+(cy+5)+'">'+escapeHtml(label)+'</text>':'')+
+      '<circle class="area-hit" cx="'+x+'" cy="'+y+'" r="19"/><circle class="area-point" cx="'+x+'" cy="'+y+'" r="'+(active?12:n>6?9:6)+'"/></g>';
+  }).join('');
+  $('#area-drawing').innerHTML='<svg viewBox="0 0 675 507" aria-label="Wine regions of Europe"><g class="area-land">'+outlinesHTML()+'</g>'+pins+'</svg>';
+  const located=wines.filter(w=>w.Region).length;
+  $('#area-summary').textContent=regions.length+' regions · '+located+' wines'+(wines.length-located?' · '+(wines.length-located)+' without a region':'');
+  $('#area-grid').innerHTML=regions.map(([name,n])=>'<button data-area="'+escapeHtml(name)+'" aria-pressed="'+(areaChosen===name)+'">'+escapeHtml(name)+' <b>'+n+'</b></button>').join('');
+  const matches=wines.filter(w=>w.Region===areaChosen);
+  $('#area-results').hidden=!areaChosen;
+  $('#area-results').innerHTML=areaChosen?'<div><h3>'+escapeHtml(areaChosen)+'</h3><button id="area-clear" aria-label="Clear selected region">×</button></div>'+
+    '<button id="area-view">View '+matches.length+' '+(matches.length===1?'wine':'wines')+' →</button>'+
+    matches.slice(0,4).map(w=>'<button class="area-wine" data-map-wine="'+w.iWine+'">'+escapeHtml(wineTitle(w))+'</button>').join(''):'';
+}
+function setMapTab(regions){
+  areaTab=regions;
+  $('#area-body').hidden=!areaTab;$('#producer-body').hidden=areaTab;
+  $('#map-regions').setAttribute('aria-pressed',String(areaTab));$('#map-producers').setAttribute('aria-pressed',String(!areaTab));
+  if(areaTab)fillAreas(wineryMatching);
+  else if(cellarView==='map'){ensureWineryMap();wineryMap.invalidateSize();mapFitNeeded=true;updateWineryMarkers();}
+}
+$('#map-regions').onclick=()=>setMapTab(true);
+$('#map-producers').onclick=()=>setMapTab(false);
+function areaClick(ev){
+  const btn=ev.target.closest('[data-area]');
+  if(btn){
+    areaChosen=btn.dataset.area;fillAreas(wineryMatching);
+    $('#area-results').scrollIntoView({block:'nearest'});
+    if(ev.type==='keydown')$('#area-view').focus();
+  }
+  if(ev.target.closest('#area-clear')){areaChosen='';fillAreas(wineryMatching);}
+  if(ev.target.closest('#area-view')){
+    $('#region').value=areaChosen;setCellarView('wines');render();$('#wine-styles').scrollIntoView({block:'start'});
+  }
+  const link=ev.target.closest('[data-map-wine]');if(link)jumpToWine(link.dataset.mapWine);
+}
+$('#area-body').addEventListener('click',areaClick);
+$('#area-drawing').addEventListener('keydown',ev=>{if(['Enter',' '].includes(ev.key)){ev.preventDefault();areaClick(ev);}});
+
+// Drawn bottles for wines without a photograph.
+// Public: visualBottle(wine) returns one <span class="vb">; visualStyle(wine)
+// returns red | white | rose | sweet | sparkling | other.
+// Tables live inside functions so concatenation order cannot matter. The only
+// project function used is escapeHtml.
+
+function visualKit(){
+  if(visualKit.cache)return visualKit.cache;
+  // Every shape shares a 120-wide drawing with its centre at x=60 and base at y=392.
+  const stillFoil='M43 10Q43 6 47 6L73 6Q77 6 77 10L77 17Q77 19.5 75.5 20.5L77.4 84Q60 88 42.6 84L44.5 20.5Q43 19.5 43 17Z';
+  return visualKit.cache={
+    shapes:{
+      bordeaux:{
+        glass:'M44 16L43 92C43 126 10 110 10 152L10 380Q10 392 22 392L98 392Q110 392 110 380L110 152C110 110 77 126 77 92L76 16Z',
+        shine:'M19 372L19 156C19 134 29 128 38 120C42 116 46 110 47 100L51 100C50 114 46 121 40 127C32 134 29 140 29 158L29 372Q24 378 19 372Z',
+        rim:'M86 122C96 130 103 138 103 160L103 366',
+        base:'M24 385.5Q60 390 96 385.5',
+        foil:stillFoil,lip:'M44 20Q60 23 76 20',band:'M43.2 77Q60 81 76.8 77',
+        label:{x:15,y:194,w:90,h:146}
+      },
+      burgundy:{
+        glass:'M44 16L43 78C43 132 8 142 8 218L8 378Q8 392 22 392L98 392Q112 392 112 378L112 218C112 142 77 132 77 78L76 16Z',
+        shine:'M17 370L17 222C17 178 28 156 38 136C43 126 47 112 47 98L51.5 98C51.5 116 48 130 43 140C34 158 27 182 27 222L27 370Q22 376 17 370Z',
+        rim:'M84 138C96 162 105 182 105 222L105 366',
+        base:'M23 385.5Q60 390 97 385.5',
+        foil:stillFoil,lip:'M44 20Q60 23 76 20',band:'M43.2 77Q60 81 76.8 77',
+        label:{x:13,y:228,w:94,h:126}
+      },
+      flute:{
+        glass:'M46 16L45 40C44 130 21 168 21 250L21 380Q21 392 33 392L87 392Q99 392 99 380L99 250C99 168 76 130 75 40L74 16Z',
+        shine:'M29 372L29 252C29 204 37 172 43 148C47 130 49 112 49.5 96L53 96C53 116 50 134 47 150C41 178 37 206 37 252L37 372Q33 377 29 372Z',
+        rim:'M80 150C88 180 93 206 93 252L93 368',
+        base:'M34 385.5Q60 389.5 86 385.5',
+        foil:'M45 10Q45 6 49 6L71 6Q75 6 75 10L75 17Q75 19.5 74 20.5L75.4 42Q76.4 66 77.8 84Q60 88 42.2 84Q43.6 66 44.6 42L46 20.5Q45 19.5 45 17Z',
+        lip:'M45.8 20Q60 23 74.2 20',band:'M43 77Q60 81 77 77',
+        label:{x:24,y:252,w:72,h:112}
+      },
+      champagne:{
+        glass:'M42 20L41 82C41 138 6 146 6 222L6 376Q6 392 22 392L98 392Q114 392 114 376L114 222C114 146 79 138 79 82L78 20Z',
+        shine:'M15 368L15 226C15 184 25 164 36 142L42 145C32 166 26 188 26 226L26 368Q20 375 15 368Z',
+        rim:'M86 144C98 168 107 186 107 226L107 364',
+        base:'M24 385.5Q60 390 96 385.5',
+        foil:'M43 12Q43 5 51 5L69 5Q77 5 77 12L77 20Q79 22 79 26L79 33Q79 36 77.5 37L79.6 82C79.6 104 84 118 91 130Q76 124 60 138Q44 124 29 130C36 118 40.4 104 40.4 82L42.5 37Q41 36 41 33L41 26Q41 22 43 20Z',
+        lip:'M43.4 20Q60 23 76.6 20M41.8 36Q60 40 78.2 36',
+        band:'M86.5 124Q74 119 60 132Q46 119 33.5 124M51.5 86A8.5 8.5 0 1 0 68.5 86A8.5 8.5 0 1 0 51.5 86',
+        wide:true,
+        label:{x:11,y:234,w:98,h:122}
+      }
+    },
+    glass:{
+      red:{edge:'#000',shine:.86,stops:[[0,'#0d0808'],[.1,'#331a1d'],[.24,'#1c1011'],[.52,'#120b0b'],[.8,'#1d1112'],[.93,'#43202a'],[1,'#0f0909']]},
+      claret:{edge:'#000',shine:.86,stops:[[0,'#080d09'],[.1,'#213023'],[.24,'#131b14'],[.52,'#0d130e'],[.8,'#151e16'],[.93,'#2b4030'],[1,'#0a100b']]},
+      white:{edge:'#2f2c08',shine:1,level:true,stops:[[0,'#55531f'],[.13,'#98934a'],[.32,'#cfc678'],[.52,'#c0b665'],[.74,'#aca253'],[.9,'#8b853f'],[1,'#4c4a1b']]},
+      rose:{edge:'#7c3527',shine:1,level:true,stops:[[0,'#b4695a'],[.14,'#e29c88'],[.34,'#f6c5b1'],[.55,'#efb39e'],[.86,'#d98f7b'],[1,'#a55e50']]},
+      sweet:{edge:'#4d2405',shine:1,level:true,stops:[[0,'#7a420f'],[.14,'#c27a1e'],[.34,'#efb751'],[.55,'#e0a03a'],[.86,'#b86f19'],[1,'#6e3a0c']]},
+      sparkling:{edge:'#020803',shine:.92,stops:[[0,'#0d170f'],[.12,'#33502f'],[.3,'#243d27'],[.55,'#192c1c'],[.88,'#3a5b3f'],[1,'#0e1810']]},
+      other:{edge:'#0c0e13',shine:.9,stops:[[0,'#23262e'],[.14,'#5a6070'],[.35,'#474c5a'],[.6,'#3a3f4b'],[.88,'#626878'],[1,'#22252d']]}
+    },
+    // Capsule colour, then its tear-band.
+    foils:{
+      red:[['#7a2438','#e0bd7c'],['#211a1b','#c79a55'],['#a77a3d','#5a2a1c'],['#4d1723','#d9b56c'],['#8c3b22','#ecca8e']],
+      white:[['#c6a155','#7a5a26'],['#e6dcc4','#a8843f'],['#838a55','#e3cd90'],['#2f4a43','#d9b56c']],
+      rose:[['#d59a86','#fff0df'],['#eee0d0','#c07a66'],['#c6a155','#7a4a36']],
+      sweet:[['#c6a155','#70461a'],['#8f5d20','#f1d28d'],['#231b16','#d9a94f']],
+      sparkling:[['#cba95f','#7f6128'],['#b3914a','#fbe9b8'],['#2b322b','#d9b56c']],
+      other:[['#5c6172','#c3c8d4'],['#878c99','#3f4451']]
+    },
+    // Label paper, ink and accent.
+    papers:{
+      red:[['#f6eedc','#2c2020','#8a2f41'],['#fcf8ef','#26211f','#a9793a'],['#eaddc2','#3a2420','#742c40'],['#2b161c','#eed6a5','#c79a55']],
+      white:[['#fcf8eb','#2b2c20','#6d7a3c'],['#f4ebd4','#2f2a1c','#a8772e'],['#fefcf5','#23333a','#3f6a73'],['#22352c','#eedcab','#c9a254']],
+      rose:[['#fff7ef','#4a2a2a','#c26a5e'],['#fbeee2','#3c2424','#a8772e']],
+      sweet:[['#fcf4de','#3a2a14','#a8772e'],['#f6ebd2','#33240f','#7a4a1d'],['#2a1d12','#f1d391','#cf9b45']],
+      sparkling:[['#f9f3e2','#26221a','#a8813a'],['#20241f','#eed9a2','#c79f50']],
+      other:[['#edeae2','#3a3c42','#6b7080']]
+    }
+  };
+}
+
+function visualFold(value){
+  return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+}
+
+function visualStyle(wine){
+  const type=visualFold(wine?.Type), category=visualFold(wine?.Category), color=visualFold(wine?.Color)||type;
+  if(/sparkling|champagne/.test(type+' '+category))return 'sparkling';
+  if(/^sweet/.test(category)||/sweet|dessert/.test(type))return 'sweet';
+  if(/\brose\b/.test(color+' '+type))return 'rose';
+  if(/\bred\b/.test(color))return 'red';
+  if(/\bwhite\b/.test(color))return 'white';
+  return 'other';
+}
+
+function visualShape(wine,style){
+  if(style==='sparkling')return 'champagne';
+  const words=visualFold([wine.Varietal,wine.Region,wine.Appellation,wine.Wine].filter(Boolean).join(' '));
+  if(style!=='red'&&/riesling|gewurz|alsace|mosel|s[iy]lvaner|rheingau|rheinhessen|pfalz|\bnahe\b/.test(words))return 'flute';
+  if(/bordeaux|medoc|margaux|pauillac|sauternes|cabernet|merlot|rioja|tempranillo|sangiovese/.test(words))return 'bordeaux';
+  if(/burgund|bourgogne|beaujolais|gamay|pinot|chardonnay|chablis|rhone|syrah|shiraz|grenache|viognier|nebbiolo|barolo|barbaresco/.test(words))return 'burgundy';
+  return 'bordeaux';
+}
+
+// The same producer always receives the same capsule, paper and crest.
+function visualSeed(text){
+  let hash=2166136261;
+  for(let i=0;i<text.length;i++)hash=Math.imul(hash^text.charCodeAt(i),16777619);
+  return hash>>>0;
+}
+
+function visualWords(wine){
+  const clean=value=>{
+    const text=String(value??'').replace(/\s+/g,' ').trim();
+    return /^(unknown|unclassified|n\/a|\?)$/i.test(text)?'':text;
+  };
+  const name=clean(wine.Wine), maker=clean(wine.Producer), year=clean(wine.Vintage);
+  let title=name||maker||'?', producer=name?maker:'';
+  const after=name.slice(maker.length);
+  if(maker&&name.toLowerCase().startsWith(maker.toLowerCase())&&!/^[\p{L}\d]/u.test(after)){
+    const rest=after.replace(/^[\s,·–-]+/,'');
+    // An estate wine carries the estate name itself as the main line.
+    if(rest)title=rest;else producer='';
+  }
+  const place=[wine.Appellation,wine.Region,wine.Country].map(clean).find(text=>text&&!visualFold(title).includes(visualFold(text)))||'';
+  // A doubtful year is left off the drawn label; the wine text still shows it.
+  return {title,producer,place,maker,vintage:year==='1001'?'NV':/^\d{4}$/.test(year)?year:''};
+}
+
+// Deliberately generous serif widths, so labels fit without measuring the DOM.
+function visualMeasure(text,size,spacing=0){
+  let units=0;
+  for(const letter of text)units+=letter===' '?.28:/[ilj.,'’:;|!]/.test(letter)?.32:/[ftrI()-]/.test(letter)?.42:/[mwMW&]/.test(letter)?.95:/\p{Lu}/u.test(letter)?.75:.57;
+  return units*size+text.length*spacing;
+}
+
+function visualWrap(text,size,width,spacing=0){
+  const lines=[];
+  for(const word of text.split(' ')){
+    const joined=lines.length?lines[lines.length-1]+' '+word:'';
+    if(joined&&visualMeasure(joined,size,spacing)<=width)lines[lines.length-1]=joined;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+function visualCrest(kind,accent,initial){
+  const marks=[
+    '<circle r="2.6"/><path d="M0-4.6V-8M0 4.6V8M4.6 0H8M-4.6 0H-8M3.3-3.3L5.7-5.7M-3.3-3.3L-5.7-5.7M3.3 3.3L5.7 5.7M-3.3 3.3L-5.7 5.7"/>',
+    '<path d="M0-7L5 0L0 7L-5 0ZM0-3.4L2.4 0L0 3.4L-2.4 0ZM-15 0H-7.5M7.5 0H15"/>',
+    '<path d="M-12 5Q-6-5 0 2Q6-6 12 5M-8 7.6H8"/><circle cx="1" cy="-5" r="2"/>',
+    '<path d="M-2 7.5C-9 5-10-3-6-7.5M2 7.5C9 5 10-3 6-7.5M-8.6 1L-11.6 0M-8.6-2.6L-11.2-4.6M-7 4.4L-10 5.2M8.6 1L11.6 0M8.6-2.6L11.2-4.6M7 4.4L10 5.2"/>'
+  ];
+  const drawing=kind===4&&initial
+    ?`<circle r="8.2"/><circle r="6.8" stroke-width=".5"/><text y="3.4" font-size="9.6" fill="${accent}" stroke="none">${escapeHtml(initial)}</text>`
+    :marks[kind%4];
+  return {height:17,draw:top=>`<g transform="translate(60 ${(top+8.5).toFixed(1)})" fill="none" stroke="${accent}" stroke-width=".9" stroke-linecap="round">${drawing}</g>`};
+}
+
+function visualLabelPath(x,y,w,h){
+  return `M${x} ${y}Q60 ${y+3} ${x+w} ${y}V${y+h}Q60 ${y+h+4} ${x} ${y+h}Z`;
+}
+
+function visualLabel(words,box,[paper,ink,accent],seed){
+  const {x,y,w,h}=box, width=w-12;
+  const line=(text,size,spacing,color)=>({height:size*1.14,draw:top=>{
+    const squeeze=visualMeasure(text,size,spacing)>width?` textLength="${width}" lengthAdjust="spacingAndGlyphs"`:'';
+    return `<text x="60" y="${(top+size*.86).toFixed(1)}" font-size="${size}" fill="${color}"${spacing?` letter-spacing="${spacing}"`:''}${squeeze}>${escapeHtml(text)}</text>`;
+  }});
+  const capitals=(text,sizes,limit,spacing,color)=>{
+    if(!text)return [];
+    const upper=text.toUpperCase();
+    let size=sizes[sizes.length-1];
+    for(const candidate of sizes){
+      const lines=visualWrap(upper,candidate,width,spacing);
+      if(lines.length<=limit&&lines.every(item=>visualMeasure(item,candidate,spacing)<=width)){size=candidate;break;}
+    }
+    const lines=visualWrap(upper,size,width,spacing), shown=lines.slice(0,limit);
+    if(lines.length>limit)shown[limit-1]+='…';
+    return shown.map(item=>line(item,size,spacing,color));
+  };
+  const producer=capitals(words.producer,[8.4,7.6,6.8,6],2,.7,accent);
+  const place=capitals(words.place,[6.8,6.2,5.6],1,.8,ink);
+  const year=words.vintage&&line(words.vintage,19,1,ink);
+  const vintage=year?[{height:year.height,draw:top=>{
+    const middle=(top+12).toFixed(1);
+    return year.draw(top)+(w>=88?`<path d="M${x+8} ${middle}H${x+15}M${x+w-15} ${middle}H${x+w-8}" stroke="${accent}" stroke-width=".9"/>`:'');
+  }}]:[];
+  const initial=words.maker.replace(/^(ch[aâ]teau|domaine|famiglia|tenuta|cantina|weingut|bodegas?|maison|the|[a-z]\.)\s+/i,'').charAt(0).toUpperCase();
+  const crest=visualCrest((seed>>>9)%5,accent,initial);
+  const arrange=(lines,size,mark)=>{
+    const groups=[mark?[mark]:[],producer,lines.map(text=>line(text,size,0,ink)),vintage,place].filter(group=>group.length);
+    const used=groups.flat().reduce((sum,item)=>sum+item.height,0), free=h-18-used;
+    return {groups,used,gap:groups.length>1?free/(groups.length-1):free};
+  };
+  // Prefer a larger wine name over keeping the crest.
+  let plan=null;
+  for(const size of [20,17,15,13.5,12,10.5,9.5,8.5,7.5]){
+    const lines=visualWrap(words.title,size,width);
+    if(lines.length>(size>10?3:4)||lines.some(text=>visualMeasure(text,size)>width))continue;
+    plan=[crest,null].map(mark=>arrange(lines,size,mark)).find(option=>option.gap>=4)||null;
+    if(plan)break;
+  }
+  if(!plan){
+    const lines=visualWrap(words.title,8,width), shown=lines.slice(0,3);
+    if(lines.length>3)shown[2]+='…';
+    plan=arrange(shown,8,null);
+  }
+  const gap=Math.max(1.5,Math.min(plan.gap,11));
+  let top=y+2+(h-plan.used-gap*(plan.groups.length-1))/2, print='';
+  for(const group of plan.groups){
+    for(const item of group){print+=item.draw(top);top+=item.height;}
+    top+=gap;
+  }
+  const strip=at=>`M${x} ${at}Q60 ${at+3} ${x+w} ${at}V${at+4}Q60 ${at+7} ${x} ${at+4}Z`;
+  const trim=[
+    `<path d="${visualLabelPath(x+3.5,y+3.5,w-7,h-7)}" fill="none" stroke="${accent}" stroke-width=".8" opacity=".75"/>`,
+    `<path d="${strip(y)}${strip(y+h-4)}" fill="${accent}"/>`,
+    ''
+  ][(seed>>>6)%3];
+  const outline=visualLabelPath(x,y,w,h);
+  return `<path d="${outline}" transform="translate(0 1.6)" opacity=".32"/><path d="${outline}" fill="${paper}"/>${trim}<g font-family="Georgia,'Times New Roman',serif" font-weight="400" text-anchor="middle">${print}</g><path d="${outline}" fill="url(#vb-wrap)"/>`;
+}
+
+// Shared paint and outlines, added once so each bottle stays small.
+function visualDefs(){
+  if(document.getElementById('vb-defs'))return;
+  const {shapes,glass}=visualKit();
+  const stops=list=>list.map(([at,color,alpha])=>`<stop offset="${at}" stop-color="${color}"${alpha===undefined?'':` stop-opacity="${alpha}"`}/>`).join('');
+  const across=(id,from,to,list)=>`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${from}" y1="0" x2="${to}" y2="0">${stops(list)}</linearGradient>`;
+  const metal=[[0,'#000',.5],[.12,'#000',.12],[.26,'#fff',.52],[.36,'#fff',.12],[.55,'#000',.02],[.82,'#000',.32],[.93,'#fff',.1],[1,'#000',.45]];
+  let defs=Object.entries(glass).map(([name,item])=>across('vb-g-'+name,6,114,item.stops)).join('');
+  defs+=across('vb-foil',42,78,metal)+across('vb-foil-wide',29,91,metal);
+  defs+=`<linearGradient id="vb-shine" gradientUnits="userSpaceOnUse" x1="0" y1="96" x2="0" y2="376">${stops([[0,'#fff',.64],[.35,'#fff',.32],[.8,'#fff',.14],[1,'#fff',.03]])}</linearGradient>`;
+  defs+=`<linearGradient id="vb-wrap">${stops([[0,'#1c0f08',.42],[.12,'#1c0f08',.12],[.28,'#fff',.16],[.44,'#fff',0],[.66,'#1c0f08',0],[.88,'#1c0f08',.14],[1,'#1c0f08',.44]])}</linearGradient>`;
+  for(const [name,shape] of Object.entries(shapes)){
+    const outline=`href="#vb-p-${name}"`;
+    defs+=`<path id="vb-p-${name}" d="${shape.glass}"/><path id="vb-f-${name}" d="${shape.foil}"/>`;
+    defs+=`<clipPath id="vb-c-${name}"><use ${outline}/></clipPath>`;
+    defs+=`<g id="vb-e-${name}" fill="none" stroke="currentColor"><use ${outline} stroke-width="22" opacity=".1"/><use ${outline} stroke-width="13" opacity=".16"/><use ${outline} stroke-width="5" opacity=".3"/></g>`;
+    defs+=`<g id="vb-s-${name}" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="${shape.shine}" stroke-width="5" opacity=".07"/><path d="${shape.shine}" fill="url(#vb-shine)" stroke="none"/><path d="${shape.rim}" stroke-width="2" opacity=".3"/><path d="${shape.base}" stroke-width="1.6" opacity=".2"/></g>`;
+  }
+  document.body.insertAdjacentHTML('beforeend',`<svg id="vb-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>${defs}</defs></svg>`);
+}
+
+function visualBottle(wine){
+  wine=wine||{};
+  visualDefs();
+  const kit=visualKit(), words=visualWords(wine), style=visualStyle(wine), shape=visualShape(wine,style);
+  const seed=visualSeed(visualFold(words.maker||words.title));
+  // Sweet and fortified reds keep dark glass.
+  const family=style==='sweet'&&/\bred\b/.test(visualFold(wine.Color||wine.Type))?'red':style;
+  const tint=family==='red'&&shape==='bordeaux'&&seed%2?'claret':style==='sparkling'&&/\brose\b/.test(visualFold([wine.Color,wine.Type].join(' ')))?'rose':family;
+  const glass=kit.glass[tint], form=kit.shapes[shape];
+  const pick=(list,shift)=>list[(seed>>>shift)%list.length];
+  const [foil,trim]=pick(kit.foils[family],2), paper=pick(kit.papers[family],4);
+  const level=glass.level&&shape!=='champagne'?'<path d="M30 78H90V95Q60 98.5 30 95Z" fill="#fff" opacity=".34"/><path d="M30 95Q60 98.5 90 95" fill="none" stroke="#fff" opacity=".55"/>':'';
+  const shade=shape==='champagne'?'':'<path d="M41 84Q60 88 79 84V89Q60 93 41 89Z" opacity=".28"/>';
+  return `<span class="vb" data-style="${style}" aria-hidden="true"><svg viewBox="0 3 120 390" color="${glass.edge}" focusable="false">`+
+    `<g clip-path="url(#vb-c-${shape})"><use href="#vb-p-${shape}" fill="url(#vb-g-${tint})"/>${level}<use href="#vb-e-${shape}"/>${shade}<use href="#vb-s-${shape}" opacity="${glass.shine}"/></g>`+
+    visualLabel(words,form.label,paper,seed)+
+    `<use href="#vb-f-${shape}" fill="${foil}"/><path d="${form.band}" fill="none" stroke="${trim}" stroke-width="1.8"/><use href="#vb-f-${shape}" fill="url(#vb-foil${form.wide?'-wide':''})"/><path d="${form.lip}" fill="none" stroke="#000" stroke-width="1.2" opacity=".38"/>`+
+    `</svg></span>`;
+}
+
 let rows = structuredClone(embedded);
 let edits = {};
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -5750,7 +7187,7 @@ function photoMarkup(label) {
 }
 function labelMarkup(wine) {
   const label=labelFor(wine);
-  return label ? `<button type="button" class="label-thumb" data-label="${wine.iWine}" aria-label="View photo of ${escapeHtml(wine.Wine)}">${photoMarkup(label)}</button>` : '<div class="label-missing">No photo</div>';
+  return label ? `<button type="button" class="label-thumb" data-label="${wine.iWine}" aria-label="View photo of ${escapeHtml(wine.Wine)}">${photoMarkup(label)}</button>` : visualBottle({...applyGuide(wine),Wine:neatName(wine),Producer:['Viognier','Porta 6','Champagne Brut'].includes(neatName(wine))?neatName(wine):wine.Producer});
 }
 let activePhoto = null;
 function showPhoto(flat) {
@@ -5800,11 +7237,12 @@ function effectiveWine(wine) {
   if(entry && entry.year===wine.Vintage && entry.source && !wine.reviewUpdate && ['2253566','2031815','2493750'].includes(wine.iWine)){
     const end={'2253566':2016,'2031815':2025,'2493750':2033}[wine.iWine];
     const msg=entry.note;
-    wine={...wine,reviewUpdate:true,windowStart:end===2016?2016:end===2033?2026:null,windowEnd:end,openEnded:false,
-      windowEstimate:false,evidenceLevel:'wine',evidenceKind:'Published for this vintage',windowBasis:entry.source[0],
+    wine={...wine,reviewUpdate:true,windowStart:end===2016?2016:end===2033?2026:2016,windowEnd:end,openEnded:false,
+      windowEstimate:end===2025,evidenceLevel:'wine',evidenceKind:end===2025?'Published end, estimated start':'Published for this vintage',windowBasis:entry.source[0],
       windowCaveat:'A guide to maturity. Bottle condition varies.',currentGuidance:msg,
       sources:[{url:entry.source[1],title:entry.source[0],note:msg,accessedDate:'2026-12-27'},...(wine.sources||[]).filter(s=>s.url!==entry.source[1])]};
   }
+  wine=applyGuide(wine);
   const manual = edits[wine.iWine]?.manualWindow;
   return manual ? {...wine,windowStart:manual.start,windowEnd:manual.end,openEnded:false,
     evidenceKind:'Your window · ' + (manual.updatedAt.slice(0,10) || 'date unrecorded'),
@@ -5919,9 +7357,9 @@ function basisMatches(wine) {
   return !basis || wine.evidenceLevel===basis;
 }
 function refreshOptions() {
-  for (const [id, key, label] of [['sweet','Category','categories'], ['type','Type','types'], ['region','Region','regions']]) {
+  for (const [id, key, label] of [['sweet','Category','categories'], ['type','Type','types'], ['region','Region','regions'], ['country','Country','countries'], ['vintage','Vintage','vintages']]) {
     const select = $('#' + id), previous = select.value;
-    const values = [...new Set(rows.map(row => row[key]).filter(Boolean))].sort();
+    const values = [...new Set(rows.map(row => applyGuide(row)[key]).filter(Boolean))].sort();
     select.innerHTML = `<option value="">All ${label}</option>` + values.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
     if (values.includes(previous)) select.value = previous;
   }
@@ -5939,13 +7377,13 @@ function render() {
   const query = normaliseQuery($('#q').value);
   const displayed = rows.map(effectiveWine);
   const matching = displayed.filter(wine => {
-    if (!inMode(wine)) return false;
+    if (!inMode(wine)||!extraMatch(wine)) return false;
     if (!rackFilter(wine,query)) return false;
-    const search = normaliseQuery([wine.Wine,wine.Producer,wine.Varietal,wine.Vintage,wine.Country,wine.Region,edits[wine.iWine]?.note,...visibleTastings(wine.iWine).map(t=>[t.note,t.date,t.slot?rackName(t.slot):''].join(' ')),...rackKeys(wine.iWine).map(rackName),...unplaced(wine.iWine).map(hint)].join(' '));
+    const search = normaliseQuery([wine.Wine,guideFor(wine).vintage,wine.Producer,wine.Varietal,wine.Vintage,wine.Country,wine.Region,edits[wine.iWine]?.note,...visibleTastings(wine.iWine).map(t=>[t.note,t.date,t.slot?rackName(t.slot):''].join(' ')),...rackKeys(wine.iWine).map(rackName),...unplaced(wine.iWine).map(hint)].join(' '));
     if(mode==='drunk' && $('#with-notes').checked && !hasNotes(wine.iWine))return false;
-    return basisMatches(wine) && (!query || search.includes(query)) && (!$('#sweet').value || wine.Category === $('#sweet').value) && (!$('#type').value || wine.Type === $('#type').value) && (!$('#region').value || wine.Region === $('#region').value) && (!$('#drink').value || windowStatus(wine) === $('#drink').value);
+    return basisMatches(wine) && (!query || search.includes(query)) && (!$('#sweet').value || wine.Category === $('#sweet').value) && (!$('#type').value || wine.Type === $('#type').value) && (!$('#region').value || wine.Region === $('#region').value) && (!$('#drink').value || stage(wine) === $('#drink').value);
   });
-  if(mode==='priority')matching.sort(sortPriority);
+  if(mode==='priority')matching.sort(chronological);
   if(mode==='drunk')matching.sort(byTasting);
   stockHeader(matching,displayed);
   renderTimeline(matching);
@@ -5954,17 +7392,14 @@ function render() {
   if(cellarView==='racks') drawRacks();
   $('#grid').classList.toggle('in-order',mode==='priority');
   $('#grid').classList.toggle('in-journal',mode==='drunk');
-  const cards = matching.map((wine,rank) => {
+  const cards = matching.map(wine => {
     const edit = edits[wine.iWine] || {}, checked = edit.count != null;
-    const vintage = wine.Vintage === '1001' ? 'NV' : wine.Vintage;
-    const end = wine.windowEnd ? wine.windowEnd + (wine.openEnded ? '+' : '') : 'Unknown';
-    const range = wine.windowStart ? `${wine.windowStart} – ${end}` : wine.windowEnd ? `Horizon ${end}; opening year unknown` : 'Window not established';
+    const vintage = cleanVintage(wine);
     const manual = edit.manualWindow || {};
     const manualFields = `<details class="manual-window"><summary>Your drinking window</summary><p class="meta">Use your own dates or advice from a source you trust. Researched notes are kept separately.</p><label>Start year<input data-start="${wine.iWine}" type="number" min="1901" max="2200" step="1" value="${manual.start || ''}" placeholder="Optional"></label><label>End year<input data-end="${wine.iWine}" type="number" min="1901" max="2200" step="1" value="${manual.end || ''}" placeholder="Optional"></label><label>Source link<input data-url="${wine.iWine}" type="url" value="${escapeHtml(manual.url || '')}" placeholder="https://…"></label><label>Reason or source note<textarea data-window-note="${wine.iWine}" rows="2">${escapeHtml(manual.note || '')}</textarea></label><button type="button" data-save-window="${wine.iWine}">Save my window</button>${edit.manualWindow ? `<button type="button" data-reset-window="${wine.iWine}">Use researched window</button>${manual.url ? `<p><a href="${escapeHtml(safeUrl(manual.url))}" target="_blank" rel="noopener noreferrer">Your reference</a></p>` : ''}` : ''}</details>`;
-    const status=windowStatus(wine), hasDate=Boolean(wine.windowStart || wine.windowEnd);
-    return `<article class="card" data-stock="${stockState(wine)}" data-wine="${wine.iWine}"><div class="card-heading">${labelMarkup(wine)}<div><div class="meta">${mode==="priority" && wine.windowEnd ? '<b class="priority-order">#'+(rank+1)+'</b>' : ""}${escapeHtml([vintage,wine.Country].filter(Boolean).join(" · "))}</div><h2>${escapeHtml(wine.Wine)}</h2><div class="meta">${escapeHtml([wine.Region,wine.Appellation].filter(value=>value && value!=='Unknown').join(' / '))}</div><div><span class="badge">${escapeHtml(wine.Type)}</span>${wine.Category==='Sweet/Dessert' ? '<span class="badge">Sweet</span>' : ''}</div><div class="stock" title="${checked ? 'Your saved stock count' : 'December inventory status'}"><strong>${stockLabel(wine)}</strong></div></div></div>${rackLink(wine)}${tastingButton(wine)}${infoFor(wine.iWine)}<div class="window-line">${hasDate ? `<strong data-state="${status}">${displayStatus(wine)}</strong><span>${wine.windowEstimate ? '≈ ' : ''}${escapeHtml(range)}</span>` : '<span class="meta">Window unknown</span>'}</div><div class="basis-note">${escapeHtml(basisLabel(wine))}</div><details><summary>Sources, notes &amp; stock</summary>${mapLocationFor(wine) ? `<button type="button" class="map-card-link" data-find-map="${wine.iWine}">Show on map</button>` : ''}${wine.currentGuidance ? `<p>${escapeHtml(wine.currentGuidance)}</p>` : ''}${wine.evidenceKind ? `<p class="evidence">${escapeHtml(wine.evidenceKind)}</p>` : ''}${wine.windowBasis ? `<p class="window-basis"><strong>Why these dates:</strong> ${escapeHtml(wine.windowBasis)}</p>` : ''}${wine.windowCaveat ? `<p class="meta window-caveat">${escapeHtml(wine.windowCaveat)}</p>` : ''}${edit.manualWindow ? `<p class="meta">Research: ${escapeHtml(rows.find(w=>w.iWine===wine.iWine).windowBasis || 'See sources below.')}</p>` : ''}${wine.summary ? `<p class="meta">${escapeHtml(wine.summary)}</p>` : ''}<ul class="sources">${sourceMarkup(wine) || '<li>No source notes yet.</li>'}</ul><label>Counted bottles<input data-count="${wine.iWine}" type="number" min="0" step="1" value="${checked ? edit.count : ''}" placeholder="Enter zero if consumed"></label><label>Personal note<textarea data-note="${wine.iWine}" rows="2">${escapeHtml(edit.note || '')}</textarea></label><button type="button" data-save="${wine.iWine}">Save stock check</button>${checked ? `<button type="button" data-unverify="${wine.iWine}">Mark unverified</button><p class="meta">${edit.checkedAt ? 'Checked '+escapeHtml(edit.checkedAt.slice(0,10)) : 'Confirmed in an earlier backup'}</p>` : ''}${manualFields}</details></article>`;
+    return `<article class="card" data-style="${visualStyle(wine)}" data-stock="${stockState(wine)}" data-wine="${wine.iWine}"><div class="card-heading">${labelMarkup(wine)}<div><div class="meta">${escapeHtml([vintage,wine.Country].filter(Boolean).join(" · "))}</div><h2>${escapeHtml(neatName(wine))}</h2><div class="meta">${escapeHtml([wine.Region,wine.Appellation].filter(value=>value && value!=='Unknown').join(' / '))}</div><div><span class="badge">${escapeHtml(wine.Category==='Sweet/Dessert'?'Sweet':wine.Type==='Unclassified'?'':wine.Type)}</span></div><div class="stock" title="${checked ? 'Your saved stock count' : 'December inventory status'}"><strong>${stockLabel(wine)}</strong></div></div></div>${rackLink(wine)}${tastingButton(wine)}${infoFor(wine.iWine)}${dateLabel(wine)}<details class="wine-sources"><summary>Sources, notes &amp; stock</summary>${mapLocationFor(wine) ? `<button type="button" class="map-card-link" data-find-map="${wine.iWine}">Show on map</button>` : ''}${wine.currentGuidance ? `<p>${escapeHtml(wine.currentGuidance)}</p>` : ''}${wine.evidenceKind ? `<p class="evidence">${escapeHtml(wine.evidenceKind)}</p>` : ''}${wine.windowBasis ? `<p class="window-basis"><strong>Why these dates:</strong> ${escapeHtml(wine.windowBasis)}</p>` : ''}${wine.windowCaveat ? `<p class="meta window-caveat">${escapeHtml(wine.windowCaveat)}</p>` : ''}${edit.manualWindow ? `<p class="meta">Research: ${escapeHtml(rows.find(w=>w.iWine===wine.iWine).windowBasis || 'See sources below.')}</p>` : ''}${wine.summary ? `<p class="meta">${escapeHtml(wine.summary)}</p>` : ''}<ul class="sources">${sourceMarkup(wine) || '<li>No source notes yet.</li>'}</ul><label>Counted bottles<input data-count="${wine.iWine}" type="number" min="0" step="1" value="${checked ? edit.count : ''}" placeholder="Enter zero if consumed"></label><label>Personal note<textarea data-note="${wine.iWine}" rows="2">${escapeHtml(edit.note || '')}</textarea></label><button type="button" data-save="${wine.iWine}">Save stock check</button>${checked ? `<button type="button" data-unverify="${wine.iWine}">Mark unverified</button><p class="meta">${edit.checkedAt ? 'Checked '+escapeHtml(edit.checkedAt.slice(0,10)) : 'Confirmed in an earlier backup'}</p>` : ''}${manualFields}</details></article>`;
   });
-  $('#grid').innerHTML = (mode==='drunk'?tastingList(matching,cards):mode==='priority'?drinkingList(matching,cards):cards.join('')) || '<p class="empty">No wines match these filters.</p>';
+  $('#grid').innerHTML = (mode==='drunk'?tastingList(matching,cards):mode==='priority'?windowsList(matching,cards):cards.join('')) || '<p class="empty">No wines match these filters.</p>';
 }
 $('#grid').addEventListener('click', event => {
   const photo = event.target.closest('[data-label]');
@@ -6102,6 +7537,7 @@ function renderMapDetails(){
 }
 function renderWineryMap(wines){
   wineryMatching=wines;
+  if(cellarView==='map'&&areaTab)fillAreas(wines);
   const country=$('#map-country').value;
   wineryVisible=wineryData.locations.map(place=>({...place,wines:wines.filter(w=>place.wineIds.includes(w.iWine) && place.identities[w.iWine]===identity(w))})).filter(p=>p.wines.length && (!country || p.country===country)).sort((a,b)=>a.label.localeCompare(b.label));
   const count=wineryVisible.reduce((sum,p)=>sum+p.wines.length,0);
@@ -6114,7 +7550,7 @@ function renderWineryMap(wines){
   renderMapDetails();
   const signature=wineryVisible.map(p=>p.id+':'+p.wines.map(w=>w.iWine).join(',')).join('|');
   if(signature!==mapSignature){mapFitNeeded=true;mapSignature=signature;}
-  if(wineryMap && cellarView==='map')updateWineryMarkers();
+  if(wineryMap && cellarView==='map'&&!areaTab)updateWineryMarkers();
 }
 function selectWinery(id,zoom=true){
   const place=wineryVisible.find(p=>p.id===id);
@@ -6129,11 +7565,11 @@ function jumpToWine(id){
   setCellarView('wines');
   const card=$(`[data-wine="${id}"]`);
   if(card?.closest('.drink-details'))card.closest('.drink-details').open=true;
-  if(card){card.querySelector('details').open=true;card.classList.add('focused');card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>card.classList.remove('focused'),2500);}
+  if(card){card.querySelector('.wine-sources').open=true;card.classList.add('focused');card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>card.classList.remove('focused'),2500);}
 }
 function jumpToWinery(id){
   const wine=rows.find(w=>w.iWine===id),place=wine && mapLocationFor(wine);if(!place)return;
-  $('#map-country').value='';renderWineryMap(wineryMatching);setCellarView('map');selectWinery(place.id);$('#winery-map-view').scrollIntoView({behavior:'smooth',block:'start'});
+  $('#map-country').value='';renderWineryMap(wineryMatching);areaTab=false;setCellarView('map');selectWinery(place.id);$('#winery-map-view').scrollIntoView({behavior:'smooth',block:'start'});
 }
 $('#map-country').addEventListener('change',()=>renderWineryMap(wineryMatching));
 $('#map-producer').addEventListener('change',event=>selectWinery(event.target.value));
@@ -6147,6 +7583,8 @@ $('#grid').addEventListener('click',event=>{const target=event.target.closest('[
 let cellarView='wines';
 function setCellarView(view) {
   cellarView=view;
+  $('#survey-note').hidden=!['priority','all','check'].includes(mode)||view==='map'||view==='racks';
+  quickFilters();
   $('#journal-tools').hidden=mode!=='drunk'||view!=='wines';
   $('#grid').hidden=view!=='wines';
   $('#timeline').hidden=view!=='windows';
@@ -6155,10 +7593,10 @@ function setCellarView(view) {
   $('#view-racks').setAttribute('aria-pressed',String(view==='racks'));
   if(view==='racks') drawRacks();
   $('#view-map').setAttribute('aria-pressed',String(view==='map'));
-  if(view==='map'){ensureWineryMap();wineryMap.invalidateSize();updateWineryMarkers();}
+  if(view==='map')setMapTab(areaTab);
   try{history.replaceState(null,'',location.href.split('#')[0]+(['map','racks'].includes(view)?'#'+view:mode!=='seen'?'#'+mode:''));}catch{}
-  $('#view-wines').setAttribute('aria-pressed',String(view==='wines'));
-  $('#view-windows').setAttribute('aria-pressed',String(view==='windows'));
+  $('#view-wines').setAttribute('aria-pressed',String(view==='wines'&&mode!=='priority'));
+  $('#view-windows').setAttribute('aria-pressed',String(view==='windows'||(mode==='priority'&&view==='wines')));
 }
 function timelineName(wine) { return wine.Wine+' · '+(wine.Vintage==='1001' ? 'NV' : wine.Vintage); }
 function renderTimeline(wines) {
@@ -6181,15 +7619,15 @@ function renderTimeline(wines) {
     const state=expired ? 'past' : beyond ? 'beyond' : start>now ? 'future' : '';
     const personal=Boolean(edits[wine.iWine]?.manualWindow);
     const dates=`${wine.windowEstimate ? '≈ ' : ''}${start}–${end}${wine.openEnded ? '+' : ''}`;
-    const caption=reassess ? 'Reassessment needed' : displayStatus(wine);
-    return `<button type="button" class="timeline-row" data-jump="${wine.iWine}" aria-label="${escapeHtml(timelineName(wine)+', '+dates+', '+caption)}"><span class="timeline-name"><strong>${escapeHtml(timelineName(wine))}</strong><small>${dates} · ${caption}${personal ? ' · Your dates' : ' · '+basisLabel(wine)}</small></span><span class="year-track" style="background-size:${100*step/span}% 100%"><span class="range-bar ${state}${wine.windowEstimate ? ' estimated' : ''}${continued && !expired && !beyond && !reassess ? ' continues' : ''}${personal ? ' personal' : ''}${reassess ? ' past' : ''}" style="left:${expired || reassess ? 0 : Math.min(100,left)}%;width:${Math.max(0,width)}%"></span></span></button>`;
+    const caption=reassess ? 'Reassessment needed' : stage(wine);
+    return `<button type="button" class="timeline-row" data-jump="${wine.iWine}" aria-label="${escapeHtml(timelineName(wine)+', '+dates+', '+caption)}"><span class="timeline-name"><strong>${escapeHtml(timelineName(wine))}</strong><small>${dates} · ${caption}${personal ? ' · Your dates' : ' · '+windowFacts(wine).level+' confidence'}</small></span><span class="year-track" style="background-size:${100*step/span}% 100%"><span class="range-bar ${state}${wine.windowEstimate ? ' estimated' : ''}${continued && !expired && !beyond && !reassess ? ' continues' : ''}${personal ? ' personal' : ''}${reassess ? ' past' : ''}" style="left:${expired || reassess ? 0 : Math.min(100,left)}%;width:${Math.max(0,width)}%"></span></span></button>`;
   }).join('') : '<p class="empty">No complete drinking windows in this selection.</p>';
   const list=(items,title,detail)=>items.length ? `<details class="date-list"><summary>${title}</summary>${items.map(w=>`<button type="button" data-jump="${w.iWine}">${escapeHtml(timelineName(w))}${detail ? `<small>${escapeHtml(detail(w))}</small>` : ''}</button>`).join('')}</details>` : '';
   $('#timeline-partial').innerHTML=list(partial,`${partial.length} with partial dates`,w=>w.windowStart ? `From ${w.windowStart}; end unknown` : `${w.openEnded ? 'Horizon' : 'End'} ${w.windowEnd}${w.openEnded ? '+' : ''}; opening year unknown`);
   $('#timeline-undated').innerHTML=list(undated,`${undated.length} without a dated window`);
 }
-$('#view-wines').addEventListener('click',()=>setCellarView('wines'));
-$('#view-windows').addEventListener('click',()=>setCellarView('windows'));
+$('#view-wines').addEventListener('click',()=>{if(mode==='priority')mode='seen';setCellarView('wines');render();});
+$('#view-windows').addEventListener('click',()=>{mode='priority';setCellarView('wines');render();});
 $('#view-map').addEventListener('click',()=>setCellarView('map'));
 $('#horizon').addEventListener('change',render);
 $('#clear-filters').addEventListener('click',()=>{const who=$('#owner').value;clearCellarFilters(true);$('#owner').value=who;$('#with-notes').checked=false;render();});
@@ -6198,7 +7636,7 @@ $('#timeline').addEventListener('click',event=>{
   setCellarView('wines');
   const card=$(`[data-wine="${target.dataset.jump}"]`);
   if(card?.closest('.drink-details'))card.closest('.drink-details').open=true;
-  if(card){card.querySelector('details').open=true;card.classList.add('focused');card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>card.classList.remove('focused'),2500);}
+  if(card){card.querySelector('.wine-sources').open=true;card.classList.add('focused');card.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>card.classList.remove('focused'),2500);}
 });
 
 // Left and right ends of the 18 front rails on the 960 × 1280 reference.
@@ -6326,6 +7764,7 @@ function rackFilter(wine,query){
   return keys.some(k=>ownerMatches(k)&&addressMatches(k,query));
 }
 function clearCellarFilters(keepMode=false){
+  clearExtra();
   if(!keepMode && ['drunk','check','priority','all'].includes(location.hash.slice(1)))try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
   if(!keepMode)mode='seen';
   for(const id of ['q','sweet','type','region','drink','basis','owner']) $('#'+id).value='';
@@ -6333,6 +7772,7 @@ function clearCellarFilters(keepMode=false){
 function rackLink(wine){
   const keys=rackKeys(wine.iWine);
   const places=unplaced(wine.iWine).map(hint);
+  if(['reference','check'].includes(stockState(wine))&&!keys.length)return '';
   if(stockState(wine)==='drunk'&&!keys.length)return '';
   const text=keys.length ? keys.map(slotCaption).join(' / ') : places.length?'Find · '+places[0]:'Set rack location';
   return '<button type="button" class="rack-link" data-locate="'+wine.iWine+'"><span aria-hidden="true">▦</span> '+escapeHtml(text)+'</button>';
@@ -6388,14 +7828,14 @@ function saveRacks(candidate,notice){
   $('#rack-notice').textContent=notice;
   return true;
 }
-function wineTitle(w){return (w.Vintage==='1001'?'NV':w.Vintage)+' '+w.Wine;}
+function wineTitle(w){return (w.Vintage==='?'?'':cleanVintage(w)+' ')+neatName(w);}
 function rackAlert(w){
   return w.windowEnd && !w.openEnded && w.windowEnd<=new Date().getFullYear();
 }
 function drawBoard(){
   const spec=rackData[rackSide], query=normaliseQuery($('#q').value);
   const ids=new Set(rackMatches.map(w=>w.iWine));
-  const filtered=!!(mode!=='seen'||$('#owner').value||query||['sweet','type','region','drink','basis'].some(id=>$('#'+id).value));
+  const filtered=!!(wineStyle||$('#country').value||$('#vintage').value||$('#confidence').value||mode!=='seen'||$('#owner').value||query||['sweet','type','region','drink','basis'].some(id=>$('#'+id).value));
   const board=$('#rack-board');
   const chosen=rackFocus || (moving && rackData.slots[moving]?.id);
   const selected=rackData.slots[rackSlot];
@@ -6435,7 +7875,7 @@ function drawBoard(){
       if(focus)highlight++;
       const unknown=photoOnly(key);
       const title=(item?slotCaption(key):rackName(key))+' · '+(w?wineTitle(w):unknown?'Bottle visible · label unknown':'No bottle recorded');
-      const css=['rk-slot', w?(w.Color==='Red'?'rk-red':w.Color==='White'?'rk-white':'rk-other'):unknown?'rk-photo-only':'rk-blank',
+      const css=['rk-slot', w?(styleOf(applyGuide(w))==='Sweet'?'rk-sweet':w.Color==='Rosé'?'rk-rose':w.Color==='Red'?'rk-red':applyGuide(w).Color==='White'?'rk-white':'rk-other'):unknown?'rk-photo-only':'rk-blank',
         loose.some(x=>x.col===rackSide+':'+c)?'rk-column':'',
         w && rackAlert(effectiveWine(w))?'rk-near':'',focus?'rk-mark':'',
         w && !focus && (chosen || filtered&&!visible)?'rk-dim':'',
@@ -6473,7 +7913,7 @@ function showRackDetail(){
     const mapped=rackKeys(w.iWine).length;
     const count=edits[w.iWine]?.count;
     const current=effectiveWine(w);
-    info+='<div class="rack-wine-preview">'+labelMarkup(w)+'<div><h3>'+escapeHtml(wineTitle(w))+'</h3><p class="meta">'+(item.likely?'Likely ':'')+ownerNames[slotOwner(rackSlot)]+' · '+displayStatus(current)+(current.windowEnd?' · '+(current.windowEstimate?'≈ ':'')+current.windowEnd+(current.openEnded?'+':''):'')+'</p>'+button('card','View wine',true)+'</div></div>';
+    info+='<div class="rack-wine-preview">'+labelMarkup(w)+'<div><h3>'+escapeHtml(wineTitle(w))+'</h3><p class="meta">'+ownerNames[slotOwner(rackSlot)]+' · '+stage(current)+(current.windowEnd?' · '+(current.windowEstimate?'≈ ':'')+current.windowEnd+(current.openEnded?'+':''):'')+'</p>'+button('card','View wine',true)+'</div></div>';
     info+='<p class="meta">'+escapeHtml(slotCaption(rackSlot))+'</p>'+infoFor(w.iWine);
     if(count!=null && count<mapped)info+='<p class="rack-warning">Stock check shows '+count+' but '+mapped+' mapped. Check the positions or update the count.</p>';
     if(item.approx)info+=button('verify','Confirm position');
