@@ -29,6 +29,14 @@ main{padding-block:20px}
 .day b{font-size:20px;letter-spacing:-.4px;white-space:nowrap}.day span{font-size:15px}.day small{margin-left:auto;font-size:14px;font-weight:400}
 .day[aria-pressed=true],.main,#pages button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .day[aria-pressed=true] small{color:#ddf2eb}.main:hover{color:#fff;border-color:#103f36;background:#103f36}
+.day[data-progress=complete][aria-pressed=false]{background:#e1f5e7;border-color:#75b68c}
+.day[data-progress=complete][aria-pressed=false]:hover{background:#ccecd6}
+.day[data-progress=complete] small,.day[data-progress=partial] small{border-radius:20px;padding:3px 8px;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.day[data-progress=partial] small{background:#ffebbf;color:#784100}
+.day small.fraction:after{content:' done'}
+.day[data-progress=complete] small{background:#147444;color:#fff}
+.day[data-progress=complete][aria-pressed=true] small{background:#bff7cf;color:#074e2d}
+#total.complete:after{content:'✓';display:inline-grid;place-items:center;background:#147444;color:white;width:19px;height:19px;border-radius:50%;margin-left:6px;font:bold 14px/1 "Segoe UI",sans-serif}
 #prev,#next,#backclip,#nextclip{font:400 29px/.9 Arial;padding:0 12px 4px;min-width:36px}
 #prev,#next{border:0;background:transparent}
 #prev:hover,#next:hover{background:#ddeae3}
@@ -94,7 +102,7 @@ details[open]{padding-bottom:13px}
 #list{display:grid;gap:7px}.item{display:flex;align-items:center;text-align:left;gap:10px;border-radius:7px;padding:8px}.item[aria-pressed=true]{background:var(--sea);border-color:var(--green)}.item img{width:44px;height:59px;object-fit:contain;flex:none}.item small{display:block;margin-bottom:2px}.item em{font-size:15px;font-weight:400;font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 [hidden]{display:none!important}
 
-@media(max-width:1040px){
+@media(max-width:1130px){
  #days button{grid-template-columns:auto 1fr;gap:2px 7px;padding:10px 12px}
  .day small{grid-column:1/-1;margin:0}
  .day b{font-size:18px}
@@ -135,6 +143,8 @@ details[open]{padding-bottom:13px}
  #hint{min-height:0}.panel{padding:15px}.jump span{display:none}
 }
 @media(max-width:490px){
+ .day[data-progress=complete] small,.day[data-progress=partial] small{padding:2px 4px}
+ .day small.fraction:after{content:''}
  #find span{display:none}
  #days button{padding:7px 1px}.day b{font-size:16px}.day span,.day small{font-size:13px}
  .day b{letter-spacing:-.55px}
@@ -256,6 +266,12 @@ let net='x',r=null,pic=0,day='',anchor='',days=[],byDay=new Map(),all=[],searchi
 const storageKey='soundsclips.archive.v1',saved=new Map(),dataById=new Map(year.map(t=>[t.id,t]));
 const key=(t,n=net)=>t.id+'.'+n;
 function get(t,n=net){return saved.get(key(t,n))||{text:t.text,status:'todo'}}
+const networks=Object.keys(netNames),archiveDays=new Map();
+for(const t of year){
+ if(!archiveDays.has(t.day))archiveDays.set(t.day,[]);
+ archiveDays.get(t.day).push(t)
+}
+const postedEverywhere=t=>networks.every(n=>get(t,n).status==='done');
 function show(msg){
  clearTimeout(timer);
  if($('options').open){$('optionNote').textContent=msg;return}
@@ -282,7 +298,7 @@ function unpack(obj){
 function change(value,status){
  const k=key(r); if(value===r.text&&status==='todo')saved.delete(k);else saved.set(k,{text:value,status});store([k]);
  $('status').value=status; $('restore').disabled=value===r.text; textCount();
- setProgress();
+ setProgress();updateDates();
 }
 function applyText(s){
  if(s!==$('caption').value){$('caption').value=s;change(s,'todo');renderTags()}
@@ -336,6 +352,7 @@ window.addEventListener('storage',e=>{
  try{
   const updated=unpack(JSON.parse(e.newValue)),previous=r&&get(r);
   saved.clear();for(const [k,v] of updated)saved.set(k,v);
+  updateDates();
   if(!r)return;
   const current=get(r);
   if(current.text!==previous.text||current.status!==previous.status){
@@ -352,16 +369,36 @@ const first='2020-01-01',last='2099-12-31';
 const calendarKey=s=>(s.slice(5)==='01-01'?'2028-':'2027-')+s.slice(5);
 const add=(s,k)=>new Date(Date.parse(s+'T12:00:00Z')+k*86400000).toISOString().slice(0,10);
 const fmt=(s,o={day:'numeric',month:'short',year:'numeric'})=>new Date(s+'T12:00:00Z').toLocaleDateString('en-GB',{...o,timeZone:'UTC'});
+function updateDates(){
+ for(const b of $('days').children){
+  // A search can hide unfinished clippings. Always count the whole day.
+  const d=calendarKey(b.dataset.day),clips=archiveDays.get(d)||[],count=clips.length;
+  const shown=byDay.get(d)?.length||0,finished=clips.filter(postedEverywhere).length;
+  const started=finished>0||clips.some(t=>networks.some(n=>get(t,n).status==='done'));
+  const complete=count>0&&finished===count;
+  const progress=shown&&started?(complete?'complete':'partial'):'';
+  const label=shown===1?'1 clip':shown+' clips';
+  const message=progress?(complete?'✓ Done':finished?finished+'/'+count:'Started'):label;
+  const detail=progress?(finished?finished+' of '+count+' '+(count===1?'clipping':'clippings')+' posted on X, Facebook and Bluesky':'Started. No clipping posted on all three yet.'):'';
+  if(b.dataset.progress!==progress)b.dataset.progress=progress;
+  const badge=b.querySelector('small');
+  badge.classList.toggle('fraction',progress==='partial'&&finished>0);
+  if(badge.textContent!==message)badge.textContent=message;
+  b.title=detail;
+  b.setAttribute('aria-label',[b.firstChild.textContent,b.querySelector('b').textContent,label,detail].filter(Boolean).join(', '));
+ }
+}
 function cal(){
  $('date').min=first;$('date').max=last;$('date').value=day;
  $('month').textContent=fmt(day,{month:'long',year:'numeric'});
  $('prev').disabled=day<=first;$('next').disabled=day>=last;
  const wrap=$('days');nodes(wrap);
  for(let j=0;j<4;j++){
-  const s=add(anchor,j),n=byDay.get(calendarKey(s))?.length||0,b=btn('',()=>go(s,false),'day');
+  const s=add(anchor,j),b=btn('',()=>go(s,false),'day');
   b.setAttribute('aria-pressed',s===day);b.dataset.day=s;
-  b.append(el('span',s===today?'Today':fmt(s,{weekday:'short'})),el('b',fmt(s,{day:'numeric',month:'short'})),el('small',n===1?'1 clip':n+' clips'));wrap.append(b)
+  b.append(el('span',s===today?'Today':fmt(s,{weekday:'short'})),el('b',fmt(s,{day:'numeric',month:'short'})),el('small'));wrap.append(b)
  }
+ updateDates()
 }
 function findDate(s,step=1,include=false){
  if(!days.length)return null;
@@ -415,13 +452,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;cons
 $('prev').onclick=()=>go(add(day,-1));$('next').onclick=()=>go(add(day,1));
 const remote=(t,i)=>'https://pbs.twimg.com/media/'+encodeURIComponent(t.files[i]);
 const thumb=(t,i)=>web?remote(t,i):'data:image/webp;base64,'+$('photo'+t.pix[i]).textContent;
-const label=t=>t.files.length+(t.files.length===1?' photo':' photos')+(get(t).status==='todo'?'':' · '+pst[get(t).status]);
+const label=t=>t.files.length+(t.files.length===1?' photo':' photos')+(postedEverywhere(t)?' · ✓ Posted on all three':get(t).status==='todo'?'':' · '+pst[get(t).status]);
 function drawList(list,target){
  const aside=$('list');nodes(aside);
  for(const t of list){
   const b=btn('',()=>{$('choices').close();go(target,false,t.id)},'item');
   b.id='row'+t.id;b.setAttribute('aria-pressed',r===t);
   const img=el('img');img.src=thumb(t,0);img.alt='';const tx=el('span'),l=el('small',label(t));l.id='l'+t.id;
+  l.classList.toggle('ok',postedEverywhere(t));
   tx.append(l,el('em',get(t).text));b.append(img,tx);aside.append(b);
  }
 }
@@ -541,6 +579,10 @@ $('total').onclick=()=>{
  $('row'+r.id).scrollIntoView({block:'nearest'})
 };
 function setProgress(){
+ const complete=postedEverywhere(r);
+ $('total').classList.toggle('complete',complete);
+ $('total').title=complete?'Posted on all three · Choose a clipping':'Choose a clipping from this date';
+ $('total').setAttribute('aria-label','Choose a clipping, '+$('total').textContent+(complete?', posted on all three':''));
  const done=get(r).status==='done';$('posted').checked=done;
  $('posted').setAttribute('aria-label','Posted on '+netNames[net]);
  $('progress').classList.toggle('done',done);
@@ -573,10 +615,10 @@ function render(){
  const list=byDay.get(r.day),idx=list.indexOf(r),v=get(r);
  $('toast').hidden=true;
  for(const b of $('nets').children)b.setAttribute('aria-pressed',b.dataset.net===net);
- $('caption').value=v.text;$('status').value=v.status;$('restore').disabled=v.text===r.text;textCount();setProgress();
+ $('caption').value=v.text;$('status').value=v.status;$('restore').disabled=v.text===r.text;textCount();
  $('postLabel').textContent=netNames[net]+' progress';
  $('total').textContent='Clipping '+(idx+1)+' of '+list.length;
- $('total').title='Choose a clipping from this date';
+ setProgress();
  $('advance').disabled=$('nextclip').disabled=$('backclip').disabled=all.length<2;
  $('advance').textContent=idx===list.length-1?'Next date':'Next clipping';
  $('composer').textContent=net==='fb'?'Copy text & open Facebook':'Copy photo'+(r.files.length>1?' 1':'')+' & open '+netNames[net];
